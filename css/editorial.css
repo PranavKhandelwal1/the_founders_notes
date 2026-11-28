@@ -13,8 +13,7 @@
 .chip,
 .crumbs,
 .pager-note,
-.to-top,
-.nav-links a {
+.to-top {
    text-transform: none;
    letter-spacing: .01em
 }
@@ -57,8 +56,11 @@ a.cat-name:hover {
    border-radius: var(--r)
 }
 
-.nav-links a {
-   font-size: .98rem
+.nav-links a:not(.btn) {
+   font-size: .74rem;
+   letter-spacing: .14em;
+   text-transform: uppercase;
+   font-weight: 400
 }
 
 .f-col h3 {
@@ -589,4 +591,23 @@ header .nav-cta,
 header .nav-cta-m {
    font-size: .95rem !important;
    padding-inline: 1.1rem
+}
+/* ---------- Buttons only: clean sans-serif button text ---------- */
+.btn,
+button.btn,
+.nav-cta,
+.nav-cta-m,
+.fab-call,
+.cookie-banner button,
+.consent button {
+   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+   font-size: .95rem;
+   font-weight: 600;
+   letter-spacing: 0;
+   text-transform: none
+}
+
+.site-header .nav-cta,
+header .nav-cta-m {
+   font-size: .95rem
 }

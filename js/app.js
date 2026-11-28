@@ -18,7 +18,7 @@ const slugify = t => String(t).toLowerCase().normalize('NFKD').replace(/[\u0300-
 const storySlug = s => (s.slug && slugify(s.slug)) || slugify(s.owner) || ('story-' + s.id);
 const storyPath = s => '/stories/' + storySlug(s) + '/';
 const asset = p => /^(https?:|\/|data:)/.test(p) ? p : '/' + String(p).replace(/^\.\//, '');
-const PAGES = { home: '/', stories: '/stories/', about: '/about/', mission: '/mission/', 'get-featured': '/get-featured/', 'submit-story': '/submit-story/', services: '/services/', contact: '/contact/', 'editorial-policy': '/editorial-policy/', 'submission-guidelines': '/submission-guidelines/', terms: '/terms/', 'sponsored-content': '/sponsored-content/' };
+const PAGES = { home: '/', stories: '/stories/', about: '/about/', mission: '/mission/', 'get-featured': '/get-featured/', 'submit-story': '/submit-story/', services: '/services/', contact: '/contact/', 'editorial-policy': '/editorial-policy/', 'submission-guidelines': '/submission-guidelines/', terms: '/terms/', 'sponsored-content': '/sponsored-content/', 'website-terms': '/website-terms/', 'refund-policy': '/refund-policy/' };
 const tally = pick => { const m = new Map(); STORIES.forEach(s => [].concat(pick(s)).filter(Boolean).forEach(k => m.set(k, (m.get(k) || 0) + 1))); return m; };
 /* A topic or country gets its own page once at least two stories share it */
 const topicNames = () => [...tally(s => Array.isArray(s.tags) ? s.tags : [])].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([k]) => k);
@@ -520,8 +520,8 @@ document.addEventListener('click', e => {
 
 /* ---------- Pages: every page is a real address (/about/, /stories/name/ ...) ---------- */
 let curPage = 'home';
-const PAGE_H1 = { stories: 'All founder stories', about: 'About The Founders Notes', mission: 'Our mission: why The Founders Notes exists', 'get-featured': 'Get featured on The Founders Notes for free', 'submit-story': 'Apply to be featured on The Founders Notes', services: 'Website design and booking systems for independent businesses', contact: 'Contact The Founders Notes', 'editorial-policy': 'Editorial policy', 'submission-guidelines': 'Submission guidelines', terms: 'Terms and conditions', 'sponsored-content': 'Sponsored content and commercial relationships' };
-const POLICY_PAGES = ['editorial-policy', 'submission-guidelines', 'terms', 'sponsored-content'];
+const PAGE_H1 = { stories: 'All founder stories', about: 'About The Founders Notes', mission: 'Our mission: why The Founders Notes exists', 'get-featured': 'Get featured on The Founders Notes for free', 'submit-story': 'Apply to be featured on The Founders Notes', services: 'Website design and booking systems for independent businesses', contact: 'Contact The Founders Notes', 'editorial-policy': 'Editorial policy', 'submission-guidelines': 'Submission guidelines', terms: 'Terms and conditions', 'sponsored-content': 'Sponsored content and commercial relationships', 'website-terms': 'Website Design & Development Terms', 'refund-policy': 'Refund & Cancellation Policy' };
+const POLICY_PAGES = ['editorial-policy', 'submission-guidelines', 'terms', 'sponsored-content', 'website-terms', 'refund-policy'];
 function showPage(r) {
   const p = r.page; curPage = p; document.body.dataset.page = p;
   $$('[data-pages]').forEach(el => el.classList.toggle('pg-off', !el.dataset.pages.split(' ').includes(p)));

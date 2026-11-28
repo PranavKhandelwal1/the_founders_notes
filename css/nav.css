@@ -1,0 +1,135 @@
+/* Shared top navbar (loaded on every page) */
+.nav-links a:not(.btn) {
+   font-size: .74rem;
+   letter-spacing: .14em;
+   text-transform: uppercase;
+   font-weight: 400
+}
+
+.site-header .nav-cta {
+   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+   font-size: .95rem;
+   font-weight: 600;
+   letter-spacing: 0;
+   text-transform: none
+}
+
+/* ---------- Top navbar: same bar as the Build With Us page ---------- */
+.site-header {
+   position: sticky;
+   top: 0;
+   z-index: 60
+}
+
+.site-header .bar {
+   min-height: 72px
+}
+
+.logo-svg {
+   height: 40px
+}
+
+.logo-text {
+   font-size: 1.375rem;
+   letter-spacing: -.02em
+}
+
+.site-header .nav-cta {
+   min-height: 44px;
+   padding: .6rem 1.4rem;
+   border-radius: 999px !important;
+   background: #000;
+   color: #fff;
+   border-color: #000
+}
+
+.site-header .nav-cta:hover {
+   background: #2b2b2b;
+   border-color: #2b2b2b
+}
+
+:root[data-theme="dark"] .site-header .nav-cta {
+   background: var(--cta);
+   color: var(--cta-ink);
+   border-color: var(--cta)
+}
+
+.only-mobile {
+   display: none
+}
+
+@media (max-width: 860px) {
+   .site-header .nav-cta { min-height: 40px; padding: .5rem 1.1rem }
+   .std-nav { display: none }
+   .only-mobile { display: inline-flex }
+}
+
+/* ---------- "Build With Us": animated underline + subtle hover ---------- */
+.nav-links a[href="/services/"] {
+   position: relative;
+   transition: color .3s ease, transform .3s ease
+}
+
+.nav-links a[href="/services/"]::after {
+   content: "";
+   position: absolute;
+   left: 0;
+   right: 0;
+   bottom: -7px;
+   height: 2px;
+   border-radius: 2px;
+   background: currentColor;
+   transform: scaleX(0);
+   transform-origin: left center;
+   transition: transform .4s cubic-bezier(.22, 1, .36, 1)
+}
+
+@media (min-width: 861px) {
+   .nav-links a[href="/services/"]:hover,
+   .nav-links a[href="/services/"]:focus-visible {
+      color: var(--head);
+      transform: translateY(-1px)
+   }
+
+   .nav-links a[href="/services/"]:hover::after,
+   .nav-links a[href="/services/"]:focus-visible::after {
+      transform: scaleX(1)
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .nav-links a[href="/services/"],
+   .nav-links a[href="/services/"]::after { transition: none }
+   .nav-links a[href="/services/"]:hover { transform: none }
+}
+
+/* ---------- Floating buttons on small phones: keep "Book a call" fully visible ---------- */
+@media (max-width: 480px) {
+   .fab {
+      right: 12px;
+      bottom: 12px;
+      gap: 8px;
+      max-width: calc(100vw - 24px)
+   }
+
+   .fab .theme-toggle,
+   .fab-call {
+      height: 44px
+   }
+
+   .fab .theme-toggle {
+      width: 44px
+   }
+
+   .fab-call {
+      width: auto;
+      gap: .5rem;
+      padding: 0 1rem;
+      font-size: .875rem
+   }
+
+   .fab-call svg {
+      width: 16px;
+      height: 16px
+   }
+}

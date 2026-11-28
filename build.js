@@ -143,6 +143,13 @@ const outFile = routePath => path.join(OUT, routePath === '/' ? 'index.html' : r
     return q + u + '?v=' + crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8);
   });
   for (const [r, html] of Object.entries(pages)) { const f = outFile(r); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, stamp(html)); }
+  /* The Build With Us page (/services/) is hand-built in pages/build-with-us.html and replaces the generated page. */
+  const bwu = path.join(ROOT, 'pages', 'build-with-us.html');
+  if (fs.existsSync(bwu)) {
+    const ver = f => crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'assets', 'build-with-us', f))).digest('hex').slice(0, 8);
+    const html = fs.readFileSync(bwu, 'utf8').replace('/assets/build-with-us/styles.css', '/assets/build-with-us/styles.css?v=' + ver('styles.css')).replace('/assets/build-with-us/main.js', '/assets/build-with-us/main.js?v=' + ver('main.js'));
+    fs.writeFileSync(outFile('/services/'), html);
+  }
   for (const f of ['privacy.html', '404.html']) { const o = path.join(OUT, f); if (fs.existsSync(o)) fs.writeFileSync(o, stamp(fs.readFileSync(o, 'utf8'))); }
 
   /* ---------- 6. Sitemap and robots.txt ---------- */

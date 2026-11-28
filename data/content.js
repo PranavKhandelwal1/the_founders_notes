@@ -180,6 +180,14 @@ const SEO = {
     title: "Terms and conditions | The Founders Notes",
     description: "The terms for using The Founders Notes website and for being featured: what you agree to, how content may be shared and how to ask for changes or removal."
   },
+  "website-terms": {
+    title: "Website Design & Development Terms | The Founders Notes",
+    description: "The terms for website design, redesign and development projects: scope, payment, revisions, ownership, launch support and responsibilities."
+  },
+  "refund-policy": {
+    title: "Refund & Cancellation Policy | The Founders Notes",
+    description: "When you can cancel a website project and what you get back: before work starts, during a project, after delivery, and for monthly maintenance."
+  },
   "sponsored-content": {
     title: "Sponsored content and disclosure | The Founders Notes",
     description: "How The Founders Notes is funded, why stories cannot be bought, and how any sponsored or commercial relationship would be clearly labelled."

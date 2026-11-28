@@ -20,6 +20,7 @@
     href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/nav.css">
   <style>
     /* Layout for the small standalone pages (privacy, 404) */
     .site-header { position: static }
@@ -63,7 +64,16 @@
         </svg>
         <span class="logo-text" data-brand>The Founders Notes</span>
       </a>
-      <a class="mono back-link" href="/">&larr; Back to the site</a>
+      <nav class="nav std-nav" aria-label="Primary">
+        <div class="nav-links">
+          <a class="mono" href="/stories/">Stories</a>
+          <a class="mono" href="/services/">Build With Us</a>
+          <a class="mono" href="/contact/">Contact</a>
+          <a class="mono" href="/about/">About</a>
+        </div>
+        <a class="btn btn-cta nav-cta" href="/get-featured/">Get featured</a>
+      </nav>
+      <a class="mono back-link only-mobile" href="/">&larr; Back to the site</a>
     </div>
   </header>
 
