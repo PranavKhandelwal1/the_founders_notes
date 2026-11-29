@@ -121,16 +121,18 @@
       width: 44px
    }
 
+   /* calendar icon only: the label stays available to screen readers via aria-label */
    .fab-call {
-      width: auto;
-      gap: .5rem;
-      padding: 0 1rem;
-      font-size: .875rem
+      width: 44px;
+      gap: 0;
+      padding: 0;
+      font-size: 0;
+      justify-content: center
    }
 
    .fab-call svg {
-      width: 16px;
-      height: 16px
+      width: 20px;
+      height: 20px
    }
 }
 
