@@ -346,6 +346,8 @@ const setNote = (kind, html) => { msgNote.className = 'note' + (kind ? ' ' + kin
 const gmailUrl = (subject, body) => 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(CONFIG.email) + (isSet(CONFIG.emailCopy) ? '&cc=' + encodeURIComponent(CONFIG.emailCopy) : '') + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body || '');
 const fallbackLinks = (subject, body) => '<a href="' + esc(gmailUrl(subject, body)) + '" target="_blank" rel="noopener">Open in Gmail</a>, <a href="' + esc(mailto(subject) + '&body=' + encodeURIComponent(body)) + '">open your email app</a>, or write to <strong>' + esc(CONFIG.email) + '</strong>.';
 const openMail = (subject, body) => { const a = document.createElement('a'); a.href = mailto(subject) + (isSet(CONFIG.emailCopy) ? '&cc=' + encodeURIComponent(CONFIG.emailCopy) : '') + '&body=' + encodeURIComponent(body); a.className = 'sr-only'; document.body.appendChild(a); a.click(); a.remove(); };
+// clear the red outline as soon as a field is corrected
+['#mName', '#mEmail', '#mMsg'].forEach(sel => { const f = $(sel); if (f) f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true' && f.value.trim() && f.checkValidity()) f.removeAttribute('aria-invalid'); }); });
 msgForm.addEventListener('submit', async e => {
   e.preventDefault();
   const checks = [['#mName', 'Please add your name.'], ['#mEmail', 'Please enter a valid email address so I can reply.'], ['#mMsg', 'Please write a short message.']];

@@ -46,6 +46,20 @@
     if (wide.addEventListener) { wide.addEventListener('change', onWide); } else { wide.addListener(onWide); }
   }
 
+  /* ---------- Stagger: children of a revealed section fade up one after another ---------- */
+  [].slice.call(document.querySelectorAll('.pricing-grid, .benefits, .steps, .risk-grid, .faq-list')).forEach(function (g) {
+    [].slice.call(g.children).forEach(function (c, i) { c.classList.add('stagger'); c.style.setProperty('--s', Math.min(i, 6)); });
+  });
+  [].slice.call(document.querySelectorAll('.risk-item')).forEach(function (c, i) {
+    if (!c.classList.contains('stagger')) { c.classList.add('stagger'); c.style.setProperty('--s', i); }
+  });
+  /* once a staggered item has appeared, drop the class so hover transitions are instant again */
+  [].slice.call(document.querySelectorAll('.stagger')).forEach(function (c) {
+    c.addEventListener('transitionend', function (e) {
+      if (e.target === c && e.propertyName === 'opacity') { c.classList.remove('stagger'); c.style.removeProperty('--s'); }
+    });
+  });
+
   /* ---------- Scroll reveals: once per section, no scroll listeners ---------- */
   var revealItems = [].slice.call(document.querySelectorAll('.reveal'));
   if (hasObserver) {
@@ -108,7 +122,19 @@
       var max = track.scrollWidth - track.clientWidth - 1;
       prevBtn.disabled = track.scrollLeft <= 1;
       nextBtn.disabled = track.scrollLeft >= max;
+      if (dots.length) {
+        var idx = Math.round(track.scrollLeft / (step() || 1));
+        if (track.scrollLeft >= max) idx = dots.length - 1;
+        dots.forEach(function (d, i) { d.classList.toggle('is-on', i === idx); });
+      }
     };
+    var dotsWrap = document.getElementById('carousel-dots');
+    var dots = [];
+    if (dotsWrap) {
+      [].slice.call(track.querySelectorAll('.price-card')).forEach(function () {
+        var d = document.createElement('span'); d.className = 'dot'; dotsWrap.appendChild(d); dots.push(d);
+      });
+    }
     var go = function (dir) {
       track.scrollBy({ left: dir * step(), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     };
@@ -142,18 +168,38 @@
 
   if (form) {
     var say = function (msg, cls) { statusEl.textContent = msg; statusEl.className = 'form-status body-5 ' + (cls || ''); };
+    var checks = {
+      name: function (v) { return !!v; },
+      email: function (v) { return /^\S+@\S+\.\S+$/.test(v); },
+      message: function (v) { return !!v; }
+    };
+    var errId = { name: 'enq-name-err', email: 'enq-email-err', message: 'enq-msg-err' };
+    var mark = function (el, ok) {
+      el.classList.toggle('is-invalid', !ok);
+      if (ok) { el.removeAttribute('aria-invalid'); } else { el.setAttribute('aria-invalid', 'true'); }
+      var er = document.getElementById(errId[el.name]);
+      if (er) er.hidden = ok;
+    };
+    Object.keys(checks).forEach(function (n) {
+      var el = form.elements[n];
+      el.addEventListener('blur', function () { if (el.value.trim() || el.classList.contains('is-invalid')) mark(el, checks[n](el.value.trim())); });
+      el.addEventListener('input', function () { if (el.classList.contains('is-invalid') && checks[n](el.value.trim())) mark(el, true); });
+    });
+    var sending = false;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (sending) return;
       var f = form.elements, bad = null;
-      ['name', 'email', 'message'].forEach(function (n) {
-        var ok = f[n].value.trim() && (n !== 'email' || /^\S+@\S+\.\S+$/.test(f[n].value.trim()));
-        f[n].classList.toggle('is-invalid', !ok);
+      Object.keys(checks).forEach(function (n) {
+        var ok = checks[n](f[n].value.trim());
+        mark(f[n], ok);
         if (!ok && !bad) bad = f[n];
       });
-      if (bad) { say('Please fill in your name, a valid email and a message.', 'is-error'); bad.focus(); return; }
+      if (bad) { say('Please check the highlighted fields.', 'is-error'); bad.focus(); return; }
       if (f.botcheck.value) return;
       var btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true; say('Sending…');
+      var label = btn.innerHTML;
+      sending = true; btn.disabled = true; btn.textContent = 'Sending…'; say('Sending…');
       var data = {
         name: f.name.value.trim(), email: f.email.value.trim(), service: f.service.value,
         website: f.website.value.trim(), message: f.message.value.trim(),
@@ -165,13 +211,51 @@
           body: JSON.stringify(Object.assign({ access_key: k }, data))
         }).then(function (r) { return r.json(); }).then(function (r) { return !!r.success; }, function () { return false; });
       })).then(function (res) {
-        btn.disabled = false;
-        if (res.some(Boolean)) { form.reset(); say('Thank you. Your message is on its way, and I’ll reply within one working day.', 'is-ok'); }
-        else {
-          say('Sorry, that did not send. Please email hello@thefoundersnotes.com instead.', 'is-error');
+        sending = false; btn.disabled = false; btn.innerHTML = label;
+        if (res.some(Boolean)) {
+          form.reset();
+          say('Thank you, ' + data.name.split(' ')[0] + '. Your message is on its way, and I’ll reply within one working day.', 'is-ok');
+        } else {
+          say('Sorry, that did not send. Your message is still here, so you can try again or email hello@thefoundersnotes.com.', 'is-error');
         }
+        statusEl.focus();
       });
     });
+  }
+
+  /* ---------- Smooth anchors (respect reduced motion) ---------- */
+  [].slice.call(document.querySelectorAll('a[href^="#"]')).forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1);
+      var t = id && document.getElementById(id);
+      if (!t) return;
+      e.preventDefault();
+      t.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+    });
+  });
+
+  /* ---------- Mobile sticky "Start a project" bar ---------- */
+  var sticky = document.getElementById('sticky-cta');
+  if (sticky && hasObserver) {
+    var heroEl = document.querySelector('.hero') || document.getElementById('hero-title');
+    var state = { hero: true, form: false };
+    var apply = function () {
+      var show = !state.hero && !state.form;
+      sticky.hidden = false;
+      sticky.classList.toggle('is-on', show);
+      sticky.toggleAttribute('inert', !show);
+    };
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.target === heroEl) state.hero = en.isIntersecting;
+        else state.form = en.isIntersecting;
+      });
+      apply();
+    });
+    if (heroEl) so.observe(heroEl);
+    var fs = document.getElementById('enquire'); if (fs) so.observe(fs);
+    apply();
   }
 
   /* ---------- Screenshot fallback ---------- */

@@ -133,3 +133,21 @@
       height: 16px
    }
 }
+
+/* Anchor links land below the sticky header, not under it */
+html { scroll-padding-top: 88px; }
+
+/* ===== Gentle motion (see js/motion.js) ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .mo { opacity: 0; transform: translateY(18px); }
+  .mo.mo-in { opacity: 1; transform: none; transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+  .btn:active, .nav-cta:active { transform: scale(.98); }
+  .btn, .nav-cta { transition: background .2s, opacity .2s, transform .2s; }
+  .card, .lead, .service, .cat-tile { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s cubic-bezier(.22,1,.36,1), border-color .25s; }
+  .card:hover, .cat-tile:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -22px rgba(12,15,20,.35); }
+  .faq-item[open] > :not(summary) { animation: fn-faq .4s cubic-bezier(.22,1,.36,1); }
+  @keyframes fn-faq { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  .msg input:focus, .msg textarea:focus, .msg select:focus, .nl input:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus, #3f6b52) 16%, transparent); transition: box-shadow .25s; }
+  .note.ok, .note.err { animation: fn-faq .4s cubic-bezier(.22,1,.36,1); }
+  .site-footer a, footer a { transition: color .2s; }
+}

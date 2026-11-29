@@ -1340,3 +1340,54 @@ main { counter-reset: sec; }
 @media (forced-colors: active) {
   .hero-title { animation: none; background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
 }
+
+/* ===== UX improvements ===== */
+.field-error{margin:8px 0 0;font-size:.8125rem;line-height:1.4;color:#a3392b}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:#a3392b}
+.form-status{scroll-margin-top:96px;outline:none}
+.form-alt{margin:16px 0 0;color:var(--muted,#6b665a)}
+.form-alt a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.btn[disabled]{opacity:.65;cursor:progress}
+html{scroll-padding-top:72px}
+.carousel-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.carousel-dots .dot{width:8px;height:8px;border-radius:9999px;background:#cfc7b5;transition:width .3s cubic-bezier(0.22,1,0.36,1),background-color .3s}
+.carousel-dots .dot.is-on{width:24px;background:var(--accent)}
+.sticky-cta{display:none}
+@media (max-width:47.99rem){
+  .sticky-cta{display:block;position:fixed;left:16px;right:16px;bottom:16px;z-index:40;transform:translateY(160%);opacity:0;transition:transform .35s cubic-bezier(0.22,1,0.36,1),opacity .35s;pointer-events:none}
+  .sticky-cta.is-on{transform:none;opacity:1;pointer-events:auto}
+  .sticky-cta .btn{width:100%;justify-content:center;min-height:48px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .site-footer{padding-bottom:88px}
+}
+@media (prefers-reduced-motion:reduce){.sticky-cta,.carousel-dots .dot{transition:none}}
+
+/* ===== Animation pass ===== */
+@media (prefers-reduced-motion:no-preference){
+  /* hero entrance */
+  .js .hero .eyebrow,.js .hero .hero-sub,.js .hero .hero-actions,.js .hero .hero-visual{opacity:0;transform:translateY(20px);animation:bwu-up .9s cubic-bezier(0.22,1,0.36,1) forwards}
+  .js .hero .eyebrow{animation-delay:.05s}
+  .js .hero .hero-sub{animation-delay:.45s}
+  .js .hero .hero-actions{animation-delay:.6s}
+  .js .hero .hero-visual{animation-delay:.35s;transform:translateY(32px) scale(.98)}
+  @keyframes bwu-up{to{opacity:1;transform:none}}
+  /* hero headline: rises in while the shine keeps running */
+  .js .hero-title{opacity:0;transform:translateY(.3em);animation:bwu-up .9s cubic-bezier(0.22,1,0.36,1) .12s forwards,hero-shine 5s cubic-bezier(0.37,0,0.63,1) 1.2s infinite}
+  /* staggered children as a section reveals */
+  .js .stagger{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1),transform .7s cubic-bezier(0.22,1,0.36,1);transition-delay:calc(var(--s,0) * 90ms)}
+  .js .is-in .stagger,.js .stagger.is-in{opacity:1;transform:none}
+  /* hover lift */
+  .card,.price-card,.risk-item{transition:transform .35s cubic-bezier(0.22,1,0.36,1),box-shadow .35s cubic-bezier(0.22,1,0.36,1),border-color .3s}
+  .card:hover,.price-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(20,18,11,.28)}
+  /* arrows nudge */
+  .btn span[aria-hidden="true"]{display:inline-block;transition:transform .3s cubic-bezier(0.22,1,0.36,1)}
+  .btn:hover span[aria-hidden="true"]{transform:translateX(4px)}
+  .btn:active{transform:scale(.98)}
+  /* FAQ answers ease open */
+  .faq-item[open] > :not(summary){animation:bwu-faq .45s cubic-bezier(0.22,1,0.36,1)}
+  @keyframes bwu-faq{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  /* form focus + feedback */
+  .field input,.field textarea,.field select{transition:border-color .25s,box-shadow .25s}
+  .field input:focus,.field textarea:focus,.field select:focus{box-shadow:0 0 0 4px rgba(63,107,82,.14)}
+  .form-status.is-ok,.form-status.is-error{animation:bwu-up .5s cubic-bezier(0.22,1,0.36,1)}
+  .field-error:not([hidden]){animation:bwu-up .3s cubic-bezier(0.22,1,0.36,1)}
+}
