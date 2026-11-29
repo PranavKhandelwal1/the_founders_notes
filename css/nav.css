@@ -153,3 +153,15 @@ html { scroll-padding-top: 88px; }
   .note.ok, .note.err { animation: fn-faq .4s cubic-bezier(.22,1,.36,1); }
   .site-footer a, footer a { transition: color .2s; }
 }
+
+/* ===== Footer on the standalone pages (privacy, 404): same groups as the main footer ===== */
+.page-foot { padding: 3rem 0 2rem !important }
+.pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem }
+@media (min-width: 760px) { .pf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+.page-foot h2 { margin: 0 0 .75rem; padding-bottom: .6rem; border-bottom: 1px solid rgba(255,255,255,.14); font: 600 .75rem/1.2 var(--f-mono, ui-monospace, monospace); letter-spacing: .14em; text-transform: uppercase; color: #fff }
+.page-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem }
+.pf-grid a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none !important; color: #B7BEC9 }
+.pf-grid a:hover, .pf-bottom a:hover { color: #fff; text-decoration: underline !important }
+.pf-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,.14); font-size: .9rem }
+.pf-bottom nav { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem }
+.pf-bottom a { text-decoration: none !important; color: #E4E9F1 }

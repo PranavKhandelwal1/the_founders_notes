@@ -7,6 +7,40 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var hasObserver = 'IntersectionObserver' in window;
 
+  /* ---------- Conversion events for Google Tag Manager (queued locally; nothing is sent unless the visitor accepts cookies) ---------- */
+  var fnTrack = function (name, params) { try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: name }, params || {})); } catch (_) { } };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (/calendly\.com/i.test(h)) fnTrack('book_call_click', { placement: a.closest('.hero') ? 'hero' : a.closest('.site-header, .mobile-menu') ? 'nav' : 'page' });
+    else if (a.hasAttribute('data-service')) fnTrack('services_cta_click', { service: a.getAttribute('data-service') });
+  });
+
+  /* ---------- Theme toggle (shares the "theme" choice with the rest of the site) ---------- */
+  var themeBtn = document.getElementById('themeBtn');
+  if (themeBtn) {
+    var sysDark = window.matchMedia('(prefers-color-scheme: dark)');
+    var isDark = function () {
+      var t = doc.getAttribute('data-theme');
+      return t ? t === 'dark' : sysDark.matches;
+    };
+    var paint = function () {
+      var d = isDark();
+      themeBtn.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode');
+      themeBtn.setAttribute('title', d ? 'Switch to light mode' : 'Switch to dark mode');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', d ? '#121110' : '#FFFFFF');
+    };
+    themeBtn.addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark';
+      doc.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) { }
+      paint();
+    });
+    paint();
+  }
+
   /* ---------- Mobile menu ---------- */
   var toggle = document.querySelector('.nav-toggle');
   var menu = document.getElementById('mobile-menu');
@@ -213,6 +247,7 @@
       })).then(function (res) {
         sending = false; btn.disabled = false; btn.innerHTML = label;
         if (res.some(Boolean)) {
+          fnTrack('services_enquiry_submit', { service: data.service });
           form.reset();
           say('Thank you, ' + data.name.split(' ')[0] + '. Your message is on its way, and I’ll reply within one working day.', 'is-ok');
         } else {

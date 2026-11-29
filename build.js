@@ -155,7 +155,8 @@ const outFile = routePath => path.join(OUT, routePath === '/' ? 'index.html' : r
   /* ---------- 6. Sitemap and robots.txt ---------- */
   /* Pages that ask search engines not to index them (thin tag and category pages) stay out of the sitemap. */
   const isNoindex = r => /<meta name="robots" content="noindex/i.test(pages[r] || '');
-  const urls = [...routes.filter(r => !isNoindex(r)), '/privacy.html'];
+  const SITEMAP_SKIP = new Set(['/website-terms/', '/refund-policy/']);   // linked only from the Build With Us page, so kept out of the sitemap
+  const urls = [...routes.filter(r => !isNoindex(r) && !SITEMAP_SKIP.has(r)), '/privacy.html'];
   /* lastmod: a story page uses its own published date; the home page and the stories list use the newest story date.
      Pages with no honest date carry none, because Google ignores dates that are always "today". */
   const lastmod = {}; let newest = '';

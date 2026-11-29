@@ -516,9 +516,19 @@ body[data-page="home"] .f-cta {
    gap: .4rem 1.6rem
 }
 
-/* ---------- Footer: four columns ---------- */
+/* ---------- Footer: brand + four link columns (two per row on phones) ---------- */
 .f-grid {
-   grid-template-columns: 1fr
+   grid-template-columns: 1fr 1fr;
+   gap: 2rem 1.25rem
+}
+
+.f-brand {
+   grid-column: 1 / -1
+}
+
+@media (max-width: 639px) {
+   .f-col h3 { padding-bottom: .6rem }
+   .f-col a { min-height: 40px; font-size: .98rem }
 }
 
 @media (min-width: 640px) {
@@ -533,7 +543,7 @@ body[data-page="home"] .f-cta {
 
 @media (min-width: 980px) {
    .f-grid {
-      grid-template-columns: 1.5fr 1fr 1fr 1fr
+      grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr
    }
 
    .f-brand {
@@ -611,3 +621,9 @@ button.btn,
 header .nav-cta-m {
    font-size: .95rem
 }
+
+/* ---------- Footer bottom bar: copyright left, legal links right ---------- */
+.f-copy { display: grid; gap: .15rem }
+.f-copy p { margin: 0 }
+.f-meta { justify-content: flex-end }
+@media (max-width: 640px) { .f-meta { justify-content: flex-start } }
