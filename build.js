@@ -135,7 +135,7 @@ const outFile = routePath => path.join(OUT, routePath === '/' ? 'index.html' : r
 
   /* ---------- 5. Copy the files the site needs ---------- */
   for (const d of ['css', 'js', 'data', 'images', 'assets']) fs.cpSync(path.join(ROOT, d), path.join(OUT, d), { recursive: true });
-  for (const f of ['privacy.html', '404.html', '.nojekyll', 'CNAME', 'favicon.ico']) if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
+  for (const f of ['privacy.html', '404.html', '.nojekyll', 'CNAME', 'favicon.ico', 'llms.txt', 'BingSiteAuth.xml']) if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
   // Cache-busting: add ?v=<fingerprint of the file> to every css/js/data link, so browsers and the CDN fetch a changed file straight away
   const crypto = require('crypto');
   const stamp = html => html.replace(/(["'(])(\/(?:css|js|data)\/[\w.-]+\.(?:css|js))(?=["')])/g, (m, q, u) => {
