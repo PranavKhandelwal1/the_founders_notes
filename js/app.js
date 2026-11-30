@@ -501,6 +501,7 @@ function applyConfig() {
   const setLink = (sel, url) => $$(sel).forEach(e => { e.href = url; if (external(url)) { e.target = '_blank'; e.rel = 'noopener'; } });
   setLink('[data-wa-link]', waUrl());
   setLink('[data-insta-link]', igUrl());
+  $$('[data-x-link]').forEach(e => { if (isSet(CONFIG.x)) { e.href = CONFIG.x; e.target = '_blank'; e.rel = 'noopener'; } else e.hidden = true; });
   $$('[data-fb-link]').forEach(e => { if (isSet(CONFIG.facebook)) { e.href = CONFIG.facebook; e.target = '_blank'; e.rel = 'noopener'; } else e.hidden = true; });
   setLink('[data-cal-link]', calUrl());
   $$('[data-linkedin-link]').forEach(e => { if (isSet(CONFIG.linkedin)) { e.href = CONFIG.linkedin; e.target = '_blank'; e.rel = 'me noopener'; } else if (e.matches('.f-owner')) e.removeAttribute('href'); else e.hidden = true; });

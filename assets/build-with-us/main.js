@@ -322,3 +322,11 @@
     if (img.complete && img.naturalWidth === 0) mark();
   });
 })();
+
+/* Testimonial: show the original email when "Original feedback verified via email" is clicked */
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('[data-tm-proof]');
+  var d = document.getElementById('tm-dialog');
+  if (t && d && d.showModal) { d.showModal(); return; }
+  if (d && e.target === d && d.close) d.close();
+});

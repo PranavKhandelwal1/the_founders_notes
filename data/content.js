@@ -129,7 +129,7 @@ const AUDIT = {
   text: "Send me your website or Instagram link page and I will check ten things: speed on a phone, clarity, booking, contact details, local search basics and more. You get a short written note, with no obligation."
 };
 
-/* What featured founders say. Add real quotes only, with their permission. The section stays hidden while this list is empty.
+/* What clients and featured founders say. Add real quotes only, with their permission. The section stays hidden while this list is empty.
    Example: { quote: "It was an easy, friendly process.", name: "Founder name", business: "Business name" } */
 const TESTIMONIALS = [];
 

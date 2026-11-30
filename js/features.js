@@ -548,7 +548,7 @@ function renderExtras() {
   const vs = $('#voices');
   if (vs) {
     vs.hidden = !TESTIMONIALS.length;
-    $('#voicesGrid').innerHTML = TESTIMONIALS.map(t => `<figure class="voice"><blockquote><p>“${esc(t.quote)}”</p></blockquote><figcaption class="mono">${esc(t.name)}${t.business ? ', ' + esc(t.business) : ''}</figcaption></figure>`).join('');
+    $('#voicesGrid').innerHTML = TESTIMONIALS.map(t => `<figure class="voice${t.quote.length > 220 ? ' voice--long' : ''}"><blockquote><p>“${esc(t.quote)}”</p></blockquote><figcaption class="mono">${esc(t.name)}${t.business ? ', ' + esc(t.business) : ''}</figcaption></figure>`).join('');
   }
   const pk = $('#packages');
   if (pk) pk.innerHTML = PACKAGES.map(p => `<article class="pack${p.popular ? ' popular' : ''}">${p.popular ? '<span class="pop-tag mono">Most popular</span>' : ''}<h3>${esc(p.title)}</h3><p class="price mono">${esc(p.price || 'Ask for a quote')}</p><p>${esc(p.text)}</p><ul>${p.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul><a class="btn ${p.popular ? 'btn-cta' : 'btn-line'}" href="/contact/" data-prefill="${esc("Hi, I'd like to ask about the " + p.title + ". My business and what I need: ")}">Ask about this</a></article>`).join('');
@@ -599,3 +599,10 @@ function initFeatures() {
   const sel = $('#filters');
   if (sel) sel.addEventListener('change', e => { if (e.target.id === 'fCountry') location.href = e.target.value; });
 }
+/* Testimonial: show the original email when "Original feedback verified via email" is clicked */
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('[data-tm-proof]');
+  var d = document.getElementById('tm-dialog');
+  if (t && d && d.showModal) { d.showModal(); return; }
+  if (d && e.target === d && d.close) d.close();
+});
