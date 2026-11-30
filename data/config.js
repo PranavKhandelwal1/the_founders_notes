@@ -17,6 +17,8 @@ const CONFIG = {
   formEndpoint: "",                       // optional: your own form service URL (Formspree, Web3Forms...). Leave empty to use the built-in FormSubmit setup.
   formAccessKey: "3a93115a-ec37-492c-98a8-a885f6e8da09",                     // optional: free Web3Forms access key (web3forms.com). If set, forms use it instead of FormSubmit. No activation step needed.
   formAccessKeyExtra: "b2147287-6391-4943-a66f-93cf2babd7fb",                 // second free Web3Forms access key, created for your SECOND email (thefoundersnotes09@gmail.com). Every form is then delivered to both inboxes. Leave empty to use one inbox only.
+  captcha: true,                          // "I'm not a robot" check on every form (hCaptcha, free through Web3Forms). Needs hCaptcha switched on for the key in your Web3Forms dashboard. true = on, false = off.
+  captchaSiteKey: "",                     // leave empty to use Web3Forms' shared hCaptcha key; paid plans can add their own site key here.
   emailCopy: "thefoundersnotes09@gmail.com", // second inbox: also added as CC when a visitor's email app opens as the fallback
   siteUrl:  "https://thefoundersnotes.com",                        // your live address once you have a domain, e.g. "https://foundersnotes.com" (used for share links, canonical link and preview images)
   newsletterEndpoint: "",                 // optional: Mailchimp / Buttondown / Formspree form URL for newsletter sign-ups. Leave empty to receive each sign-up by email.

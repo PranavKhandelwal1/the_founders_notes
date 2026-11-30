@@ -1564,3 +1564,9 @@ html:not([data-theme="light"]) .work-own .chip::before{background:#1f9d57}
 /* Footer bottom bar */
 .footer-copy { display: grid; gap: 2px; }
 .footer-copy p { margin: 0; }
+
+/* "I'm not a robot" check (hCaptcha) */
+.fn-captcha{min-height:78px;margin:6px 0 14px;max-width:100%;overflow:hidden}
+.fn-captcha:empty::before{content:"Security check loads when you start typing.";display:flex;align-items:center;min-height:78px;font-size:13px;opacity:.65}
+.fn-captcha[hidden]{display:none}
+@media (max-width:360px){.fn-captcha>div{transform:scale(.88);transform-origin:0 0}}

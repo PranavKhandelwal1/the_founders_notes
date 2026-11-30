@@ -415,9 +415,10 @@ function wireForm(form, build) {
       say('', 'Your email app should open with the message ready. If it did not: ' + fallbackLinks(subject, body));
       return;
     }
+    const human = captcha.require(form, say); if (!human) return;
     const label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…'; say('', 'Sending…');
     try {
-      await postForm(fields, subject, replyTo, { endpoint });
+      await postForm(fields, subject, replyTo, { endpoint, captcha: human });
       track(form.id === 'newsletterForm' ? 'newsletter_signup' : 'nomination_submit');
       say('ok', form.dataset.thanks || 'Thank you, that has been sent.');
       form.reset();
@@ -425,7 +426,7 @@ function wireForm(form, build) {
       console.warn('Form was not delivered:', err && err.message);
       openMail(subject, body);
       say('err', 'That did not send directly, so your email app should open with the message ready. If it did not: ' + fallbackLinks(subject, body) + reasonNote(err));
-    } finally { btn.disabled = false; btn.textContent = label; }
+    } finally { captcha.reset(form); btn.disabled = false; btn.textContent = label; }
   });
 }
 
@@ -508,19 +509,20 @@ function wireStoryForm() {
     const subject = 'Application: ' + v('#sName') + ' (' + v('#sBiz') + ')' + (invCode ? ' [invite ' + invCode + ']' : ''), replyTo = v('#sEmail');
     const body = answers.map(([q, a]) => q + '\n' + a).join('\n\n');
     if (location.protocol === 'file:') { openMail(subject, body); say('', 'Your email app should open with your answers ready. If it did not: ' + fallbackLinks(subject, body)); return; }
+    const human = captcha.require(form, say); if (!human) return;
     const payload = Object.fromEntries(answers);
     const label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…'; say('', 'Sending your application…');
     try {
-      const { photoSent } = await postForm(payload, subject, replyTo, { file });
+      const { photoSent } = await postForm(payload, subject, replyTo, { file, captcha: human });
       track('application_submit', { has_photo: !!file });
       store.del();
       showDone(answers, v('#sName'), replyTo, file && !photoSent ? subject : '');
-      form.reset(); progress(true); ds.textContent = '';
+      captcha.reset(form); form.reset(); progress(true); ds.textContent = '';
     } catch (err) {
       console.warn('Application was not delivered:', err && err.message);
       openMail(subject, body);
       say('err', 'That did not send directly, so your email app should open with your answers ready (your answers are still here and saved). If it did not: ' + fallbackLinks(subject, body) + (file ? '<br><small>Please attach your photo to that email.</small>' : '') + reasonNote(err));
-    } finally { btn.disabled = false; btn.textContent = label; }
+    } finally { captcha.reset(form); btn.disabled = false; btn.textContent = label; }
   });
 
   function showDone(answers, name, email, photoSubject) {

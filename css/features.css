@@ -586,3 +586,10 @@ footer, .site-footer { border-top-left-radius: 32px; border-top-right-radius: 32
 #services { padding-bottom: clamp(36px, 5vw, 64px) }
 #sv-trust { border-top: 0; padding-block: 0 clamp(36px, 5vw, 64px) }
 #sv-services { border-top: 0; padding-top: clamp(24px, 4vw, 48px) }
+
+/* "I'm not a robot" check (hCaptcha) */
+.fn-captcha{min-height:78px;margin:6px 0 14px;max-width:100%;overflow:hidden}
+.fn-captcha:empty::before{content:"Security check loads when you start typing.";display:flex;align-items:center;min-height:78px;font-size:13px;opacity:.65}
+.fn-captcha[hidden]{display:none}
+@media (max-width:360px){.fn-captcha>div{transform:scale(.88);transform-origin:0 0}}
+.nl .fn-captcha{grid-column:1 / -1;margin:0}

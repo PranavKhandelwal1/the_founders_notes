@@ -318,13 +318,51 @@ document.addEventListener('click', e => {
   if (a.dataset.track) { const p = { placement: placeOf(a) }; ['story', 'method'].forEach(k => { if (a.dataset[k]) p[k] = a.dataset[k]; }); track(a.dataset.track, p); }
 });
 
+/* ---------- "I'm not a robot" check: hCaptcha, free through Web3Forms (see CONFIG.captcha). Loads only when someone starts using a form. ---------- */
+const CAPTCHA_ON = CONFIG.captcha !== false && !/jsdom/i.test(navigator.userAgent);
+const captcha = (() => {
+  const KEY = (CONFIG.captchaSiteKey || '').trim() || '50b2fe65-b00b-4b9e-ad62-3ba471098be2';
+  let state = 'idle';
+  const boxes = () => $$('[data-fn-captcha]');
+  const draw = box => {
+    if (state !== 'ready' || box._wid !== undefined || !window.hcaptcha) return;
+    box.textContent = '';
+    box._wid = window.hcaptcha.render(box, { sitekey: KEY, theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light' });
+  };
+  const load = () => {
+    if (!CAPTCHA_ON || state !== 'idle' || location.protocol === 'file:') return;
+    state = 'loading';
+    window.fnCaptchaReady = () => { state = 'ready'; boxes().forEach(draw); };
+    const s = document.createElement('script'); s.src = 'https://js.hcaptcha.com/1/api.js?render=explicit&onload=fnCaptchaReady'; s.async = true; s.defer = true;
+    s.onerror = () => { state = 'idle'; };
+    document.head.appendChild(s);
+  };
+  if (CONFIG.captcha === false && !/jsdom/i.test(navigator.userAgent)) boxes().forEach(b => { b.hidden = true; });   // never during the build, or it would be baked into the pages
+  ['focusin', 'pointerdown', 'touchstart'].forEach(ev => document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('form') && e.target.closest('form').querySelector('[data-fn-captcha]')) load(); }, { passive: true }));
+  return {
+    on: CAPTCHA_ON,
+    /* Returns the visitor's token, or '' (and says why) if they have not ticked the box yet. */
+    require(form, say) {
+      if (!CAPTCHA_ON || location.protocol === 'file:') return 'off';
+      const box = form.querySelector('[data-fn-captcha]'); if (!box) return 'off';
+      load();
+      const tok = box._wid !== undefined && window.hcaptcha ? window.hcaptcha.getResponse(box._wid) : '';
+      if (!tok) { say('err', 'Please tick \u201cI\u2019m not a robot\u201d before sending.'); box.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      return tok;
+    },
+    reset(form) { const box = form.querySelector('[data-fn-captcha]'); if (box && box._wid !== undefined && window.hcaptcha) { try { window.hcaptcha.reset(box._wid); } catch (_) { } } }
+  };
+})();
+
 /* Delivers one submission to every inbox. Web3Forms ties each free key to one email, so a second key (CONFIG.formAccessKeyExtra) reaches the second inbox.
    Succeeds if at least one copy arrives. Returns { photoSent }. */
 async function postForm(fields, subject, replyTo, opts) {
   opts = opts || {}; const file = opts.file, base = Object.assign({}, fields, { _replyto: replyTo, _subject: subject, _template: 'table', _captcha: 'false' });
+  const checked = opts.captcha && opts.captcha !== 'off'; if (checked) base['h-captcha-response'] = opts.captcha;
   const custom = (opts.endpoint || CONFIG.formEndpoint || '').trim();
   const targets = custom ? [{ url: custom, extra: {} }]
     : [CONFIG.formAccessKey, CONFIG.formAccessKeyExtra].filter(isSet).map(k => ({ url: 'https://api.web3forms.com/submit', extra: { access_key: k.trim(), subject, from_name: CONFIG.brand + ' website', replyto: replyTo } }));
+  if (checked && targets.length > 1) targets.length = 1;   // a robot-check token works once, so the second inbox gets its copy by email forwarding instead
   if (!targets.length) targets.push({ url: 'https://formsubmit.co/ajax/' + CONFIG.email, extra: {} });
   const one = async (t, withFile) => {
     const data = Object.assign({}, base, t.extra); let res;
@@ -363,18 +401,20 @@ msgForm.addEventListener('submit', async e => {
     setNote('', 'Your email app should open with the message ready. If it did not: ' + fallbackLinks(subject, body));
     return;
   }
+  const human = captcha.require(msgForm, setNote); if (!human) return;
   const label = msgBtn.textContent;
   msgBtn.disabled = true; msgBtn.textContent = 'Sending\u2026'; setNote('', 'Sending your message\u2026');
   try {
-    await postForm({ name: n, email: em, business: biz, website_or_instagram: link, enquiry_type: type, message: msg }, subject, em);
+    await postForm({ name: n, email: em, business: biz, website_or_instagram: link, enquiry_type: type, message: msg }, subject, em, { captcha: human });
     track('contact_submit', { enquiry_type: type });
     setNote('ok', 'Thank you. Your message has been sent, and I will reply to ' + esc(em) + '.');
-    msgForm.reset(); $$('#msgForm [aria-invalid]').forEach(f => f.removeAttribute('aria-invalid'));
+    msgForm.reset(); captcha.reset(msgForm); $$('#msgForm [aria-invalid]').forEach(f => f.removeAttribute('aria-invalid'));
   } catch (err) {
     console.warn('Contact form was not delivered:', err && err.message);
     openMail(subject, body);
     setNote('err', 'That did not send directly, so your email app should open with the message ready. If it did not: ' + fallbackLinks(subject, body) + reasonNote(err));
   } finally {
+    captcha.reset(msgForm);
     msgBtn.disabled = false; msgBtn.textContent = label;
   }
 });

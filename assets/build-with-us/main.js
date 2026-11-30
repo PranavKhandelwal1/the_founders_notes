@@ -184,7 +184,9 @@
   }
 
   /* ---------- Enquiry form ---------- */
-  var KEYS = ['3a93115a-ec37-492c-98a8-a885f6e8da09', 'b2147287-6391-4943-a66f-93cf2babd7fb'];
+  /* One key only: a robot-check token works once. The second inbox gets its copy by Gmail forwarding. */
+  var KEY = '3a93115a-ec37-492c-98a8-a885f6e8da09';
+  var HCAPTCHA_KEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2';
   var form = document.getElementById('enquire-form');
   var statusEl = document.getElementById('enquire-status');
   var serviceSel = document.getElementById('enq-service');
@@ -219,6 +221,23 @@
       el.addEventListener('blur', function () { if (el.value.trim() || el.classList.contains('is-invalid')) mark(el, checks[n](el.value.trim())); });
       el.addEventListener('input', function () { if (el.classList.contains('is-invalid') && checks[n](el.value.trim())) mark(el, true); });
     });
+    /* "I'm not a robot" (hCaptcha via Web3Forms), loaded when the visitor first touches the form */
+    var capBox = form.querySelector('[data-fn-captcha]'), capState = 'idle', capId;
+    var capDraw = function () {
+      if (capState !== 'ready' || capId !== undefined || !window.hcaptcha || !capBox) return;
+      capBox.textContent = '';
+      capId = window.hcaptcha.render(capBox, { sitekey: HCAPTCHA_KEY, theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light' });
+    };
+    var capLoad = function () {
+      if (!capBox || capState !== 'idle' || location.protocol === 'file:' || /jsdom/i.test(navigator.userAgent)) return;
+      capState = 'loading';
+      window.fnCaptchaReady = function () { capState = 'ready'; capDraw(); };
+      var s = document.createElement('script');
+      s.src = 'https://js.hcaptcha.com/1/api.js?render=explicit&onload=fnCaptchaReady'; s.async = true; s.defer = true;
+      s.onerror = function () { capState = 'idle'; };
+      document.head.appendChild(s);
+    };
+    ['focusin', 'pointerdown', 'touchstart'].forEach(function (ev) { form.addEventListener(ev, capLoad, { passive: true }); });
     var sending = false;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -231,6 +250,9 @@
       });
       if (bad) { say('Please check the highlighted fields.', 'is-error'); bad.focus(); return; }
       if (f.botcheck.value) return;
+      capLoad();
+      var token = capId !== undefined && window.hcaptcha ? window.hcaptcha.getResponse(capId) : '';
+      if (capBox && !token) { say('Please tick “I’m not a robot” before sending.', 'is-error'); capBox.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
       var btn = form.querySelector('button[type="submit"]');
       var label = btn.innerHTML;
       sending = true; btn.disabled = true; btn.textContent = 'Sending…'; say('Sending…');
@@ -239,14 +261,14 @@
         website: f.website.value.trim(), message: f.message.value.trim(),
         subject: 'Services enquiry: ' + f.service.value, from_name: 'The Founders Notes (services page)'
       };
-      Promise.all(KEYS.map(function (k) {
-        return fetch('https://api.web3forms.com/submit', {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(Object.assign({ access_key: k }, data))
-        }).then(function (r) { return r.json(); }).then(function (r) { return !!r.success; }, function () { return false; });
-      })).then(function (res) {
+      if (token) data['h-captcha-response'] = token;
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.assign({ access_key: KEY }, data))
+      }).then(function (r) { return r.json(); }).then(function (r) { return !!r.success; }, function () { return false; }).then(function (ok) {
         sending = false; btn.disabled = false; btn.innerHTML = label;
-        if (res.some(Boolean)) {
+        if (capId !== undefined && window.hcaptcha) { try { window.hcaptcha.reset(capId); } catch (_) { } }
+        if (ok) {
           fnTrack('services_enquiry_submit', { service: data.service });
           form.reset();
           say('Thank you, ' + data.name.split(' ')[0] + '. Your message is on its way, and I’ll reply within one working day.', 'is-ok');
