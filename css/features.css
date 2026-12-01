@@ -605,7 +605,7 @@ footer, .site-footer { border-top-left-radius: 32px; border-top-right-radius: 32
 .tm3-sub{margin:8px 0 0;font:400 clamp(.95rem,1.3vw,1.1rem)/1.4 var(--f-head);color:var(--muted)}
 .tm3{margin:0 auto;max-width:48rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2.2vw,24px);align-items:start;padding:clamp(18px,2.4vw,28px);background:var(--bg);border:1px solid var(--line);border-radius:clamp(20px,2.4vw,28px);box-shadow:0 2px 6px rgba(17,17,17,.03),0 18px 40px -24px rgba(17,17,17,.2)}
 .tm3-photo{width:clamp(56px,6vw,76px);height:clamp(56px,6vw,76px);border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--line)}
-.tm3-by{display:flex;align-items:center;gap:14px;font:400 clamp(.95rem,1.2vw,1.05rem)/1.2 var(--f-head);color:var(--muted)}
+.tm3-by{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font:400 clamp(.95rem,1.2vw,1.05rem)/1.2 var(--f-head);color:var(--muted)}
 .tm3-by strong{font-weight:600;color:var(--head)}
 .tm3-sep{width:1px;height:1.4em;background:var(--head)}
 .tm3-quote{margin:8px 0 0}
@@ -625,3 +625,5 @@ footer, .site-footer { border-top-left-radius: 32px; border-top-right-radius: 32
 .tm-close{position:absolute;top:-14px;right:-14px;width:34px;height:34px;border-radius:50%;border:0;background:#111;color:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .tm-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (max-width:520px){.tm-close{top:8px;right:8px}}
+
+@media (max-width:640px){.tm3-by .tm3-sep{display:none}}
