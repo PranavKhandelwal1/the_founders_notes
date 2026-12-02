@@ -1606,3 +1606,42 @@ html[data-theme="dark"] .tm3-photo{box-shadow:0 0 0 3px var(--paper,#181714),0 0
 html[data-theme="dark"] .tm3-eyebrow::before,html[data-theme="dark"] .tm3-eyebrow::after,html[data-theme="dark"] .tm3-sep{background:var(--ink)}
 
 @media (max-width:640px){.tm3-by .tm3-sep{display:none}}
+
+/* ---------- Services: two category carousels (Website, Marketing) ---------- */
+.svc-group + .svc-group { margin-top: clamp(48px, 6vw, 80px); }
+.svc-cat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 clamp(18px, 2.4vw, 28px); padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.svc-cat-n { margin: 0; text-transform: uppercase; letter-spacing: .18em; font-size: .72rem; color: var(--accent); }
+.svc-cat-title { margin: 0; font-size: clamp(1.8rem, 3.2vw, 2.6rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.05; color: var(--ink); }
+.svc-cat-count { margin: 0 0 0 auto; text-transform: uppercase; letter-spacing: .14em; font-size: .7rem; color: var(--ink-3); }
+
+/* room above and below the track so the card lift and shadow are not clipped */
+.svc-group .pricing-grid { padding: 12px 0 30px; margin: -12px 0 -14px; }
+
+/* smooth, luxury-style motion */
+.svc-group .pricing-grid .price-card {
+  transition: transform 600ms cubic-bezier(.22,1,.36,1), box-shadow 600ms cubic-bezier(.22,1,.36,1), border-color 350ms ease;
+  will-change: transform;
+}
+.svc-group .pricing-grid .price-card:hover,
+.svc-group .pricing-grid .price-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 48px -26px rgba(0,0,0,.85), 0 0 0 1px rgba(214,185,120,.18);
+}
+.svc-group .price-card .btn { transition: background-color 300ms ease, transform 400ms cubic-bezier(.22,1,.36,1); }
+.svc-group .price-card .btn span { display: inline-block; transition: transform 400ms cubic-bezier(.22,1,.36,1); }
+.svc-group .price-card .btn:hover span { transform: translateX(5px); }
+.svc-group .carousel-btn { transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, opacity 350ms ease, transform 400ms cubic-bezier(.22,1,.36,1), box-shadow 400ms ease; }
+.svc-group .carousel-btn svg { transition: transform 400ms cubic-bezier(.22,1,.36,1); }
+.svc-group .carousel-btn--next:hover:not(:disabled) svg { transform: translateX(3px); }
+.svc-group .carousel-btn--prev:hover:not(:disabled) svg { transform: translateX(-3px); }
+.svc-group .carousel-btn:hover:not(:disabled) { box-shadow: 0 16px 36px rgba(0,0,0,.6); }
+.svc-group .price-amount--custom small { font-size: .82rem; }
+@media (max-width: 47.99rem) { .svc-cat-count { margin-left: 0; width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .svc-group .pricing-grid .price-card,
+  .svc-group .price-card .btn span,
+  .svc-group .carousel-btn svg { transition: none; }
+  .svc-group .pricing-grid .price-card:hover,
+  .svc-group .price-card .btn:hover span,
+  .svc-group .carousel-btn:hover svg { transform: none; }
+}

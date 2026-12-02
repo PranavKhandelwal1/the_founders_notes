@@ -141,11 +141,14 @@
   }
 
 
-  /* ---------- Services carousel: previous / next buttons ---------- */
-  var track = document.getElementById('services-track');
-  var prevBtn = document.querySelector('[data-carousel-prev]');
-  var nextBtn = document.querySelector('[data-carousel-next]');
-  if (track && prevBtn && nextBtn) {
+  /* ---------- Services carousels: one per category, each independent ---------- */
+  [].slice.call(document.querySelectorAll('[data-svc-group]')).forEach(function (group) {
+    var track = group.querySelector('[data-carousel-track]');
+    var prevBtn = group.querySelector('[data-carousel-prev]');
+    var nextBtn = group.querySelector('[data-carousel-next]');
+    var dotsWrap = group.querySelector('[data-carousel-dots]');
+    if (!track || !prevBtn || !nextBtn) return;
+    var dots = [];
     var step = function () {
       var card = track.querySelector('.price-card');
       if (!card) return track.clientWidth;
@@ -156,14 +159,13 @@
       var max = track.scrollWidth - track.clientWidth - 1;
       prevBtn.disabled = track.scrollLeft <= 1;
       nextBtn.disabled = track.scrollLeft >= max;
+      if (dotsWrap) dotsWrap.style.visibility = max <= 0 ? 'hidden' : '';
       if (dots.length) {
         var idx = Math.round(track.scrollLeft / (step() || 1));
         if (track.scrollLeft >= max) idx = dots.length - 1;
         dots.forEach(function (d, i) { d.classList.toggle('is-on', i === idx); });
       }
     };
-    var dotsWrap = document.getElementById('carousel-dots');
-    var dots = [];
     if (dotsWrap) {
       [].slice.call(track.querySelectorAll('.price-card')).forEach(function () {
         var d = document.createElement('span'); d.className = 'dot'; dotsWrap.appendChild(d); dots.push(d);
@@ -181,7 +183,7 @@
     });
     window.addEventListener('resize', update);
     update();
-  }
+  });
 
   /* ---------- Enquiry form ---------- */
   /* One key only: a robot-check token works once. The second inbox gets its copy by Gmail forwarding. */

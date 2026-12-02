@@ -44,8 +44,11 @@
       {"@type":"ProfessionalService","@id":"https://thefoundersnotes.com/#business","name":"The Founders Notes","url":"https://thefoundersnotes.com/","description":"Thoughtful, mobile-friendly website design and redesign services for independent businesses and founders.","image":"https://thefoundersnotes.com/assets/build-with-us/images/hero.jpeg","priceRange":"$149–$299 USD and up","areaServed":{"@type":"Place","name":"Worldwide"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Website services","itemListElement":[
         {"@type":"Offer","name":"Website development","price":"299","priceCurrency":"USD","url":"https://thefoundersnotes.com/services/#services","description":"New small-business website development starting at $299 USD."},
         {"@type":"Offer","name":"Website redesign","price":"149","priceCurrency":"USD","url":"https://thefoundersnotes.com/services/#services","description":"Website redesign service for $149 USD."},
-        {"@type":"Offer","name":"SEO & Website Visibility","price":"99","priceCurrency":"USD","url":"https://thefoundersnotes.com/services/#services","description":"SEO and website visibility improvements starting at $99 USD."},
-        {"@type":"Offer","name":"Website Maintenance","price":"29","priceCurrency":"USD","url":"https://thefoundersnotes.com/services/#services","description":"Website maintenance starting at $29 USD per month."}
+        {"@type":"Offer","name":"SEO Setup & Search Foundations","price":"99","priceCurrency":"USD","url":"https://thefoundersnotes.com/services/#services","description":"SEO and website visibility improvements starting at $99 USD."},
+        {"@type":"Offer","name":"Website Maintenance & Support","price":"29","priceCurrency":"USD","url":"https://thefoundersnotes.com/services/#services","description":"Website maintenance starting at $29 USD per month."},
+        {"@type":"Offer","name":"Website + Booking Systems","price":"599","priceCurrency":"USD","url":"https://thefoundersnotes.com/services/#services","description":"Website with online booking, starting at $599 USD."},
+        {"@type":"Offer","name":"Social Media Design","url":"https://thefoundersnotes.com/services/#services","description":"On-brand social media design."},
+        {"@type":"Offer","name":"Social Media Content","url":"https://thefoundersnotes.com/services/#services","description":"Social media content planning and writing."}
       ]}}
     ]
   }</script>
@@ -253,19 +256,40 @@
           <h2 id="pricing-title" class="heading-3">The right starting point for what you need.</h2>
           <p class="body-3">Clear pricing, thoughtful work, and no unnecessary extras. We’ll agree the scope before anything begins.</p>
         </div>
+        <div class="svc-group" data-svc-group="website">
+        <div class="svc-cat">
+          <p class="svc-cat-n caption-1">Category 01</p>
+          <h3 class="svc-cat-title" id="svc-website-title">Website</h3>
+          <p class="svc-cat-count caption-1">5 services</p>
+        </div>
         <div class="carousel">
-          <button class="carousel-btn carousel-btn--prev" type="button" data-carousel-prev aria-controls="services-track" aria-label="Previous service" disabled>
+          <button class="carousel-btn carousel-btn--prev" type="button" data-carousel-prev aria-controls="services-track-website" aria-label="Previous Website service" disabled>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
           </button>
-          <button class="carousel-btn carousel-btn--next" type="button" data-carousel-next aria-controls="services-track" aria-label="Next service">
+          <button class="carousel-btn carousel-btn--next" type="button" data-carousel-next aria-controls="services-track-website" aria-label="Next Website service">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
           </button>
-        <div class="pricing-grid" id="services-track" tabindex="0" role="region" aria-label="Website services. Use the arrow buttons or scroll sideways to see all four.">
+        <div class="pricing-grid" id="services-track-website" data-carousel-track tabindex="0" role="region" aria-labelledby="svc-website-title" aria-label="Website services. Use the arrow buttons or scroll sideways to see all five.">
           <article class="price-card price-card--featured">
-            <p class="price-label caption-1">01 / New website</p>
+            <p class="price-label caption-1">01 / Let customers book</p>
+            <h3 class="heading-5">Website + Booking Systems</h3>
+            <p class="price-amount">$599<span> USD</span><small> starting at</small></p>
+            <p class="body-3 price-description">Yoga studios, wellness practitioners and service-based businesses accepting bookings.</p>
+            <ul class="check-list body-3">
+              <li>Custom, responsive website design</li>
+              <li>Online booking set up for your services</li>
+              <li>Booking confirmations and enquiry notifications</li>
+              <li>Admin panel to manage your website</li>
+              <li>Mobile-friendly booking experience</li>
+              <li>Guidance on managing your bookings</li>
+            </ul>
+            <a class="btn btn-primary button-md" href="#enquire" data-service="Website + Booking Systems">Add online booking <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="price-card">
+            <p class="price-label caption-1">02 / New website</p>
             <h3 class="heading-5">Website development</h3>
             <p class="price-amount">$299<span> USD</span><small> starting at</small></p>
-            <p class="body-3 price-description">A complete online home for your business, designed from the ground up.</p>
+            <p class="body-3 price-description">New businesses ready to establish a professional online presence.</p>
             <ul class="check-list body-3">
               <li>Custom, responsive website design</li>
               <li>Essential pages and clear navigation</li>
@@ -276,10 +300,10 @@
             <a class="btn btn-primary button-md" href="#enquire" data-service="Website development">Start a website <span aria-hidden="true">→</span></a>
           </article>
           <article class="price-card">
-            <p class="price-label caption-1">02 / Fresh perspective</p>
+            <p class="price-label caption-1">03 / Fresh perspective</p>
             <h3 class="heading-5">Website redesign</h3>
             <p class="price-amount">$149<span> USD</span><small> starting at</small></p>
-            <p class="body-3 price-description">Give your existing website a more polished look, clearer structure and better experience.</p>
+            <p class="body-3 price-description">Businesses with outdated websites looking for a fresh, modern experience.</p>
             <ul class="check-list body-3">
               <li>Visual refresh and modern layout</li>
               <li>Improved typography and spacing</li>
@@ -290,24 +314,10 @@
             <a class="btn btn-primary button-md" href="#enquire" data-service="Website redesign">Refresh my website <span aria-hidden="true">→</span></a>
           </article>
           <article class="price-card">
-            <p class="price-label caption-1">03 / Be easier to find</p>
-            <h3 class="heading-5">SEO &amp; Website Visibility</h3>
-            <p class="price-amount">$99<span> USD</span><small> starting at</small></p>
-            <p class="body-3 price-description">Make it easier for the right people to discover your business through search.</p>
-            <ul class="check-list body-3">
-              <li>On-page SEO review and improvements</li>
-              <li>Page titles and meta descriptions</li>
-              <li>Heading structure and internal links</li>
-              <li>Image alt text and search-friendly content</li>
-              <li>Technical basics and indexing checks</li>
-            </ul>
-            <a class="btn btn-primary button-md" href="#enquire" data-service="SEO &amp; Website Visibility">Improve my visibility <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="price-card">
             <p class="price-label caption-1">04 / Keep things running</p>
-            <h3 class="heading-5">Website Maintenance</h3>
+            <h3 class="heading-5">Website Maintenance &amp; Support</h3>
             <p class="price-amount">$29<span> USD / month</span><small> starting at</small></p>
-            <p class="body-3 price-description">Keep your website current, working smoothly and ready for your next customer.</p>
+            <p class="body-3 price-description">Business owners who want their websites running smoothly without managing everything themselves.</p>
             <ul class="check-list body-3">
               <li>Content and image updates</li>
               <li>Routine website checks</li>
@@ -315,11 +325,72 @@
               <li>Basic performance and security checks</li>
               <li>Small improvements as your business grows</li>
             </ul>
-            <a class="btn btn-primary button-md" href="#enquire" data-service="Website Maintenance">Ask about maintenance <span aria-hidden="true">→</span></a>
+            <a class="btn btn-primary button-md" href="#enquire" data-service="Website Maintenance &amp; Support">Ask about maintenance <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="price-card">
+            <p class="price-label caption-1">05 / Be easier to find</p>
+            <h3 class="heading-5">SEO Setup &amp; Search Foundations</h3>
+            <p class="price-amount">$99<span> USD</span><small> starting at</small></p>
+            <p class="body-3 price-description">Businesses wanting their websites to become easier to find on Google.</p>
+            <ul class="check-list body-3">
+              <li>On-page SEO review and improvements</li>
+              <li>Page titles and meta descriptions</li>
+              <li>Heading structure and internal links</li>
+              <li>Image alt text and search-friendly content</li>
+              <li>Technical basics and indexing checks</li>
+            </ul>
+            <a class="btn btn-primary button-md" href="#enquire" data-service="SEO Setup &amp; Search Foundations">Improve my visibility <span aria-hidden="true">→</span></a>
           </article>
         </div>
         </div>
-        <div class="carousel-dots" id="carousel-dots" aria-hidden="true"></div>
+        <div class="carousel-dots" data-carousel-dots aria-hidden="true"></div>
+        </div>
+        <div class="svc-group" data-svc-group="marketing">
+        <div class="svc-cat">
+          <p class="svc-cat-n caption-1">Category 02</p>
+          <h3 class="svc-cat-title" id="svc-marketing-title">Marketing</h3>
+          <p class="svc-cat-count caption-1">2 services</p>
+        </div>
+        <div class="carousel">
+          <button class="carousel-btn carousel-btn--prev" type="button" data-carousel-prev aria-controls="services-track-marketing" aria-label="Previous Marketing service" disabled>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="carousel-btn carousel-btn--next" type="button" data-carousel-next aria-controls="services-track-marketing" aria-label="Next Marketing service">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        <div class="pricing-grid" id="services-track-marketing" data-carousel-track tabindex="0" role="region" aria-labelledby="svc-marketing-title" aria-label="Marketing services. Use the arrow buttons or scroll sideways to see both.">
+          <article class="price-card price-card--featured">
+            <p class="price-label caption-1">01 / Look the part</p>
+            <h3 class="heading-5">Social Media Design</h3>
+            <p class="price-amount price-amount--custom">Custom quote<small>shaped around your needs</small></p>
+            <p class="body-3 price-description">Businesses wanting a polished, consistent and recognisable social media presence.</p>
+            <ul class="check-list body-3">
+              <li>Profile and cover visuals</li>
+              <li>Post and story templates</li>
+              <li>Consistent colours and typography</li>
+              <li>Designs sized for each platform</li>
+              <li>Editable templates you can reuse</li>
+            </ul>
+            <a class="btn btn-primary button-md" href="#enquire" data-service="Social Media Design">Plan my designs <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="price-card">
+            <p class="price-label caption-1">02 / Stay visible</p>
+            <h3 class="heading-5">Social Media Content</h3>
+            <p class="price-amount price-amount--custom">Custom quote<small>shaped around your needs</small></p>
+            <p class="body-3 price-description">Business owners who want to stay active online and connect with their audience.</p>
+            <ul class="check-list body-3">
+              <li>Content ideas planned around your business</li>
+              <li>Captions written in your voice</li>
+              <li>Post designs for your chosen platforms</li>
+              <li>Hashtag and posting guidance</li>
+              <li>A simple content calendar</li>
+            </ul>
+            <a class="btn btn-primary button-md" href="#enquire" data-service="Social Media Content">Plan my content <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        </div>
+        <div class="carousel-dots" data-carousel-dots aria-hidden="true"></div>
+        </div>
         <p class="pricing-footnote body-5">Prices are starting points. Final pricing depends on scope, content and functionality. You’ll receive a clear quote before work starts.</p>
       </div>
     </section>
@@ -351,8 +422,11 @@
               <select id="enq-service" name="service" required>
                 <option>Website development</option>
                 <option>Website redesign</option>
-                <option>SEO &amp; Website Visibility</option>
-                <option>Website Maintenance</option>
+                <option>Website + Booking Systems</option>
+                <option>Website Maintenance &amp; Support</option>
+                <option>SEO Setup &amp; Search Foundations</option>
+                <option>Social Media Design</option>
+                <option>Social Media Content</option>
                 <option>Free website audit (no cost)</option>
                 <option>Not sure yet</option>
               </select>
