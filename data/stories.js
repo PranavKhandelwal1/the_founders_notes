@@ -262,6 +262,7 @@ const STORIES = [
   },
   {
     id: "8",
+    published: "2026-11-03",
     image: "images/komi-yogi.jpg",
     imageAlt: "Komal, yoga practitioner and wellness advocate",
     tags: ["Hatha Yoga", "Chronic Illness", "Inclusive Wellness"],
