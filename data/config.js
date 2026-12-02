@@ -8,7 +8,7 @@ const CONFIG = {
   owner: "Pranav Khandelwal",
   email: "hello@thefoundersnotes.com",
   instagram: "@the.founders_notes",                 // e.g. "@foundersnotes"
-  replyTime: "within 1 working days",      // shown on the Apply page and confirmation. Only promise what you can keep.
+  replyTime: "within 2 working days",      // shown on the Apply page and confirmation. Only promise what you can keep.
   ownerPhoto: "images/pranav.jpg",                          // optional: path to your photo, e.g. "images/pranav.jpg". Shown on the About page instead of the logo. Leave empty to keep the logo.
   facebook: "https://www.facebook.com/people/The-Founders-Notes/61597018437045/",   // Facebook page shown in the footer. Leave empty to hide.
   x: "https://x.com/thefounders_n",   // X (Twitter) profile shown in the footer. Leave empty to hide.
