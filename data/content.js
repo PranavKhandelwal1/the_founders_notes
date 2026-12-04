@@ -50,8 +50,8 @@ const TRUST = [
 /* Hero intro and the four facts under it. Use {count} for the number of stories. */
 const HERO = {
   eyebrow: "An independent digital publication",
-  title: "Real stories from the people behind",
-  titleEm: "independent businesses.",
+  title: "Real stories of people turning their",
+  titleEm: "passion into purpose.",
   intro: "The Founders Notes shares the journeys of founders, yoga teachers, wellness professionals, creatives and small-business owners: how they started, what was hard, and what they have learned. It is free to be featured, and nothing goes live without the founder's written approval.",
   checks: ["Free to be featured", "Founders welcome worldwide"],
   facts: [
