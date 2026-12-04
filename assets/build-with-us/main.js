@@ -317,6 +317,52 @@
     apply();
   }
 
+  /* ---------- Hero: Vanta 3D dots background ----------
+     Needs three.js + vanta.dots from the CDN (see the script tags in pages/build-with-us.html).
+     If they fail to load, WebGL is missing, or the visitor prefers reduced motion, the hero is simply plain black.
+     The animation pauses while the hero is off screen. */
+  (function () {
+    var hero = document.querySelector('.hero');
+    if (!hero || !window.VANTA || !window.THREE || !hasObserver) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    /* The animation lives in its own layer behind the headline area only, not the whole tall hero. */
+    var layer = document.createElement('div');
+    layer.className = 'hero-fx';
+    layer.setAttribute('aria-hidden', 'true');
+    hero.insertBefore(layer, hero.firstChild);
+    var fx = null, visible = false;
+    function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+    function start() {
+      if (fx) return;
+      var dark = isDark();
+      try {
+        fx = window.VANTA.DOTS({
+          el: layer,
+          mouseControls: true,
+          touchControls: true,
+          gyroControls: false,
+          minHeight: 200.00,
+          minWidth: 200.00,
+          scale: 1.00,
+          scaleMobile: 1.00,
+          backgroundColor: dark ? 0x000000 : 0xffffff,
+          color: dark ? 0x8fc9b8 : 0x3f6b52,
+          color2: dark ? 0x8fc9b8 : 0x3f6b52,
+          size: 3,
+          spacing: 35,
+          showLines: false
+        });
+      } catch (e) { fx = null; }
+    }
+    function stop() { if (fx) { try { fx.destroy(); } catch (e) {} fx = null; } }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { visible = en.isIntersecting; if (visible) start(); else stop(); });
+    }).observe(hero);
+    /* Restart with the right colours when the visitor switches between light and dark theme. */
+    new MutationObserver(function () { stop(); if (visible) start(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+
   /* ---------- Screenshot fallback ---------- */
   [].slice.call(document.querySelectorAll('.device .shot')).forEach(function (img) {
     function mark() { img.closest('.device').classList.add('is-missing'); }
