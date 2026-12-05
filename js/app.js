@@ -30,6 +30,7 @@ const CATS = (typeof CATEGORIES !== 'undefined' && Array.isArray(CATEGORIES)) ? 
 const catOf = s => CATS.find(c => c.name === s.category) || null;
 const categoryPath = c => '/category/' + c.slug + '/';
 const catCount = c => STORIES.filter(s => s.category === c.name).length;
+const shownCats = () => CATS.filter(c => catCount(c) >= 3);   // smaller categories keep their pages but are not listed
 const tagPath = t => '/tag/' + slugify(t) + '/';
 const countryPath = c => '/country/' + slugify(c) + '/';
 function parseRoute(path) {
@@ -281,7 +282,7 @@ function renderContact() {
   ($('#chatList') || N()).innerHTML = rows.map(([ic, name, url]) =>
     `<li><a class="crow" href="${esc(url)}"${external(url) ? ' target="_blank" rel="noopener"' : ''}><span class="ci" aria-hidden="true">${ICONS[ic]}</span><span class="ct"><strong>${esc(name)}</strong></span><span class="go" aria-hidden="true">&rarr;</span></a></li>`
   ).join('');
-  ($('#footCats') || N()).innerHTML = '<li><a href="/stories/">All stories</a></li>' + CATS.map(c => `<li><a href="${categoryPath(c)}">${esc(c.name)}</a></li>`).join('');
+  ($('#footCats') || N()).innerHTML = shownCats().map(c => `<li><a href="${categoryPath(c)}">${esc(c.name)}</a></li>`).join('');
 }
 const header = $('#siteHeader'), menuBtn = $('#menuBtn');
 function setMenu(open) {
@@ -504,7 +505,7 @@ function applyConfig() {
   $$('[data-x-link]').forEach(e => { if (isSet(CONFIG.x)) { e.href = CONFIG.x; e.target = '_blank'; e.rel = 'noopener'; } else e.hidden = true; });
   $$('[data-fb-link]').forEach(e => { if (isSet(CONFIG.facebook)) { e.href = CONFIG.facebook; e.target = '_blank'; e.rel = 'noopener'; } else e.hidden = true; });
   setLink('[data-cal-link]', calUrl());
-  $$('[data-linkedin-link]').forEach(e => { if (isSet(CONFIG.linkedin)) { e.href = CONFIG.linkedin; e.target = '_blank'; e.rel = 'me noopener'; } else if (e.matches('.f-owner')) e.removeAttribute('href'); else e.hidden = true; });
+  $$('[data-linkedin-link]').forEach(e => { if (isSet(CONFIG.linkedin)) { e.href = CONFIG.linkedin; e.target = '_blank'; e.rel = 'me noopener'; } else e.hidden = true; });
   ($('#footTag') || N()).textContent = CONFIG.tagline;
   ($('#year') || N()).textContent = new Date().getFullYear();
 }

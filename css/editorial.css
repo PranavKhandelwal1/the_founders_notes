@@ -528,7 +528,7 @@ body[data-page="home"] .f-cta {
 
 @media (max-width: 639px) {
    .f-col h3 { padding-bottom: .6rem }
-   .f-col a { min-height: 40px; font-size: .98rem }
+   .f-col a { font-size: .98rem }
 }
 
 @media (min-width: 640px) {
@@ -543,7 +543,7 @@ body[data-page="home"] .f-cta {
 
 @media (min-width: 980px) {
    .f-grid {
-      grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr
+      grid-template-columns: 1.5fr 1fr 1fr 1fr
    }
 
    .f-brand {

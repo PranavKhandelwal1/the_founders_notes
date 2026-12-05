@@ -1916,13 +1916,14 @@ footer :focus-visible {
 
 .f-social {
   display: flex;
-  gap: .6rem;
+  flex-wrap: wrap;
+  gap: .5rem;
   margin-top: 1.5rem
 }
 
 .f-social a {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border: 1px solid #2A313C;
   border-radius: 50%;
   display: grid;
@@ -2241,3 +2242,5 @@ footer { padding-bottom: env(safe-area-inset-bottom) }
 .about-li { margin-top: 1.4rem }
 .f-meta > a:not(.to-top) { color: #E4E9F1; text-decoration: none }
 .f-meta > a:not(.to-top):hover { color: #fff; text-decoration: underline }
+
+.f-meta a { display: inline-flex; align-items: center; min-height: 44px }
