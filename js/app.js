@@ -129,10 +129,18 @@ function art(s, align = 'xMidYMid', ty = 375) {
 const media = (s, align, ty) => art(s, align, ty) + (s.image ? `<img src="${esc(asset(s.image))}" alt="${esc(s.imageAlt || s.owner)}" style="object-position:${esc(s.imagePos || 'center 25%')}" loading="lazy" onerror="this.remove()">` : '');
 const igHref = v => /^https?:/.test(v) ? v : 'https://instagram.com/' + String(v).replace(/[@\s]/g, '');
 
+/* The founder's own website and Instagram, as [label, link, text shown, tracking name]. Only what the story actually has. */
+const founderLinks = s => [
+  s.website && ['Website', s.website, s.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, ''), 'founder_website_click'],
+  s.instagram && ['Instagram', igHref(s.instagram), '@' + String(s.instagram).replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/^@/, '').replace(/[\/?].*$/, ''), 'instagram_click']
+].filter(Boolean);
+
 /* ---------- Shared pieces ---------- */
 const catVars = s => { const c = coverOf(s); return `--cat:${c.accent};--cat-ink:light-dark(${c.inkLight},${c.inkDark})`; };
 const tagsOf = s => Array.isArray(s.tags) ? s.tags : [];
-const labelHtml = s => `<p class="label">${catOf(s) ? `<span class="cat-name">${esc(catOf(s).name)}</span>` : tagsOf(s).length ? `<span class="cat-name">${esc(tagsOf(s).slice(0, 2).join(' \u00b7 '))}</span>` : ''}${s.sample ? '<span class="sample">Sample</span>' : ''}</p>`;
+const isLatest = s => (s._orig || s) === STORIES[0];   // STORIES is sorted newest first
+const latestHtml = s => isLatest(s) ? '<span class="latest">Latest</span>' : '';
+const labelHtml = s => `<p class="label">${latestHtml(s)}${catOf(s) ? `<span class="cat-name">${esc(catOf(s).name)}</span>` : tagsOf(s).length ? `<span class="cat-name">${esc(tagsOf(s).slice(0, 2).join(' \u00b7 '))}</span>` : ''}${s.sample ? '<span class="sample">Sample</span>' : ''}</p>`;
 const tagsHtml = s => tagsOf(s).length ? `<ul class="tags" aria-label="Tags">${tagsOf(s).map(t => topicLinked().includes(t) ? `<li><a href="${tagPath(t)}">${esc(t)}</a></li>` : `<li>${esc(t)}</li>`).join('')}</ul>` : '';
 
 function cardHtml(s) {
@@ -206,7 +214,7 @@ function showStory(s, opts = {}) {
   <div class="wrap story" style="${catVars(s)}">
 <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/stories/">Stories</a><span aria-hidden="true">/</span>${catOf(s) ? `<a href="${categoryPath(catOf(s))}">${esc(catOf(s).name)}</a><span aria-hidden="true">/</span>` : ''}<span aria-current="page">${esc(s.owner)}</span></nav>
 <header class="story-head">
-  ${catOf(s) || s.sample || s.series ? `<p class="label">${catOf(s) ? `<a class="cat-name" href="${categoryPath(catOf(s))}">${esc(catOf(s).name)}</a>` : ''}${s.series ? `<span class="cat-name">${esc(s.series)}</span>` : ''}${s.sample ? '<span class="sample">Sample</span>' : ''}</p>` : ''}
+  ${catOf(s) || s.sample || s.series || isLatest(s) ? `<p class="label">${latestHtml(s)}${catOf(s) ? `<a class="cat-name" href="${categoryPath(catOf(s))}">${esc(catOf(s).name)}</a>` : ''}${s.series ? `<span class="cat-name">${esc(s.series)}</span>` : ''}${s.sample ? '<span class="sample">Sample</span>' : ''}</p>` : ''}
   <h1 tabindex="-1" id="storyTitle">${esc(s.headline)}</h1>
   <p class="dek">${esc(s.summary)}</p>
   <p class="story-meta"><span>By ${(s.author || CONFIG.owner) === CONFIG.owner ? `<a href="/about/" rel="author">${esc(CONFIG.owner)}</a>` : esc(s.author)}</span>${s.readTime ? `<span>${esc(s.readTime)}</span>` : ''}${s.published ? `<time datetime="${esc(s.published)}">${esc(new Date(s.published + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}</time>` : ''}</p>
@@ -225,7 +233,7 @@ function showStory(s, opts = {}) {
     <div class="box">
       <h2>Business facts</h2>
       <dl class="facts">
-        ${fact('Business', s.business)}${fact('Owner', s.owner)}${fact('Location', s.location)}${fact('Founded', /\b(1[89]|20)\d{2}\b/.test(String(s.founded || '')) ? s.founded : '')}${fact('Offers', s.offers)}
+        ${fact('Business', s.business)}${fact('Owner', s.owner)}${fact('Location', s.location)}${fact('Founded', /\b(1[89]|20)\d{2}\b/.test(String(s.founded || '')) ? s.founded : '')}${fact('Offers', s.offers)}${founderLinks(s).map(([k, url, text, ev]) => `<div><dt>${k}</dt><dd><a class="fact-link" data-track="${ev}" data-loc="story_facts" href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a></dd></div>`).join('')}
       </dl>
     </div>
   </aside>

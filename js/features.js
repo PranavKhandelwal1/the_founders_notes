@@ -300,11 +300,12 @@ function enhanceStory(sh) {
   const mediaBits = (s.video ? videoHtml(s.video) : '') + (s.audio ? `<audio class="embed-audio" controls preload="none" src="${esc(asset(s.audio))}"></audio>` : '');
   if (mediaBits) article.insertAdjacentHTML('afterbegin', `<div class="founder-media">${mediaBits}</div>`);
 
-  /* one link to the founder: their website, else Instagram, else booking page */
-  const own = s.website ? ['Visit website', s.website, 'founder_website_click'] : s.instagram ? ['Follow on Instagram', igHref(s.instagram), 'instagram_click'] : s.booking ? ['Book with ' + s.owner.split(' ')[0], s.booking, 'founder_booking_click'] : null;
+  /* the founder's website and Instagram; a booking page only when they have neither */
+  const links = founderLinks(s).map(([k, url, , ev]) => [k === 'Website' ? 'Visit website' : 'Follow on Instagram', url, ev]);
+  if (!links.length && s.booking) links.push(['Book with ' + s.owner.split(' ')[0], s.booking, 'founder_booking_click']);
   const corr = $('.correction', article);
-  if (own) {
-    const visitHtml = `<aside class="visit" aria-label="Visit ${esc(s.business)}"><h2>Visit ${esc(s.business)}</h2><a class="svc-link" data-track="${own[2]}" data-loc="story_visit" data-story="${SLUG}" href="${esc(own[1])}" target="_blank" rel="noopener">${esc(own[0])}</a></aside>`;
+  if (links.length) {
+    const visitHtml = `<aside class="visit" aria-label="Visit ${esc(s.business)}"><h2>Visit ${esc(s.business)}</h2><p class="visit-links">${links.map(([text, url, ev]) => `<a class="svc-link" data-track="${ev}" data-loc="story_visit" data-story="${SLUG}" href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`).join('')}</p></aside>`;
     if (corr) corr.insertAdjacentHTML('beforebegin', visitHtml); else article.insertAdjacentHTML('beforeend', visitHtml);
   }
 

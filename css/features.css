@@ -564,3 +564,10 @@ footer, .site-footer { border-top-left-radius: 32px; border-top-right-radius: 32
 /* 44px tap targets: related-page links and the newsletter consent line */
 .policy-related li a { display: inline-flex; align-items: center; min-height: 44px }
 .nl-fields label.consent { min-height: 44px }
+
+/* "Latest" tag on the newest story */
+.label .latest { display: inline-block; padding: .2rem .55rem; border: 1px solid var(--accent); border-radius: var(--r); color: var(--accent); font: 600 .68rem/1.4 var(--f-mono); letter-spacing: .12em; text-transform: uppercase }
+
+/* Founder's website and Instagram: Business facts and the Visit box */
+.facts .fact-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--head); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere }
+.visit .visit-links { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0 }
