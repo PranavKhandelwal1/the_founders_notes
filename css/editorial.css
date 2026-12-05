@@ -12,8 +12,7 @@
 .label,
 .chip,
 .crumbs,
-.pager-note,
-.to-top {
+.pager-note {
    text-transform: none;
    letter-spacing: .01em
 }
@@ -283,10 +282,6 @@ body {
    color: #FFFFFF;
    border-color: #6B7480;
    background: transparent
-}
-
-body[data-page="home"] .f-cta {
-   display: none
 }
 
 @media (min-width: 860px) {
@@ -607,7 +602,6 @@ header .nav-cta-m {
 button.btn,
 .nav-cta,
 .nav-cta-m,
-.fab-call,
 .cookie-banner button,
 .consent button {
    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;

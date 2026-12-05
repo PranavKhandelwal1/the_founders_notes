@@ -103,7 +103,7 @@
    .nav-links a[href="/services/"]:hover { transform: none }
 }
 
-/* ---------- Floating buttons on small phones: keep "Book a call" fully visible ---------- */
+/* ---------- Floating theme toggle on small phones ---------- */
 @media (max-width: 480px) {
    .fab {
       right: 12px;
@@ -112,27 +112,12 @@
       max-width: calc(100vw - 24px)
    }
 
-   .fab .theme-toggle,
-   .fab-call {
+   .fab .theme-toggle {
       height: 44px
    }
 
    .fab .theme-toggle {
       width: 44px
-   }
-
-   /* calendar icon only: the label stays available to screen readers via aria-label */
-   .fab-call {
-      width: 44px;
-      gap: 0;
-      padding: 0;
-      font-size: 0;
-      justify-content: center
-   }
-
-   .fab-call svg {
-      width: 20px;
-      height: 20px
    }
 }
 

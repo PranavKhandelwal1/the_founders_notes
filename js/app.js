@@ -528,15 +528,6 @@ $('#themeToggle').addEventListener('click', () => {
 });
 paintToggle();
 
-/* ---------- Floating buttons ---------- */
-/* The theme toggle is always visible. "Book a call" steps aside where the same option is already on screen. */
-const fabCall = $('.fab-call'), fabHide = new Set();
-const paintFab = () => fabCall.classList.toggle('away', fabHide.size > 0);
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? fabHide.add(x.target) : fabHide.delete(x.target)); paintFab(); }, { threshold: 0.15 });
-  [$('#get-in-touch'), $('footer')].forEach(el => el && io.observe(el));
-}
-
 /* ---------- Copy email ---------- */
 ($('#copyBtn') || N()).addEventListener('click', async () => {
   const out = $('#copied') || N();
