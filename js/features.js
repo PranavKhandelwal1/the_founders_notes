@@ -20,30 +20,21 @@ function siteStats() {
   };
 }
 
-/* ---------- Browse by topic and country: each choice is a real page ---------- */
+/* ---------- Browse by category and country: each choice is a real page ---------- */
 function renderFilters() {
   const box = $('#filters');
   if (!box) return;
-  const topics = topicLinked(), pages = placeNames();
+  const pages = placeNames();
   // every country is listed; a country with 2+ stories opens its own page, a country with one story opens that story
   const places = [...tally(countryOf)].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([k]) => k);
   const target = c => pages.includes(c) ? countryPath(c) : storyPath(STORIES.find(s => countryOf(s) === c));
-  if (curPage === 'home' || (!CATS.length && !topics.length && !places.length)) { box.hidden = true; return; }   // the home page has its own category tiles
+  if (curPage === 'home' || (!CATS.length && !places.length)) { box.hidden = true; return; }   // the home page has its own category tiles
   box.hidden = false;
   const on = fCat || fTag || fCountry;
   const catChip = c => `<a class="chip${fCat && fCat.slug === c.slug ? ' on' : ''}" href="${categoryPath(c)}"${fCat && fCat.slug === c.slug ? ' aria-current="page"' : ''}>${esc(c.name)}</a>`;
-  const chip = t => `<a class="chip${fTag === t ? ' on' : ''}" href="${tagPath(t)}"${fTag === t ? ' aria-current="page"' : ''}>${esc(t)}</a>`;
-  box.innerHTML = `<nav class="chips" aria-label="Browse stories by category"><a class="chip${!on ? ' on' : ''}" href="/stories/">All</a>${CATS.map(catChip).join('')}${topics.length ? `<span class="more-tags"><button type="button" class="chip more-btn${fTag ? ' on' : ''}" id="moreBtn" aria-expanded="false" aria-controls="morePanel">Topics <span aria-hidden="true">&#9662;</span></button><span class="more-panel" id="morePanel" hidden>${topics.map(chip).join('')}</span></span>` : ''}</nav>` +
+  box.innerHTML = `<nav class="chips" aria-label="Browse stories by category"><a class="chip${!on ? ' on' : ''}" href="/stories/">All</a>${shownCats().map(catChip).join('')}</nav>` +
     (places.length ? `<label class="sr-only" for="fCountry">Country</label><select id="fCountry" class="select"><option value="/stories/">All countries</option>${places.map(c =>
       `<option value="${target(c)}"${c === fCountry ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>` : '');
-  const mb = $('#moreBtn'), mp = $('#morePanel');
-  if (mb && mp) {
-    mb.onclick = e => { e.stopPropagation(); const open = mp.hidden; mp.hidden = !open; mb.setAttribute('aria-expanded', String(open)); };
-    mp.onclick = e => e.stopPropagation();
-    if (!window._moreTagsWired) { window._moreTagsWired = true;
-      document.addEventListener('click', () => { const p = $('#morePanel'), b = $('#moreBtn'); if (p && !p.hidden) { p.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
-      document.addEventListener('keydown', e => { const p = $('#morePanel'), b = $('#moreBtn'); if (e.key === 'Escape' && p && !p.hidden) { p.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); } }); }
-  }
 }
 
 /* ---------- Search tags, link previews and structured data (one set per page) ---------- */

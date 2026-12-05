@@ -992,38 +992,6 @@ section {
   outline: none
 }
 
-.invite {
-  background: var(--invite-bg);
-  color: #fff;
-  border-color: var(--invite-line);
-  justify-content: center
-}
-
-.invite .card-body {
-  justify-content: center;
-  padding: clamp(28px, 3.4vw, 44px);
-  gap: 1.2rem;
-  flex: 1
-}
-
-.invite h3 {
-  color: #fff;
-  font-size: clamp(1.8rem, 2.8vw, 2.4rem)
-}
-
-.invite p {
-  color: #B7C0CE;
-  font-size: 1.05rem
-}
-
-.invite .mono {
-  color: var(--on-dark)
-}
-
-.invite .btn {
-  align-self: flex-start
-}
-
 /* ---------- Story page ---------- */
 .story {
   padding-block: clamp(24px, 4vw, 56px) clamp(64px, 10vw, 120px)
@@ -1813,14 +1781,12 @@ section {
 }
 
 /* ---------- Footer ---------- */
-.invite .btn-cta,
 .box.cta-box .btn-cta,
 footer .btn-cta {
   background: #F2F5F7;
   color: #0C0F14
 }
 
-.invite .btn-cta:hover,
 .box.cta-box .btn-cta:hover,
 footer .btn-cta:hover {
   background: #fff

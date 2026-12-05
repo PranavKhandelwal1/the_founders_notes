@@ -5,7 +5,7 @@
 /* filters */
 .filters { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; margin-bottom: clamp(20px, 3vw, 32px) }
 .chips, .langs { display: flex; flex-wrap: wrap; gap: .5rem }
-.chip { font: 500 .8rem/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--head); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .6rem .95rem; min-height: 40px; cursor: pointer }
+.chip { font: 500 .8rem/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--head); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .6rem .95rem; min-height: 44px; cursor: pointer }
 .chip:hover { border-color: var(--head) }
 .chip.on { background: var(--head); color: var(--bg); border-color: var(--head) }
 .select { font: 400 1rem var(--f-body); color: var(--head); background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: .6rem .9rem; min-height: 44px }
@@ -360,14 +360,6 @@ footer, .site-footer { border-top-left-radius: 32px; border-top-right-radius: 32
 @media (max-width: 900px) { .about-do, .about-paths { grid-template-columns: 1fr } }
 @media (max-width: 560px) { #about-hero .svc-hero-actions .btn, .about-paths .btn { width: 100%; justify-content: center; text-align: center } }
 
-/* Stories page: a few topics, then a "More tags" button that opens the rest */
-.more-tags { position: relative; display: inline-flex }
-.chip.more-btn { cursor: pointer; background: var(--head); color: var(--bg); border-color: var(--head); gap: .4rem; display: inline-flex; align-items: center }
-.chip.more-btn:hover { opacity: .88 }
-.more-panel { position: absolute; z-index: 30; top: calc(100% + .6rem); right: 0; width: min(440px, 86vw); display: flex; flex-wrap: wrap; gap: .5rem; padding: 1rem; background: var(--alt); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 14px 40px rgba(0, 0, 0, .14) }
-.more-panel[hidden] { display: none }
-@media (max-width: 560px) { .more-tags { position: static } .more-panel { left: 0; right: 0; width: auto } #filters { position: relative } }
-/* the closed state: a small tab on the left edge */
 
 
 

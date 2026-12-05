@@ -146,14 +146,6 @@ function cardHtml(s) {
 </div>
   </article>`;
 }
-const inviteHtml = () => `<article class="card invite">
-  <div class="card-body">
-<span class="mono">For business owners</span>
-<h3>Teach or run a studio? Get featured.</h3>
-<p>A short chat, a draft you approve, and a story that's yours to share.</p>
-<a class="btn btn-cta" href="/submit-story/">Apply to be featured</a>
-  </div>
-</article>`;
 
 /* ---------- Home: search, lead, grid ---------- */
 let query = '', fTag = '', fCountry = '', fCat = null, pageNo = 1;
@@ -189,7 +181,7 @@ function renderStories(announce) {
     <a class="svc-link" href="${storyPath(lead)}">Read the story</a>
   </div>
 </article>` : (list.length ? '' : (fCat && !q && !fTag && !fCountry) ? `<p class="empty">${esc(fCat.empty)} <a href="/get-featured/">Get featured</a> or <a href="/stories/">read all stories</a>.</p>` : `<p class="empty">No stories match${query ? ' &ldquo;' + esc(query) + '&rdquo;' : ' those filters'}. Try another word, or choose &ldquo;All&rdquo;.</p>`);
-  ($('#grid') || N()).innerHTML = rest.map(cardHtml).join('') + (!home && pageNo === pages ? inviteHtml() : '');
+  ($('#grid') || N()).innerHTML = rest.map(cardHtml).join('');
   const url = n => (location.pathname + (n > 1 ? '?page=' + n : ''));
   ($('#seeAll') || N()).innerHTML = home ? (list.length > 4 ? `<a class="svc-link" href="/stories/">See all ${list.length} stories</a>` : '')
     : pages > 1 ? `<nav class="pager" aria-label="Pages of stories">${pageNo > 1 ? `<a class="pg-prev" href="${url(pageNo - 1)}" data-page="${pageNo - 1}" rel="prev">&larr; Previous</a>` : ''}${Array.from({ length: pages }, (_, i) => i + 1).map(n => n === pageNo ? `<span class="pg-cur" aria-current="page">${n}</span>` : `<a href="${url(n)}" data-page="${n}" aria-label="Page ${n}">${n}</a>`).join('')}${pageNo < pages ? `<a class="pg-next" href="${url(pageNo + 1)}" data-page="${pageNo + 1}" rel="next">Next &rarr;</a>` : ''}</nav><p class="pager-note mono">Showing ${(pageNo - 1) * PER_PAGE + 1}–${Math.min(pageNo * PER_PAGE, list.length)} of ${list.length} stories</p>` : '';
