@@ -560,3 +560,7 @@ footer, .site-footer { border-top-left-radius: 32px; border-top-right-radius: 32
 
 /* Inline form errors */
 .msg .field-err { display: block; margin-top: -.6rem; font: 400 .9rem/1.4 var(--f-body); color: light-dark(#A4443D, #E58F88) }
+
+/* 44px tap targets: related-page links and the newsletter consent line */
+.policy-related li a { display: inline-flex; align-items: center; min-height: 44px }
+.nl-fields label.consent { min-height: 44px }

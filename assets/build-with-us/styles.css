@@ -1804,3 +1804,6 @@ html[data-theme="dark"] .theme-btn { background: #12161C; border-color: #232933;
 .final-link, .final-link:hover { color: inherit; }
 .pricing-grid .price-card .check-list { margin-bottom: 0; }
 .tm3-proof { min-height: 44px; }
+
+/* AA contrast for muted text on the grey panels (light theme) */
+html:not([data-theme="dark"]) .section--surface .section-head .body-3, html:not([data-theme="dark"]) .audit-copy .body-3, html:not([data-theme="dark"]) .audit-note, html:not([data-theme="dark"]) .cta-panel .body-3 { color: #666666; }
