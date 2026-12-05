@@ -2075,9 +2075,6 @@ footer :focus-visible {
 .article figure { margin: clamp(28px, 4vw, 44px) 0 }
 .article figure img { display: block; width: 100%; height: auto; border-radius: var(--r); background: var(--alt) }
 .article figcaption { margin-top: .7rem; font: 500 .7rem/1.5 var(--f-mono); letter-spacing: .08em; color: var(--muted) }
-.ig-link { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; color: var(--head); text-decoration: none }
-.ig-link:hover { background: var(--head); color: var(--bg) }
-.ig-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
 .icon-links { display: flex; flex-wrap: wrap; gap: .75rem }
 .icon-links a { width: 48px; height: 48px; border: 1px solid #4A5567; border-radius: 50%; display: grid; place-items: center; color: #fff !important; text-decoration: none }
 .icon-links a:hover { border-color: #fff; background: rgba(255, 255, 255, .08); text-decoration: none }

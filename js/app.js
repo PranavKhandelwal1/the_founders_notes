@@ -225,13 +225,13 @@ function showStory(s, opts = {}) {
     <div class="box">
       <h2>Business facts</h2>
       <dl class="facts">
-        ${fact('Business', s.business)}${fact('Owner', s.owner)}${fact('Location', s.location)}${fact('Founded', /\b(1[89]|20)\d{2}\b/.test(String(s.founded || '')) ? s.founded : '')}${fact('Offers', s.offers)}${s.instagram ? `<div><dt>Instagram</dt><dd><a class="ig-link" data-track="instagram_click" data-loc="story_facts" data-story="${esc(storySlug(s))}" href="${esc(igHref(s.instagram))}" target="_blank" rel="noopener" aria-label="${esc(s.business)} on Instagram" title="Instagram">${ICONS.insta}</a></dd></div>` : ''}
+        ${fact('Business', s.business)}${fact('Owner', s.owner)}${fact('Location', s.location)}${fact('Founded', /\b(1[89]|20)\d{2}\b/.test(String(s.founded || '')) ? s.founded : '')}${fact('Offers', s.offers)}
       </dl>
     </div>
   </aside>
 </div>
 <aside class="story-cta" aria-labelledby="storyCtaTitle">
-  <div><h2 id="storyCtaTitle">Run an independent business? Get featured.</h2><p>Features are free, and nothing is published until you have approved it in writing.</p></div>
+  <div><h2 id="storyCtaTitle">Run an independent business?</h2><p>Features are free, and nothing is published until you have approved it in writing.</p></div>
   <a class="btn btn-cta" href="/get-featured/" data-loc="story_end">Get featured</a>
 </aside>
 <section class="more" aria-labelledby="moreTitle">

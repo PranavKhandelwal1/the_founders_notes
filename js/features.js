@@ -266,11 +266,6 @@ function download(blob, name) {
 
 /* ---------- Story page extras ---------- */
 let curStory = null;
-const yearsIn = s => {
-  const f = parseInt(s.founded, 10); if (!f) return '';
-  const y = new Date().getFullYear() - f;
-  return y >= 1 ? y + (y === 1 ? ' year' : ' years') : 'Started ' + f;
-};
 const videoHtml = v => {
   const yt = String(v).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]{6,})/);
   if (yt) return `<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${esc(yt[1])}" title="Video" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
@@ -287,49 +282,35 @@ function enhanceStory(sh) {
   if (!grid || !article) return;
   if (sh._lang) article.lang = sh._lang;
 
-  /* at a glance */
   const offers = String(s.offers || '').split(',').map(t => t.trim()).filter(Boolean);
-  const glance = [['Discipline', discOf(s)], ['Based in', s.location], ['In business', yearsIn(s)], ['Offers', offers.length ? offers.length + (offers.length === 1 ? ' service' : ' services') : '']].filter(g => g[1]);
-  if (glance.length) grid.insertAdjacentHTML('beforebegin', `<dl class="glance" aria-label="At a glance">${glance.map(g => `<div><dt class="mono">${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join('')}</dl>`);
+  const SLUG = storySlug(s);
 
-  /* tools: language, listen, share */
+  /* tools: language, listen, copy link */
   const langs = s.translations ? Object.entries(s.translations) : [];
   const langBar = langs.length ? `<div class="langs" role="group" aria-label="Language">
     <button type="button" class="chip${sh._lang ? '' : ' on'}" data-act="lang" data-lang="">English</button>
     ${langs.map(([code, t]) => `<button type="button" class="chip${sh._lang === code ? ' on' : ''}" data-act="lang" data-lang="${esc(code)}" lang="${esc(code)}">${esc(t.label || code)}</button>`).join('')}</div>` : '';
-  const shareText = encodeURIComponent((sh.headline || s.business) + ' ' + storyUrl(s));
-  const U = encodeURIComponent(storyUrl(s)), T = encodeURIComponent(sh.headline || s.business), SLUG = storySlug(s);
   const tr = m => ` data-track="article_share" data-method="${m}" data-story="${SLUG}"`;
-  const shareA = (m, href, icon, label, blank = true) => `<a class="icon-btn" href="${href}"${blank ? ' target="_blank" rel="noopener"' : ''} aria-label="${label}" title="${label}"${tr(m)}>${IC[icon]}</a>`;
   head.insertAdjacentHTML('beforeend', `${langBar}<div class="tools" aria-label="Story tools">
     ${window.speechSynthesis ? iconBtn('listen', 'listen', LISTEN_LABEL, ' aria-pressed="false"') : ''}
-    ${window.speechSynthesis ? '<span class="tools-sep" aria-hidden="true"></span>' : ''}
-    ${shareA('whatsapp', 'https://wa.me/?text=' + shareText, 'whatsapp', 'Share on WhatsApp')}
-    ${shareA('x', 'https://twitter.com/intent/tweet?text=' + T + '&url=' + U, 'x', 'Share on X')}
-    ${shareA('linkedin', 'https://www.linkedin.com/sharing/share-offsite/?url=' + U, 'linkedin', 'Share on LinkedIn')}
-    ${shareA('facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + U, 'facebook', 'Share on Facebook')}
-    ${shareA('email', 'mailto:?subject=' + T + '&body=' + U, 'mail', 'Share by email', false)}
     ${iconBtn('copylink', 'link', 'Copy link', tr('copy_link'))}
-    ${navigator.share ? iconBtn('share', 'share', 'Share', tr('native')) : ''}
     <span class="sr-only" id="toolNote" role="status" aria-live="polite"></span></div>`);
 
   /* founder's own audio / video */
   const mediaBits = (s.video ? videoHtml(s.video) : '') + (s.audio ? `<audio class="embed-audio" controls preload="none" src="${esc(asset(s.audio))}"></audio>` : '');
   if (mediaBits) article.insertAdjacentHTML('afterbegin', `<div class="founder-media">${mediaBits}</div>`);
 
-  /* visit / follow / book */
-  const btns = [];
-  if (s.instagram) btns.push(`<a class="btn btn-cta" data-track="instagram_click" data-loc="story_visit" data-story="${SLUG}" href="${esc(igHref(s.instagram))}" target="_blank" rel="noopener">Follow on Instagram</a>`);
-  if (s.website) btns.push(`<a class="btn btn-line" data-track="founder_website_click" data-loc="story_visit" data-story="${SLUG}" href="${esc(s.website)}" target="_blank" rel="noopener">Visit website</a>`);
-  if (s.booking) btns.push(`<a class="btn btn-line" href="${esc(s.booking)}" target="_blank" rel="noopener">Book with ${esc(s.owner.split(' ')[0])}</a>`);
-  btns.push(`<a class="btn btn-line" href="/stories/">Read more stories</a>`);
-  const visitHtml = `<aside class="visit" aria-label="Visit ${esc(s.business)}"><h2>Visit ${esc(s.business)}</h2><p>${esc(s.location || '')}${s.offers ? ' &middot; ' + esc(offers.slice(0, 3).join(', ')) : ''}</p><div class="visit-btns">${btns.join('')}</div></aside>`;
+  /* one link to the founder: their website, else Instagram, else booking page */
+  const own = s.website ? ['Visit website', s.website, 'founder_website_click'] : s.instagram ? ['Follow on Instagram', igHref(s.instagram), 'instagram_click'] : s.booking ? ['Book with ' + s.owner.split(' ')[0], s.booking, 'founder_booking_click'] : null;
   const corr = $('.correction', article);
-  if (corr) corr.insertAdjacentHTML('beforebegin', visitHtml); else article.insertAdjacentHTML('beforeend', visitHtml);
+  if (own) {
+    const visitHtml = `<aside class="visit" aria-label="Visit ${esc(s.business)}"><h2>Visit ${esc(s.business)}</h2><a class="svc-link" data-track="${own[2]}" data-loc="story_visit" data-story="${SLUG}" href="${esc(own[1])}" target="_blank" rel="noopener">${esc(own[0])}</a></aside>`;
+    if (corr) corr.insertAdjacentHTML('beforebegin', visitHtml); else article.insertAdjacentHTML('beforeend', visitHtml);
+  }
 
   /* founder kit */
   if (side) {
-    side.insertAdjacentHTML('beforeend', `<div class="box kit"><h2>Your founder kit</h2>
+    side.insertAdjacentHTML('beforeend', `<details class="box kit"><summary>Your founder kit</summary>
       <p>Featured here? Share your story with these.</p>
       ${s.image ? `<div class="card-style" role="group" aria-label="Quote card style"><button type="button" class="chip${cardStyle === 'photo' ? ' on' : ''}" data-act="cardstyle" data-style="photo" aria-pressed="${cardStyle === 'photo'}">With photo</button><button type="button" class="chip${cardStyle === 'text' ? ' on' : ''}" data-act="cardstyle" data-style="text" aria-pressed="${cardStyle === 'text'}">Text only</button></div>` : ''}
       <div class="kit-btns">
@@ -338,9 +319,7 @@ function enhanceStory(sh) {
         <button type="button" class="btn btn-line btn-sm" data-act="badge">Copy badge code</button>
         <button type="button" class="btn btn-line btn-sm" data-act="caption">Copy caption</button>
       </div>
-      <p class="kit-badge"><img src="/assets/badge/featured-badge.svg" alt="Featured in ${esc(CONFIG.brand)} badge" width="150" height="50"></p></div>`);
-    const cta = $('.cta-box', side);
-    if (cta) cta.insertAdjacentHTML('beforeend', `<p class="audit-line"><a href="/contact/" data-prefill="I was featured in ${esc(CONFIG.brand)} and would like the free mini website audit. My website or Instagram link: ">Featured here? Ask for your free mini website audit.</a></p>`);
+      <p class="kit-badge"><img src="/assets/badge/featured-badge.svg" alt="Featured in ${esc(CONFIG.brand)} badge" width="150" height="50"></p></details>`);
   }
 }
 
@@ -372,7 +351,6 @@ document.addEventListener('click', async e => {
   const sh = curStory, s = sh._orig || sh, act = b.dataset.act;
   if (act === 'listen') toggleListen(b);
   else if (act === 'copylink') { await copyText(storyUrl(s)); flash(b, 'Link copied'); }
-  else if (act === 'share') { try { await navigator.share({ title: sh.headline, url: storyUrl(s) }); } catch (_) { } }
   else if (act === 'badge') { await copyText(badgeCode(s)); flash(b, 'Code copied'); }
   else if (act === 'caption') { await copyText(`I'm featured in ${CONFIG.brand}! Read my story: ${storyUrl(s)}`); flash(b, 'Caption copied'); }
   else if (act === 'card-square' || act === 'card-story') {
