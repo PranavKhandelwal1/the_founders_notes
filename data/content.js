@@ -56,8 +56,7 @@ const HERO = {
   checks: ["Free to be featured", "Founders welcome worldwide"],
   facts: [
     { big: "{count}", label: "Stories" },
-    { big: "{countries}", label: "Countries" },
-    { big: "{categories}", label: "Categories" }
+    { big: "{countries}", label: "Countries" }
   ]
 };
 

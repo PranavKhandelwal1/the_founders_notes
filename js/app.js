@@ -122,7 +122,7 @@ function art(s, align = 'xMidYMid', ty = 375) {
     }
     g = `<g ${ln}>${p}</g>${a}`;
   }
-  return `<svg viewBox="0 0 600 450" preserveAspectRatio="${align} slice" aria-hidden="true" focusable="false"><rect width="600" height="450" fill="${c.color}"/>${g}<text x="40" y="${ty}" font-family="'Newsreader',Georgia,serif" font-weight="400" font-size="170" letter-spacing="-6" fill="${c.ink}">${esc(initialsOf(s))}</text></svg>`;
+  return `<svg viewBox="0 0 600 450" preserveAspectRatio="${align} slice" aria-hidden="true" focusable="false"><rect width="600" height="450" fill="${c.color}"/>${g}<text x="40" y="${ty}" font-family="'Newsreader',Georgia,serif" font-weight="400" font-size="170" letter-spacing="-6" fill="${c.ink}">${s.image ? '' : esc(initialsOf(s))}</text></svg>`;
 }
 
 /* Cover picture: the person's photo fills the banner. If the file is missing, a plain neutral block with their initials shows instead. */
@@ -135,11 +135,9 @@ const tagsOf = s => Array.isArray(s.tags) ? s.tags : [];
 const labelHtml = s => `<p class="label">${catOf(s) ? `<span class="cat-name">${esc(catOf(s).name)}</span>` : tagsOf(s).length ? `<span class="cat-name">${esc(tagsOf(s).slice(0, 2).join(' \u00b7 '))}</span>` : ''}${s.sample ? '<span class="sample">Sample</span>' : ''}</p>`;
 const tagsHtml = s => tagsOf(s).length ? `<ul class="tags" aria-label="Tags">${tagsOf(s).map(t => topicLinked().includes(t) ? `<li><a href="${tagPath(t)}">${esc(t)}</a></li>` : `<li>${esc(t)}</li>`).join('')}</ul>` : '';
 
-const numHtml = s => `<span class="num mono">#${STORIES.length - STORIES.indexOf(s._orig || s)}</span>`;
-
 function cardHtml(s) {
   return `<article class="card" style="${catVars(s)}">
-<div class="cover" style="background:${coverOf(s).color}">${media(s)}${numHtml(s)}</div>
+<div class="cover" style="background:${coverOf(s).color}">${media(s)}</div>
 <div class="card-body">
   ${labelHtml(s)}
   <h3><a href="${storyPath(s)}">${esc(s.headline)}</a></h3>
@@ -181,19 +179,19 @@ function renderStories(announce) {
   if (home) { const shown = list.slice(0, 4); lead = shown[0]; rest = shown.slice(1); }   // the home page shows only the latest few
   else { pages = Math.max(1, Math.ceil(list.length / PER_PAGE)); pageNo = Math.min(Math.max(pageNo, 1), pages); rest = list.slice((pageNo - 1) * PER_PAGE, pageNo * PER_PAGE); }
   ($('#lead') || N()).innerHTML = lead ? `<article class="lead" style="${catVars(lead)}">
-  <div class="cover">${media(lead, 'xMinYMid')}${numHtml(lead)}</div>
+  <div class="cover">${media(lead, 'xMinYMid')}</div>
   <div class="lead-body">
     <span class="mono feat-label">${q ? 'Best match' : 'Featured story'}</span>
     ${labelHtml(lead)}
     <h2>${esc(lead.headline)}</h2>
     <p class="summary">${esc(lead.summary)}</p>
     <p class="byline mono"><span>${esc(lead.owner)}</span><span>${esc(lead.location)}</span><span>${esc(lead.readTime)}</span></p>
-    <a class="btn btn-dark" href="${storyPath(lead)}">Read the story</a>
+    <a class="svc-link" href="${storyPath(lead)}">Read the story</a>
   </div>
 </article>` : (list.length ? '' : (fCat && !q && !fTag && !fCountry) ? `<p class="empty">${esc(fCat.empty)} <a href="/get-featured/">Get featured</a> or <a href="/stories/">read all stories</a>.</p>` : `<p class="empty">No stories match${query ? ' &ldquo;' + esc(query) + '&rdquo;' : ' those filters'}. Try another word, or choose &ldquo;All&rdquo;.</p>`);
-  ($('#grid') || N()).innerHTML = rest.map(cardHtml).join('') + (home || pageNo === pages ? inviteHtml() : '');
+  ($('#grid') || N()).innerHTML = rest.map(cardHtml).join('') + (!home && pageNo === pages ? inviteHtml() : '');
   const url = n => (location.pathname + (n > 1 ? '?page=' + n : ''));
-  ($('#seeAll') || N()).innerHTML = home ? (list.length > 4 ? `<a class="btn btn-line" href="/stories/">See all ${list.length} stories</a>` : '')
+  ($('#seeAll') || N()).innerHTML = home ? (list.length > 4 ? `<a class="svc-link" href="/stories/">See all ${list.length} stories</a>` : '')
     : pages > 1 ? `<nav class="pager" aria-label="Pages of stories">${pageNo > 1 ? `<a class="pg-prev" href="${url(pageNo - 1)}" data-page="${pageNo - 1}" rel="prev">&larr; Previous</a>` : ''}${Array.from({ length: pages }, (_, i) => i + 1).map(n => n === pageNo ? `<span class="pg-cur" aria-current="page">${n}</span>` : `<a href="${url(n)}" data-page="${n}" aria-label="Page ${n}">${n}</a>`).join('')}${pageNo < pages ? `<a class="pg-next" href="${url(pageNo + 1)}" data-page="${pageNo + 1}" rel="next">Next &rarr;</a>` : ''}</nav><p class="pager-note mono">Showing ${(pageNo - 1) * PER_PAGE + 1}–${Math.min(pageNo * PER_PAGE, list.length)} of ${list.length} stories</p>` : '';
   if (announce) ($('#live') || N()).textContent = `Showing ${list.length} ${list.length === 1 ? 'story' : 'stories'}.`;
 }
@@ -224,7 +222,7 @@ function showStory(s, opts = {}) {
 </header>
 <div class="story-grid">
   <div>
-    <div class="cover">${media(s)}${numHtml(s)}</div>
+    <div class="cover">${media(s)}</div>
     <div class="article">
       ${paras.join('')}
       ${s.sample ? '<p class="end-note">This is a sample story with an invented person, business and place, shown to demonstrate the format.</p>' : ''}
@@ -261,7 +259,7 @@ function renderHero() {
   if (!$('#heroVisual')) return;
   const picks = STORIES.slice(0, 3);
   ($('#heroVisual') || N()).innerHTML = picks.map((s, i) =>
-    `<a class="hv" href="${storyPath(s)}" style="background:${coverOf(s).color}">${media(s, 'xMinYMid', i === 0 ? 375 : 282)}${numHtml(s)}<span class="hv-cap"><span class="mono">${esc((catOf(s) || {}).name || tagsOf(s)[0] || 'Story')}${s.sample ? ' &middot; Sample' : ''}</span><strong>${esc(s.business)}</strong></span></a>`
+    `<a class="hv" href="${storyPath(s)}" style="background:${coverOf(s).color}">${media(s, 'xMinYMid', i === 0 ? 375 : 282)}<span class="hv-cap"><span class="mono">${esc((catOf(s) || {}).name || tagsOf(s)[0] || 'Story')}${s.sample ? ' &middot; Sample' : ''}</span><strong>${esc(s.business)}</strong></span></a>`
   ).join('');
 }
 const ICONS = {
@@ -449,7 +447,7 @@ document.addEventListener('click', e => {
 const fill = t => esc(String(t)).replace(/\{owner\}/g, esc(CONFIG.owner)).replace(/\{brand\}/g, esc(CONFIG.brand)).replace(/\{email\}/g, `<a href="${esc(mailto(''))}">${esc(CONFIG.email)}</a>`).replace(/\{reply\}/g, esc(CONFIG.replyTime || 'within a few days')).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
 function renderCategoryTiles() {
   const el = $('#catTiles'); if (!el) return;
-  el.innerHTML = CATS.map(c => { const n = catCount(c); return `<li><a class="cat-tile" href="${categoryPath(c)}"><strong>${esc(c.name)}</strong><span>${esc(c.blurb)}</span><small>${n ? n + (n === 1 ? ' story' : ' stories') : 'No stories yet'}</small></a></li>`; }).join('');
+  el.innerHTML = shownCats().map(c => { const n = catCount(c); return `<li><a class="cat-tile" href="${categoryPath(c)}"><strong>${esc(c.name)}</strong><span>${esc(c.blurb)}</span><small>${n} stories</small></a></li>`; }).join('');
 }
 function renderPolicy() {
   const el = $('#policyBody'), P = typeof POLICIES !== 'undefined' && POLICIES[curPage]; if (!el || !P) return;
