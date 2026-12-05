@@ -121,6 +121,16 @@
    }
 }
 
+/* The current page's footer entry is not a link */
+footer a[aria-current="page"]:not([href]) { cursor: default; text-decoration: none !important }
+
+/* Tap targets of at least 44px in the header */
+.site-header .logo, .nav-links a.nav-cta-m { min-height: 44px }
+.menu-btn { min-width: 44px; min-height: 44px }
+.f-col a, .f-meta a, .pf-grid a, .pf-bottom a { min-width: 44px }
+.site-header .back-link { align-items: center; min-height: 44px }
+@media (max-width: 860px) { .site-header .nav-cta { min-height: 44px } }
+
 /* Anchor links land below the sticky header, not under it */
 html { scroll-padding-top: 88px; }
 

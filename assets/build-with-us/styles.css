@@ -1765,3 +1765,4 @@ html[data-theme="dark"] .hero .hero-devices { border-color: #313131; box-shadow:
 .f-social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #2f2f2f; border-radius: 50%; color: inherit; }
 .f-social a:hover { border-color: currentColor; }
 .f-social svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.footer-col a, .footer-legal a { min-width: 44px; }

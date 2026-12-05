@@ -2157,3 +2157,6 @@ footer { padding-bottom: env(safe-area-inset-bottom) }
 .about-li { margin-top: 1.4rem }
 
 .f-meta a { display: inline-flex; align-items: center; min-height: 44px }
+
+.f-meta > a { color: #E4E9F1; text-decoration: none }
+.f-meta > a:hover { color: #fff; text-decoration: underline }

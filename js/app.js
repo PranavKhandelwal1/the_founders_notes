@@ -579,8 +579,14 @@ function showPage(r) {
     h1.textContent = r.category ? r.category.title : r.tag ? r.tag + ' founders: stories and journeys' : r.country ? 'Independent founders in ' + r.country : PAGE_H1[p];
   }
 }
+/* A page never links to itself: footer entries for the current page become plain text, and on Get featured the header button goes to the form */
+function fixSelfLinks(page) {
+  $$('footer a[href^="/"]').forEach(a => { if (a.getAttribute('href') === location.pathname) { a.removeAttribute('href'); a.setAttribute('aria-current', 'page'); } });
+  if (page === 'get-featured') $$('.nav-cta, .nav-cta-m').forEach(a => { a.setAttribute('href', '/submit-story/'); a.textContent = 'Apply to be featured'; });
+}
 function route() {
   const r = parseRoute(location.pathname);
+  fixSelfLinks(r.page);
   if (r.story) { showStory(r.story, { initial: true }); setStoryMeta(r.story); return; }
   fTag = r.tag || ''; fCountry = r.country || ''; fCat = r.category || null;
   $('#homeView').hidden = false;
