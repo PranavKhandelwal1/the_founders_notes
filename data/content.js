@@ -147,10 +147,6 @@ const SEO = {
     title: "About The Founders Notes | Stories of independent founders",
     description: "The Founders Notes is an independent publication of real, founder-approved stories about independent businesses. Meet Pranav Khandelwal, the person behind it."
   },
-  mission: {
-    title: "Our mission: real founder stories | The Founders Notes",
-    description: "Why The Founders Notes exists: free, founder-approved stories about the people behind independent businesses, who it is for and where it is heading."
-  },
   "get-featured": {
     title: "Get featured | The Founders Notes",
     description: "Who can be featured, how the interview works and what you receive: a free story page, a badge and quote cards. You approve every word before it goes live."

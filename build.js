@@ -150,6 +150,11 @@ const outFile = routePath => path.join(OUT, routePath === '/' ? 'index.html' : r
     const html = fs.readFileSync(bwu, 'utf8').replace('/assets/build-with-us/styles.css', '/assets/build-with-us/styles.css?v=' + ver('styles.css')).replace('/assets/build-with-us/main.js', '/assets/build-with-us/main.js?v=' + ver('main.js'));
     fs.writeFileSync(outFile('/services/'), html);
   }
+  /* Moved pages. GitHub Pages cannot redirect on the server, so the old address gets a small page that forwards. Not in the sitemap. */
+  for (const [from, to] of Object.entries({ '/mission/': '/about/#mission' })) {
+    fs.mkdirSync(path.dirname(outFile(from)), { recursive: true });
+    fs.writeFileSync(outFile(from), `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>This page has moved</title><link rel="canonical" href="${SITE}${to.split('#')[0]}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p><a href="${to}">This page has moved.</a></p></body></html>\n`);
+  }
   for (const f of ['privacy.html', '404.html']) { const o = path.join(OUT, f); if (fs.existsSync(o)) fs.writeFileSync(o, stamp(fs.readFileSync(o, 'utf8'))); }
 
   /* ---------- 6. Sitemap and robots.txt ---------- */

@@ -628,3 +628,6 @@ header .nav-cta-m {
 .about-band-services a { color: var(--link); text-underline-offset: 4px }
 .gf-band .svc-link { color: #FFFFFF; text-decoration-color: #6B7480 }
 .proof cite a { display: inline-flex; align-items: center; min-height: 44px }
+
+/* About: 44px tap target on the review proof */
+.tm3-proof { min-height: 44px }

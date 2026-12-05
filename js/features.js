@@ -88,7 +88,7 @@ const orgLd = () => ({
   sameAs: [...(isSet(CONFIG.instagram) ? [instaUrl()] : []), ...(isSet(CONFIG.facebook) ? [CONFIG.facebook] : [])]
 });
 const itemListLd = list => ({ '@type': 'ItemList', itemListElement: list.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: storyUrl(s), name: s.headline })) });
-const PAGE_NAMES = { stories: 'Stories', about: 'About', mission: 'Our mission', 'get-featured': 'Get featured', 'submit-story': 'Apply to be featured', services: 'Build With Us', contact: 'Contact', 'editorial-policy': 'Editorial policy', 'submission-guidelines': 'Submission guidelines', terms: 'Terms and conditions', 'sponsored-content': 'Sponsored content', 'website-terms': 'Website terms', 'refund-policy': 'Refund policy' };
+const PAGE_NAMES = { stories: 'Stories', about: 'About', 'get-featured': 'Get featured', 'submit-story': 'Apply to be featured', services: 'Build With Us', contact: 'Contact', 'editorial-policy': 'Editorial policy', 'submission-guidelines': 'Submission guidelines', terms: 'Terms and conditions', 'sponsored-content': 'Sponsored content', 'website-terms': 'Website terms', 'refund-policy': 'Refund policy' };
 
 /* Home, list and information pages */
 function setPageMeta(r) {
@@ -116,7 +116,7 @@ function setPageMeta(r) {
   if (r.page === 'home') graph.push(orgLd(), { '@type': 'WebSite', '@id': siteBase() + '/#website', name: brand, url: siteBase() + '/', publisher: { '@id': siteBase() + '/#organization' } });
   else graph.push(crumbLd(crumbs));
   if (r.page === 'stories') graph.push({ '@type': 'CollectionPage', name: title, description, url: siteBase() + r.path, mainEntity: itemListLd(subset) });
-  if (r.page === 'about' || r.page === 'mission') graph.push({ '@type': 'AboutPage', name: title, description, url: siteBase() + r.path });
+  if (r.page === 'about') graph.push({ '@type': 'AboutPage', name: title, description, url: siteBase() + r.path });
   if (typeof POLICIES !== 'undefined' && POLICIES[r.page]) graph.push({ '@type': 'WebPage', name: title, description, url: siteBase() + r.path, isPartOf: { '@id': siteBase() + '/#website' }, dateModified: POLICIES[r.page].updated });
   if (r.page === 'contact') graph.push({ '@type': 'ContactPage', name: title, description, url: siteBase() + r.path });
   if (r.page === 'services') graph.push({ '@type': 'Service', name: 'Website design for yoga and wellness studios', provider: { '@id': siteBase() + '/#organization' }, areaServed: 'Worldwide', description });
