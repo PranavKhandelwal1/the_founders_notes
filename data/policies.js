@@ -131,14 +131,14 @@ const POLICIES = {
 
   "website-terms": {
     title: "Website Design & Development Terms",
-    updated: "2026-11-28",
+    updated: "2026-12-05",
     intro: "These terms apply when {brand} builds, redesigns or improves a website for you. They are written in plain language, and they work together with the written proposal we agree for your project. If the proposal says something different for your project, the proposal wins.",
     sections: [
       { h: "Who these terms are between",
         p: ["Your website is built by {owner}, an independent web developer based in India, working through {brand}. \"I\" means {owner}. \"You\" means the person or business ordering the work. You can reach me at {email}."] },
       { h: "Scope and proposal",
         p: ["Before any work begins you receive a written proposal. It sets out what I will build, the pages and features included, the price, the payment steps and an estimated timeline. Work starts once you accept the proposal and the first payment is received.",
-           "The prices shown on this site are starting prices. The price in your proposal is the one that applies."] },
+           "The price in your proposal is the one that applies."] },
       { h: "Payment",
         ul: ["Prices are in US dollars (USD) unless the proposal says otherwise.",
              "A deposit of 50% of the project price is due to begin work. The remaining balance is due before the finished website is launched or handed over.",
@@ -158,7 +158,7 @@ const POLICIES = {
            "Unless you ask me not to in writing, I may show the finished website in my portfolio and on {brand}, with a link to it."] },
       { h: "Launch and support after launch",
         p: ["After launch, I will fix any fault in what was agreed in the proposal, free of charge, if you tell me within 14 days. Faults that come from changes made by someone else, from third-party services or from new requests are not covered, and I will quote for them separately.",
-           "Ongoing care, such as updates, backups, small content changes and monitoring, is a separate service (Website Maintenance), available from $29 USD per month and agreed in writing."] },
+           "Ongoing care, such as updates, backups, small content changes and monitoring, is a separate service (Website Maintenance), agreed in writing."] },
       { h: "Search engine results",
         p: ["I build websites with sound search engine foundations, and I offer SEO and website visibility work. Nobody can promise a position in search results, because search engines decide that, so I do not guarantee rankings, traffic, enquiries or sales."] },
       { h: "Confidentiality and your information",

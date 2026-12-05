@@ -14,7 +14,6 @@
     if (!a) return;
     var h = a.getAttribute('href') || '';
     if (/calendly\.com/i.test(h)) fnTrack('book_call_click', { placement: a.closest('.hero') ? 'hero' : a.closest('.site-header, .mobile-menu') ? 'nav' : 'page' });
-    else if (a.hasAttribute('data-service')) fnTrack('services_cta_click', { service: a.getAttribute('data-service') });
   });
 
   /* ---------- Theme toggle (shares the "theme" choice with the rest of the site) ---------- */
@@ -45,7 +44,7 @@
   var toggle = document.querySelector('.nav-toggle');
   var menu = document.getElementById('mobile-menu');
   var inertTargets = [document.getElementById('main'), document.querySelector('.site-footer')];
-  var wide = window.matchMedia('(min-width: 48rem)');
+  var wide = window.matchMedia('(min-width: 861px)');
 
   function setMenu(open, returnFocus) {
     if (!toggle || !menu) return;
@@ -191,18 +190,6 @@
   var HCAPTCHA_KEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2';
   var form = document.getElementById('enquire-form');
   var statusEl = document.getElementById('enquire-status');
-  var serviceSel = document.getElementById('enq-service');
-
-  [].slice.call(document.querySelectorAll('a[data-service]')).forEach(function (a) {
-    a.addEventListener('click', function () {
-      var want = a.getAttribute('data-service');
-      [].slice.call(serviceSel.options).forEach(function (o) { if (o.text.indexOf(want) === 0) serviceSel.value = o.value; });
-      var pre = a.getAttribute('data-message');
-      var msg = document.getElementById('enq-msg');
-      if (pre && msg && !msg.value.trim()) msg.value = pre.replace(/\\n/g, '\n');
-      setTimeout(function () { var n = document.getElementById('enq-name'); if (n) n.focus({ preventScroll: true }); }, 600);
-    });
-  });
 
   if (form) {
     var say = function (msg, cls) { statusEl.textContent = msg; statusEl.className = 'form-status body-5 ' + (cls || ''); };
@@ -273,7 +260,7 @@
         if (ok) {
           fnTrack('services_enquiry_submit', { service: data.service });
           form.reset();
-          say('Thank you, ' + data.name.split(' ')[0] + '. Your message is on its way, and I’ll reply within one working day.', 'is-ok');
+          say('Thank you, ' + data.name.split(' ')[0] + '. Your message is on its way, and I’ll reply within 2 working days.', 'is-ok');
         } else {
           say('Sorry, that did not send. Your message is still here, so you can try again or email hello@thefoundersnotes.com.', 'is-error');
         }
@@ -293,29 +280,6 @@
       if (history.replaceState) history.replaceState(null, '', '#' + id);
     });
   });
-
-  /* ---------- Mobile sticky "Start a project" bar ---------- */
-  var sticky = document.getElementById('sticky-cta');
-  if (sticky && hasObserver) {
-    var heroEl = document.querySelector('.hero') || document.getElementById('hero-title');
-    var state = { hero: true, form: false };
-    var apply = function () {
-      var show = !state.hero && !state.form;
-      sticky.hidden = false;
-      sticky.classList.toggle('is-on', show);
-      sticky.toggleAttribute('inert', !show);
-    };
-    var so = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.target === heroEl) state.hero = en.isIntersecting;
-        else state.form = en.isIntersecting;
-      });
-      apply();
-    });
-    if (heroEl) so.observe(heroEl);
-    var fs = document.getElementById('enquire'); if (fs) so.observe(fs);
-    apply();
-  }
 
   /* ---------- Hero: Vanta 3D dots background ----------
      Needs three.js + vanta.dots from the CDN (see the script tags in pages/build-with-us.html).

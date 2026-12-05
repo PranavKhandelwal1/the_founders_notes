@@ -154,8 +154,8 @@ const SEO = {
     description: "Apply to be featured on The Founders Notes for free: answer a few questions, add a photo if you like, and approve the final story before it goes live."
   },
   services: {
-    title: "Website design & booking systems | The Founders Notes",
-    description: "Clear, mobile-friendly websites and simple online booking for yoga teachers, studios, wellness businesses and coaches. Start your project or book a free call."
+    title: "Website Design & Digital Solutions for Businesses | The Founders Notes",
+    description: "Clear, mobile-friendly websites and simple online booking for yoga teachers, studios, wellness businesses and coaches. Book a free intro call."
   },
   contact: {
     title: "Contact The Founders Notes | Book a call or send a message",
