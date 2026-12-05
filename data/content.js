@@ -159,7 +159,7 @@ const SEO = {
   },
   contact: {
     title: "Contact The Founders Notes | Book a call or send a message",
-    description: "Share your founder story, ask about a website or booking system, or book a free 20-minute call. Send a message or write by email, WhatsApp or Instagram."
+    description: "Send a message, book a call or email The Founders Notes about your founder story, your website or a booking system. I reply within 2 working days."
   },
   "editorial-policy": {
     title: "Editorial policy | The Founders Notes",

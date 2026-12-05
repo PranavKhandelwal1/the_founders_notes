@@ -262,11 +262,7 @@ const ICONS = {
   globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>'
 };
 function renderContact() {
-  const rows = [
-    ['mail', CONFIG.email, mailto('Hello from the website')],
-    ['chat', 'WhatsApp', waUrl()],
-    ['insta', 'Instagram ' + CONFIG.instagram, igUrl()]
-  ];
+  const rows = [['mail', CONFIG.email, mailto('Hello from the website')]];
   const sc = $('#svcCall'); if (sc) { sc.href = calUrl(); if (external(sc.href)) { sc.target = '_blank'; sc.rel = 'noopener'; } }
   const cl = $('#callLink'); if (cl) { cl.href = calUrl(); if (external(cl.href)) { cl.target = '_blank'; cl.rel = 'noopener'; } }
   ($('#chatList') || N()).innerHTML = rows.map(([ic, name, url]) =>
