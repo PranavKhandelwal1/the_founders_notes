@@ -43,7 +43,7 @@ const POLICIES = {
 
   "submission-guidelines": {
     title: "Submission guidelines",
-    updated: "2026-11-25",
+    updated: "2026-12-05",
     intro: "Everything to know before you apply to be featured on {brand}. Being featured is free, and nothing is published without your written approval.",
     sections: [
       { h: "Who can apply",
@@ -52,7 +52,7 @@ const POLICIES = {
              "Small-business owners and independent creatives, such as photographers, makers, designers and writers.",
              "People whose work grew out of a personal turning point, such as a career change, a recovery or becoming a parent."] },
       { h: "What you will be asked",
-        p: ["The application has 15 short questions and takes about 10 to 15 minutes. Your answers are saved on your device while you write, so you can leave and come back."],
+        p: ["The application has 15 short questions and an optional photo, and takes about 10 to 15 minutes. Your answers are saved on your device while you write, so you can leave and come back."],
         ul: ["About you: your name, business, website, Instagram, location and email.",
              "Your journey: how you started, your first year, your customers, what you do differently, a moment you are proud of, what is hard and what advice you would give.",
              "Photo and permissions: an optional photo, and your permission to edit and publish the story after you have approved it."] },
@@ -66,7 +66,7 @@ const POLICIES = {
              "I write the story and send you the full draft.",
              "You change anything you like. It goes live only after you have approved it in writing."] },
       { h: "What I may not be able to feature",
-        p: ["I cannot feature businesses that are not yet operating, accounts I cannot tell are real, or submissions that read as advertising rather than a story. I may also decline when a story is not a fit for the publication right now. Payment cannot change that decision."] },
+        p: ["I cannot feature businesses that are not yet operating, accounts I cannot tell are real, or submissions that read as advertising rather than a story. Every other genuine founder story is featured, free. Payment cannot change that decision."] },
       { h: "After it is published",
         p: ["You can ask for changes or removal at any time. You will find a badge and quote cards for sharing on your story page, under \"Your founder kit\"."] },
       { h: "Languages",

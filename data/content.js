@@ -62,14 +62,12 @@ const HERO = {
 
 /* "Is this for me?" questions, shown as open-and-close answers in the Get featured area. */
 const FAQ = [
-  { q: "Who do you feature?", a: "Independent founders and business owners from anywhere in the world: yoga and wellness teachers and studio owners, small-business owners, creatives who work for themselves, and people whose work grew out of a personal turning point. From a one-person home studio to a school with several locations." },
   { q: "My business is not in yoga or wellness. Can I still apply?", a: "Yes. The publication covers entrepreneurship, small businesses and creative work as well as yoga and wellness. If you run a real, independent business and have an honest story about how it began, apply." },
   { q: "What do I need to do?", a: "Take a 20-minute video chat (or send written answers or voice notes on WhatsApp if that suits you better), share a few photos you are happy to have published, and read the draft. That is all." },
   { q: "Does it really cost nothing?", a: "Yes. Being featured is free, and it never depends on buying anything. I also build websites, but that is a separate offer, and you can say no to it and still be featured." },
   { q: "Can I change the story or have it removed?", a: "Yes, any time. You read the full draft first, and nothing is published until you say yes in writing. After it is live, email me and I will correct or remove it promptly." },
-  { q: "What do I get once it is published?", a: "A story page you can share, a \u201CFeatured in\u201D badge to put on your website or Instagram bio, and ready-made quote cards for Instagram. They are on your story page, under Your founder kit." },
   { q: "I am not comfortable on video, or English is my second language. Can I still take part?", a: "Yes. We can do it by written questions or voice notes, in your own language if you like. I can publish a translated version of your story alongside the English one." },
-  { q: "How do you choose who to feature?", a: "I look for real, active businesses with a founder who has something honest to say about how they started and what a normal week looks like. I do not rank or rate anyone." }
+  { q: "How do you choose who to feature?", a: "Every genuine founder story is featured, free. I cannot feature businesses that are not yet operating, accounts that cannot be verified as real, or anything that reads as an advertisement rather than a story. I do not rank or rate anyone." }
 ];
 
 /* How the publication works. Shown under the "Editorial principles" heading. */
@@ -149,7 +147,7 @@ const SEO = {
   },
   "get-featured": {
     title: "Get featured | The Founders Notes",
-    description: "Who can be featured, how the interview works and what you receive: a free story page, a badge and quote cards. You approve every word before it goes live."
+    description: "Who can be featured, how to apply and what you receive: a free story page, a badge and quote cards. You approve every word before it goes live."
   },
   "submit-story": {
     title: "Apply to be featured | The Founders Notes",
@@ -189,22 +187,16 @@ const SEO = {
   }
 };
 
-/* The Get featured page (/get-featured/): who, what, why, how, what you receive. Real, current practice only: no numbers, no promises of results. */
+/* The Get featured page (/get-featured/): who, why, what you receive. Real, current practice only: no numbers, no promises of results. */
 const GF = {
   who: [
     "Founders and owners of real, active, independent businesses, anywhere in the world",
-    "Yoga and wellness teachers, studio owners and practitioners",
-    "Small-business owners, from a home studio to a school with several locations",
+    "Yoga, Pilates, movement and wellness teachers, studio owners and retreat hosts, in person or online",
+    "Small-business owners and independent shops and services, from a home studio to a school with several locations",
     "Independent creatives: photographers, makers, designers, writers",
     "People whose work grew out of a turning point, such as a career change, a recovery or becoming a parent"
   ],
   notFit: "Not a fit: businesses that are not yet operating, accounts that cannot be verified as real, or anything that reads as an advertisement rather than a story. Payment cannot change that.",
-  kinds: [
-    { title: "Studios, classes and retreats", text: "Yoga, Pilates, movement and wellness, in person or online." },
-    { title: "Independent shops and services", text: "The local businesses people rely on and the people who run them." },
-    { title: "Creative practices", text: "Photography, design, making and other work done for yourself." },
-    { title: "New directions", text: "Founders who changed course and built something of their own." }
-  ],
   why: [
     { title: "Your story, told properly", text: "Written in plain, warm language from what you tell me, not a press release." },
     { title: "A page of your own", text: "A story page with your photo and links that you can share anywhere." },
@@ -220,15 +212,9 @@ const GF = {
     "A tag on Instagram when your story goes live",
     "The right to ask for changes or removal, at any time"
   ],
-  process: [
-    { title: "We talk", text: "A relaxed video chat of about 20 minutes, or written answers or voice notes if you prefer." },
-    { title: "I write it up", text: "In plain, warm language. I only use what you have told me." },
-    { title: "You read it first", text: "Change anything you like. Photos included, nothing goes live without your written yes." },
-    { title: "It goes live", text: "Free to read and to share. You can ask me to change it or take it down at any time." }
-  ],
   apply: {
     title: "Apply in about 10 to 15 minutes",
-    text: "The application is 15 short questions: about you, your journey, and your photo and permissions. Your answers are saved on your device while you write, so you can leave and come back. I read every application myself and reply {reply}.",
+    text: "The application has 15 short questions and an optional photo. Your answers are saved on your device while you write, so you can leave and come back. I read every application myself and reply {reply}.",
     ready: ["Your website and Instagram, if you have them", "A clear photo of you or your work (JPG, PNG or WebP, up to 5 MB)", "A few honest sentences about how you started"]
   }
 };

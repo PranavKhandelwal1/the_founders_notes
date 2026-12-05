@@ -574,3 +574,6 @@ footer, .site-footer { border-top-left-radius: 32px; border-top-right-radius: 32
 .tags li:has(a) { padding: 0 }
 .tags li a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 .85rem }
 .crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px }
+
+/* Inline form errors */
+.msg .field-err { display: block; margin-top: -.6rem; font: 400 .9rem/1.4 var(--f-body); color: light-dark(#A4443D, #E58F88) }

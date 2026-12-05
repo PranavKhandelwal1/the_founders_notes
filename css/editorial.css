@@ -382,26 +382,9 @@ body {
    line-height: 1.55
 }
 
-.gf-steps {
-   counter-reset: s
-}
-
-.gf-steps li {
-   counter-increment: s
-}
-
-.gf-steps h3::before {
-   content: counter(s) ". ";
-   color: var(--accent)
-}
-
 .gf-ready {
    margin: 1.2rem 0 0;
    font-weight: 600
-}
-
-.gf-apply {
-   margin-top: 1.4rem
 }
 
 @media (min-width: 760px) {

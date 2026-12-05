@@ -453,8 +453,8 @@ function renderGetFeatured() {
   if (typeof GF === 'undefined') return;
   const ul = a => a.map(t => `<li>${fill(t)}</li>`).join(''), cards = a => a.map(k => `<li><h3>${esc(k.title)}</h3><p>${esc(k.text)}</p></li>`).join('');
   const set = (id, html) => { const e = $(id); if (e) e.innerHTML = html; };
-  set('#gfWho', ul(GF.who)); set('#gfNotFit', esc(GF.notFit)); set('#gfKinds', cards(GF.kinds)); set('#gfWhy', cards(GF.why));
-  set('#gfReceive', ul(GF.receive)); set('#gfProcess', cards(GF.process)); set('#gfApplyTitle', esc(GF.apply.title));
+  set('#gfWho', ul(GF.who)); set('#gfNotFit', esc(GF.notFit)); set('#gfWhy', cards(GF.why));
+  set('#gfReceive', ul(GF.receive)); set('#gfApplyTitle', esc(GF.apply.title));
   set('#gfApplyText', fill(GF.apply.text)); set('#gfReady', ul(GF.apply.ready));
 }
 function renderStatic() {
@@ -517,22 +517,6 @@ $('#themeToggle').addEventListener('click', () => {
   paintToggle();
 });
 paintToggle();
-
-/* ---------- Copy email ---------- */
-($('#copyBtn') || N()).addEventListener('click', async () => {
-  const out = $('#copied') || N();
-  try { await navigator.clipboard.writeText(CONFIG.email); }
-  catch (e) {
-    const t = document.createElement('textarea'); t.value = CONFIG.email; t.style.position = 'fixed'; t.style.opacity = '0';
-    document.body.appendChild(t); t.select();
-    try { document.execCommand('copy'); } catch (_) { }
-    t.remove();
-  }
-  const btn = $('#copyBtn') || N(), label = btn.textContent;
-  out.textContent = 'Email address copied.';
-  btn.textContent = 'Copied';
-  setTimeout(() => { out.textContent = ''; btn.textContent = label; }, 2000);
-});
 
 /* ---------- Whole story cards are clickable, on the home page and the reading page ---------- */
 document.addEventListener('click', e => {

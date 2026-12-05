@@ -370,13 +370,63 @@ document.addEventListener('click', async e => {
   }
 });
 
+/* ---------- Inline form errors, linked to their field so screen readers read them ---------- */
+const fieldProblem = el => {
+  if (el.type === 'checkbox') return el.required && !el.checked ? 'Please tick this box to continue.' : '';
+  if (el.type === 'file') return el.validationMessage;
+  const x = el.value.trim();
+  if (el.required && !x) return 'Please fill in this field.';
+  if (el.type === 'email' && x && !el.checkValidity()) return 'Please enter an email address like name@example.com.';
+  if (x && el.minLength > 0 && x.length < el.minLength) return 'Please write at least ' + el.minLength + ' characters.';
+  return '';
+};
+function setError(el, text) {
+  const id = el.id + '-err';
+  const ids = (el.getAttribute('aria-describedby') || '').split(' ').filter(x => x && x !== id);
+  let box = document.getElementById(id);
+  if (text) {
+    if (!box) { box = document.createElement('small'); box.id = id; box.className = 'field-err'; el.closest('label').after(box); }
+    box.textContent = text; ids.push(id); el.setAttribute('aria-invalid', 'true');
+  } else { if (box) box.remove(); el.removeAttribute('aria-invalid'); }
+  if (ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby');
+  return !text;
+}
+const showError = el => setError(el, fieldProblem(el)), clearError = el => setError(el, '');
+function inlineErrors(form, say) {
+  const note = $('.note', form), idle = note.innerHTML, idleClass = note.className;
+  const fields = () => $$('input, textarea', form).filter(el => el.id && el.name !== '_hp' && !el.closest('.fn-captcha'));
+  let shown = 0;   // how many problems the summary line is currently reporting
+  const summary = n => {
+    if (n === shown) return;
+    shown = n;
+    if (n) say('err', n === 1 ? 'Please fix the field marked above.' : 'Please fix the ' + n + ' fields marked above.');
+    else { note.className = idleClass; note.innerHTML = idle; }
+  };
+  const update = e => {
+    if (e.target.getAttribute('aria-invalid') !== 'true') return;
+    showError(e.target); if (shown) summary($$('[aria-invalid="true"]', form).length);
+  };
+  form.addEventListener('input', update); form.addEventListener('change', update);
+  form.addEventListener('reset', () => {
+    fields().forEach(el => { if (el.getAttribute('aria-invalid')) clearError(el); });
+    if (shown) summary(0);
+  });
+  return () => {
+    const bad = fields().filter(el => !showError(el));
+    summary(bad.length);
+    if (bad.length) bad[0].focus();
+    return !bad.length;
+  };
+}
+
 /* ---------- Form helper (nominations, newsletter) ---------- */
 function wireForm(form, build) {
   const note = $('.note', form), btn = $('button[type="submit"]', form);
   const say = (kind, html) => { note.className = 'note' + (kind ? ' ' + kind : ''); note.innerHTML = html; };
+  const valid = form.id === 'nominateForm' ? inlineErrors(form, say) : () => form.checkValidity() || (form.reportValidity(), false);
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (!valid()) return;
     if ($('[name="_hp"]', form).value || Date.now() - PAGE_LOADED < 3000) { form.reset(); return; }
     const { subject, fields, body, replyTo, endpoint } = build();
     if (location.protocol === 'file:') {
@@ -399,7 +449,7 @@ function wireForm(form, build) {
   });
 }
 
-/* ---------- Apply to be featured: 15 questions, saved draft, progress, confirmation ---------- */
+/* ---------- Apply to be featured: 15 required questions and an optional photo, saved draft, progress, confirmation ---------- */
 const PHOTO_MAX = 5 * 1024 * 1024, DRAFT_KEY = 'fn-apply-draft-v1';
 function wireStoryForm() {
   const form = $('#storyForm'); if (!form) return;
@@ -417,7 +467,7 @@ function wireStoryForm() {
   const live = $('#progLive'); let wasComplete = false;
   const progress = (silent) => {
     const done = required.filter(isDone).length, pct = Math.round(done / required.length * 100), complete = done === required.length;
-    ptxt.textContent = complete ? 'Ready to send' : done + ' of ' + required.length + ' answered'; fill.style.width = pct + '%'; bar.setAttribute('aria-valuenow', pct);
+    ptxt.textContent = complete ? 'Ready to send' : done + ' of ' + required.length + ' required'; fill.style.width = pct + '%'; bar.setAttribute('aria-valuenow', pct);
     form.classList.toggle('is-complete', complete);
     if (complete && !wasComplete && silent !== true) {
       form.classList.remove('celebrate'); void form.offsetWidth; form.classList.add('celebrate');   // plays once per fill
@@ -452,28 +502,29 @@ function wireStoryForm() {
   $('#draftClear').addEventListener('click', () => { if (!confirm('Clear everything you have typed and start again?')) return; form.reset(); store.del(); banner.hidden = true; ds.textContent = ''; progress(true); });
   progress(true);
 
+  const valid = inlineErrors(form, say);
   photo.addEventListener('change', () => {
     const file = photo.files[0]; photo.setCustomValidity('');
     if (!file) return;
     if (!/^image\/(jpeg|png|webp)$/.test(file.type)) photo.setCustomValidity('Please choose a JPG, PNG or WebP image.');
     else if (file.size > PHOTO_MAX) photo.setCustomValidity('That photo is over 5 MB. Please choose a smaller one.');
-    if (!photo.checkValidity()) photo.reportValidity();
+    showError(photo);
   });
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (!valid()) return;
     if ($('[name="_hp"]', form).value || Date.now() - PAGE_LOADED < 3000) { form.reset(); return; }
     const file = photo.files[0], invCode = v('#sInvite');
     const answers = [
       ['1. Full name', v('#sName')], ['2. Business or studio name', v('#sBiz')], ['3. Website', v('#sSite')], ['4. Instagram profile', v('#sInsta')],
-      ['5. City and country', v('#sCity')], ['Email', v('#sEmail')], ['Invite code', invCode || 'None'],
-      ['6. How did you start, and why this business?', v('#sStarted')], ['7. What did your first year look like?', v('#sYear1')],
-      ['8. Who are your regular customers, and what do they say about you?', v('#sCustomers')], ['9. What do you do differently from others near you?', v('#sDifferent')],
-      ["10. What is a moment you're proud of?", v('#sProud')], ['11. What is hard about running it?', v('#sChallenges')],
-      ['12. What advice would you give someone starting out?', v('#sAdvice')],
-      ['13. Founder photograph', file ? file.name + ' (attached)' : 'Not provided'],
-      ['14. Permission to edit and publish the story', 'Yes, given'], ['15. Agrees to be contacted about the feature', 'Yes']
+      ['5. City and country', v('#sCity')], ['6. Email', v('#sEmail')], ['Invite code', invCode || 'None'],
+      ['7. How did you start, and why this business?', v('#sStarted')], ['8. What did your first year look like?', v('#sYear1')],
+      ['9. Who are your regular customers, and what do they say about you?', v('#sCustomers')], ['10. What do you do differently from others near you?', v('#sDifferent')],
+      ["11. What is a moment you're proud of?", v('#sProud')], ['12. What is hard about running it?', v('#sChallenges')],
+      ['13. What advice would you give someone starting out?', v('#sAdvice')],
+      ['14. Founder photograph', file ? file.name + ' (attached)' : 'Not provided'],
+      ['15. Permission to edit and publish the story', 'Yes, given'], ['16. Agrees to be contacted about the feature', 'Yes']
     ];
     const subject = 'Application: ' + v('#sName') + ' (' + v('#sBiz') + ')' + (invCode ? ' [invite ' + invCode + ']' : ''), replyTo = v('#sEmail');
     const body = answers.map(([q, a]) => q + '\n' + a).join('\n\n');
