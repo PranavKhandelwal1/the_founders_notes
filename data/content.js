@@ -153,7 +153,7 @@ const SEO = {
     description: "Why The Founders Notes exists: free, founder-approved stories about the people behind independent businesses, who it is for and where it is heading."
   },
   "get-featured": {
-    title: "Get featured for free | The Founders Notes",
+    title: "Get featured | The Founders Notes",
     description: "Who can be featured, how the interview works and what you receive: a free story page, a badge and quote cards. You approve every word before it goes live."
   },
   "submit-story": {

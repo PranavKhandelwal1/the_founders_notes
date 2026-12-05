@@ -150,9 +150,9 @@ function cardHtml(s) {
 const inviteHtml = () => `<article class="card invite">
   <div class="card-body">
 <span class="mono">For business owners</span>
-<h3>Teach or run a studio? Get featured for free.</h3>
+<h3>Teach or run a studio? Get featured.</h3>
 <p>A short chat, a draft you approve, and a story that's yours to share.</p>
-<a class="btn btn-cta" href="/submit-story/">Tell your story</a>
+<a class="btn btn-cta" href="/submit-story/">Apply to be featured</a>
   </div>
 </article>`;
 
@@ -240,7 +240,7 @@ function showStory(s, opts = {}) {
   </aside>
 </div>
 <aside class="story-cta" aria-labelledby="storyCtaTitle">
-  <div><h2 id="storyCtaTitle">Run an independent business? Tell your story.</h2><p>Features are free, and nothing is published until you have approved it in writing.</p></div>
+  <div><h2 id="storyCtaTitle">Run an independent business? Get featured.</h2><p>Features are free, and nothing is published until you have approved it in writing.</p></div>
   <a class="btn btn-cta" href="/get-featured/" data-loc="story_end">Get featured</a>
 </aside>
 <section class="more" aria-labelledby="moreTitle">
@@ -563,7 +563,7 @@ document.addEventListener('click', e => {
 
 /* ---------- Pages: every page is a real address (/about/, /stories/name/ ...) ---------- */
 let curPage = 'home';
-const PAGE_H1 = { stories: 'All founder stories', about: 'About The Founders Notes', mission: 'Our mission: why The Founders Notes exists', 'get-featured': 'Get featured on The Founders Notes for free', 'submit-story': 'Apply to be featured on The Founders Notes', services: 'Website design and booking systems for independent businesses', contact: 'Contact The Founders Notes', 'editorial-policy': 'Editorial policy', 'submission-guidelines': 'Submission guidelines', terms: 'Terms and conditions', 'sponsored-content': 'Sponsored content and commercial relationships', 'website-terms': 'Website Design & Development Terms', 'refund-policy': 'Refund & Cancellation Policy' };
+const PAGE_H1 = { stories: 'All founder stories', about: 'About The Founders Notes', mission: 'Our mission: why The Founders Notes exists', 'get-featured': 'Get featured on The Founders Notes', 'submit-story': 'Apply to be featured on The Founders Notes', services: 'Website design and booking systems for independent businesses', contact: 'Contact The Founders Notes', 'editorial-policy': 'Editorial policy', 'submission-guidelines': 'Submission guidelines', terms: 'Terms and conditions', 'sponsored-content': 'Sponsored content and commercial relationships', 'website-terms': 'Website Design & Development Terms', 'refund-policy': 'Refund & Cancellation Policy' };
 const POLICY_PAGES = ['editorial-policy', 'submission-guidelines', 'terms', 'sponsored-content', 'website-terms', 'refund-policy'];
 function showPage(r) {
   const p = r.page; curPage = p; document.body.dataset.page = p;
