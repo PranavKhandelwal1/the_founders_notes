@@ -305,15 +305,27 @@
               </fieldset>
               <fieldset>
                 <legend class="mono">Photo and permissions</legend>
-                <label>14. Upload a founder photograph (optional)
-                  <input id="sPhoto" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="sPhotoh">
-                  <small class="hint" id="sPhotoh">JPG, PNG or WebP, up to 5 MB. A clear, well-lit photo of you works best. If it does not attach, I will ask you to email it.</small>
-                </label>
+                <div class="ph" id="phField" role="group" aria-labelledby="phQ" aria-describedby="phCount phHint">
+                  <p class="ph-q" id="phQ">14. Founder photographs <span class="ph-q-sub">(at least 2, up to 4)</span></p>
+                  <input id="sPhoto" name="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple class="ph-input" tabindex="-1">
+                  <button type="button" class="ph-zone" id="phZone" aria-describedby="phFormats">
+                    <svg class="ph-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 22V7M10.5 12.5L16 7l5.5 5.5"/><path d="M5 20v3.5A2.5 2.5 0 0 0 7.5 26h17a2.5 2.5 0 0 0 2.5-2.5V20"/></svg>
+                    <span class="ph-title">Add your photographs</span>
+                    <span class="ph-sub">Drag and drop your images here, or <span class="ph-browse">browse files</span>.</span>
+                    <span class="ph-fmt" id="phFormats">JPG, PNG or WebP &middot; Maximum 5 MB per image.</span>
+                  </button>
+                  <p class="ph-count" id="phCount" role="status" aria-live="polite">0 / 4 images uploaded &middot; Minimum 2 required</p>
+                  <ul class="ph-grid" id="phGrid" aria-label="Selected photographs"></ul>
+                  <p class="ph-max" id="phMax" role="status" hidden>You've reached the maximum of 4 photographs.</p>
+                  <p class="ph-msg" id="phMsg" role="alert"></p>
+                  <small class="hint" id="phHint">A clear, well-lit photo of you works best. If the photos do not attach, I will ask you to email them.</small>
+                </div>
                 <label class="consent"><input id="sPermit" name="permission_to_edit_and_publish" type="checkbox" required><span>15. I give permission to edit and publish my submitted story. I understand I will see the final version first and can ask for changes or removal at any time.</span></label>
                 <label class="consent"><input id="sContact" name="agrees_to_be_contacted" type="checkbox" required><span>16. I agree to be contacted about the feature.</span></label>
               </fieldset>
               <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
               <div class="fn-captcha" data-fn-captcha></div>
+              <p class="ph-gate" id="phGate" role="status">Add at least 2 photographs to send your application.</p>
               <button class="btn btn-cta" type="submit">Send my application</button>
               <p class="note" role="status" aria-live="polite">Your answers go straight to my inbox and are used only to prepare your feature. See the <a href="/privacy.html">privacy policy</a>.</p>
             </form>

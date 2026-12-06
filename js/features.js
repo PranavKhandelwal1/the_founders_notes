@@ -436,7 +436,7 @@ function wireForm(form, build) {
       return;
     }
     const human = captcha.require(form, say); if (!human) return;
-    const label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…'; say('', 'Sending…');
+    const label = btn.textContent; photos.setBusy(true); btn.disabled = true; btn.textContent = 'Sending…'; say('', 'Sending…');
     try {
       await postForm(fields, subject, replyTo, { endpoint, captcha: human });
       track(form.id === 'newsletterForm' ? 'newsletter_signup' : 'nomination_submit');
@@ -446,25 +446,112 @@ function wireForm(form, build) {
       console.warn('Form was not delivered:', err && err.message);
       openMail(subject, body);
       say('err', 'That did not send directly, so your email app should open with the message ready. If it did not: ' + fallbackLinks(subject, body) + reasonNote(err));
-    } finally { captcha.reset(form); btn.disabled = false; btn.textContent = label; }
+    } finally { captcha.reset(form); photos.setBusy(false); btn.textContent = label; }
   });
 }
 
-/* ---------- Apply to be featured: 15 required questions and an optional photo, saved draft, progress, confirmation ---------- */
+/* ---------- Founder photographs (question 14): 2 to 4 images, drag and drop, live previews ---------- */
+const PHOTO_MIN = 2, PHOTO_COUNT_MAX = 4, PHOTO_TYPE = /^image\/(jpeg|png|webp)$/, PHOTO_EXT = /\.(jpe?g|png|webp)$/i;
+function wirePhotos(form, onChange) {
+  const input = $('#sPhoto', form), zone = $('#phZone', form), grid = $('#phGrid', form), count = $('#phCount', form),
+    msg = $('#phMsg', form), maxNote = $('#phMax', form), gate = $('#phGate', form), submit = $('button[type="submit"]', form);
+  let items = [], busy = false;
+  const PU = (typeof CONFIG !== 'undefined' && CONFIG.photoUpload) || {}, cloud = !!(PU.cloudName && PU.uploadPreset);
+  const done = () => items.filter(i => i.st === 'done');
+  const key = f => [f.name, f.size, f.lastModified].join('|');
+  const size = b => b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+  const okType = f => PHOTO_TYPE.test(f.type) || (!f.type && PHOTO_EXT.test(f.name));
+  const sync = () => { try { const dt = new DataTransfer(); items.forEach(i => dt.items.add(i.file)); input.files = dt.files; } catch (_) { } };
+  const X = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+
+  function upload(it) {
+    if (!cloud) { it.st = 'done'; return; }
+    it.st = 'up'; it.pct = 0; it.err = '';
+    const fd = new FormData(); fd.append('file', it.file); fd.append('upload_preset', PU.uploadPreset);
+    const x = new XMLHttpRequest(); it.xhr = x;
+    const paint = () => { const el = grid.querySelector('[data-u="' + it.key.replace(/"/g, '') + '"] .ph-bar i'); if (el) el.style.width = it.pct + '%'; };
+    x.open('POST', 'https://api.cloudinary.com/v1_1/' + encodeURIComponent(PU.cloudName) + '/image/upload');
+    x.upload.onprogress = e => { if (e.lengthComputable) { it.pct = Math.round(e.loaded / e.total * 100); paint(); } };
+    const fail = m => { if (it.gone) return; it.st = 'err'; it.err = m; render(); };
+    x.onload = () => {
+      if (it.gone) return;
+      let r = null; try { r = JSON.parse(x.responseText); } catch (_) { }
+      if (x.status >= 200 && x.status < 300 && r && r.secure_url) { it.st = 'done'; it.href = r.secure_url; it.del = r.delete_token || ''; render(); say([]); }
+      else fail((r && r.error && r.error.message) || 'Upload failed');
+    };
+    x.onerror = () => fail('Network problem'); x.ontimeout = () => fail('Timed out'); x.timeout = 120000;
+    x.send(fd);
+  }
+  function render() {
+    const n = done().length, full = items.length >= PHOTO_COUNT_MAX;
+    grid.innerHTML = Array.from({ length: PHOTO_COUNT_MAX }, (_, i) => {
+      const it = items[i];
+      if (it) return `<li class="ph-slot is-filled is-${it.st}" data-u="${esc(it.key)}"><img src="${it.url}" alt="Preview of photo ${i + 1}: ${esc(it.file.name)}"><button type="button" class="ph-x" data-remove="${i}" aria-label="Remove photo ${i + 1}: ${esc(it.file.name)}">${X}</button><span class="ph-name"><b>${esc(it.file.name)}</b><i>${size(it.file.size)}</i></span>${it.st === 'up' ? `<span class="ph-bar" role="progressbar" aria-label="Uploading photo ${i + 1}" aria-valuemin="0" aria-valuemax="100"><i style="width:${it.pct || 0}%"></i></span>` : ''}${it.st === 'err' ? `<span class="ph-fail"><b>Upload failed</b><small>${esc((it.err || '').slice(0, 90))}</small><button type="button" class="ph-retry" data-retry="${i}">Retry</button></span>` : ''}</li>`;
+      if (full) return '';
+      const req = i < PHOTO_MIN;
+      return `<li class="ph-slot is-empty ${req ? 'is-req' : 'is-opt'}"><button type="button" class="ph-empty" data-add aria-label="Add photo ${i + 1} (${req ? 'required' : 'optional'})"><span class="ph-n">0${i + 1}</span><span class="ph-tag">${req ? 'Required' : 'Optional'}</span></button></li>`;
+    }).join('');
+    count.textContent = n + ' / ' + PHOTO_COUNT_MAX + ' images uploaded' + (n < PHOTO_MIN ? ' · Minimum ' + PHOTO_MIN + ' required' : '');
+    count.classList.toggle('is-ok', n >= PHOTO_MIN);
+    zone.disabled = full; zone.classList.toggle('is-full', full); maxNote.hidden = !full;
+    zone.setAttribute('aria-label', full ? 'Maximum of 4 photographs reached' : '');
+    if (!full) zone.removeAttribute('aria-label');
+    const up = items.some(i => i.st === 'up'), bad = items.some(i => i.st === 'err');
+    gate.hidden = n >= PHOTO_MIN && !up && !bad;
+    gate.textContent = bad ? 'Retry or remove the photo that failed to upload.' : up ? 'Uploading your photographs…' : 'Add at least 2 photographs to send your application.';
+    updateGate();
+    onChange && onChange();
+  }
+  function updateGate() { if (submit) submit.disabled = busy || done().length < PHOTO_MIN || items.some(i => i.st !== 'done'); }
+  function say(list) { msg.innerHTML = list.length ? list.map(t => '<span>' + esc(t) + '</span>').join('') : ''; msg.classList.toggle('on', !!list.length); }
+
+  function add(list) {
+    const errs = [], added = []; let dropped = 0;
+    for (const f of Array.from(list)) {
+      if (!okType(f)) { errs.push(f.name + ' is not a supported format. Please use a JPG, PNG or WebP image.'); continue; }
+      if (f.size > PHOTO_MAX) { errs.push(f.name + ' is ' + size(f.size) + ', which is over the 5 MB limit. Please choose a smaller image.'); continue; }
+      if (!f.size) { errs.push(f.name + ' looks empty. Please choose another image.'); continue; }
+      if (items.some(i => i.key === key(f))) { errs.push(f.name + ' has already been added.'); continue; }
+      if (items.length >= PHOTO_COUNT_MAX) { dropped++; continue; }
+      const it = { file: f, key: key(f), url: URL.createObjectURL(f), st: 'done' }; items.push(it); added.push(it);
+    }
+    if (dropped) errs.push('Only ' + PHOTO_COUNT_MAX + ' photographs can be added, so ' + dropped + (dropped === 1 ? ' image was' : ' images were') + ' left out.');
+    sync(); added.forEach(upload); render(); say(errs);
+  }
+  const drop = it => { it.gone = true; try { it.xhr && it.xhr.abort(); } catch (_) { } if (cloud && it.del) { try { const d = new FormData(); d.append('token', it.del); fetch('https://api.cloudinary.com/v1_1/' + encodeURIComponent(PU.cloudName) + '/delete_by_token', { method: 'POST', body: d, keepalive: true }).catch(() => { }); } catch (_) { } } };
+  const remove = i => { const it = items[i]; if (!it) return; drop(it); URL.revokeObjectURL(it.url); items.splice(i, 1); sync(); render(); say([]); };
+
+  zone.addEventListener('click', () => { if (items.length < PHOTO_COUNT_MAX) input.click(); });
+  grid.addEventListener('click', e => {
+    const rt = e.target.closest('[data-retry]'); if (rt) { const it = items[+rt.dataset.retry]; if (it) { upload(it); render(); say([]); } return; }
+    const rm = e.target.closest('[data-remove]'); if (rm) { remove(+rm.dataset.remove); zone.disabled ? $('.ph-x', grid) && $('.ph-x', grid).focus() : zone.focus(); return; }
+    if (e.target.closest('[data-add]') && items.length < PHOTO_COUNT_MAX) input.click();
+  });
+  input.addEventListener('change', () => { const picked = Array.from(input.files); add(picked.filter(f => !items.some(i => i.file === f))); });
+  ['dragenter', 'dragover'].forEach(t => zone.addEventListener(t, e => { e.preventDefault(); if (items.length < PHOTO_COUNT_MAX) zone.classList.add('is-drag'); if (e.dataTransfer) e.dataTransfer.dropEffect = items.length < PHOTO_COUNT_MAX ? 'copy' : 'none'; }));
+  ['dragleave', 'dragend'].forEach(t => zone.addEventListener(t, e => { if (!zone.contains(e.relatedTarget)) zone.classList.remove('is-drag'); }));
+  zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('is-drag'); if (items.length >= PHOTO_COUNT_MAX) { say(['You’ve reached the maximum of 4 photographs.']); return; } add(e.dataTransfer ? e.dataTransfer.files : []); });
+  form.addEventListener('reset', () => { items.forEach(i => { i.gone = true; try { i.xhr && i.xhr.abort(); } catch (_) { } URL.revokeObjectURL(i.url); }); items = []; render(); say([]); });
+  render();
+  return { files: () => done().map(i => i.file), urls: () => cloud ? done().map(i => i.href) : [], cloud, count: () => done().length, setBusy: b => { busy = b; updateGate(); }, refresh: updateGate };
+}
+
+/* ---------- Apply to be featured: 15 required questions and 2 to 4 photos, saved draft, progress, confirmation ---------- */
 const PHOTO_MAX = 5 * 1024 * 1024, DRAFT_KEY = 'fn-apply-draft-v1';
 function wireStoryForm() {
   const form = $('#storyForm'); if (!form) return;
   $$('[data-reply-time]').forEach(e => e.textContent = CONFIG.replyTime || 'within a few days');
   const note = $('.note', form), btn = $('button[type="submit"]', form), photo = $('#sPhoto', form);
+  let photos = null;
   const say = (kind, html) => { note.className = 'note' + (kind ? ' ' + kind : ''); note.innerHTML = html; };
   const v = id => $(id, form).value.trim();
   const fields = $$('input[type="text"],input[type="email"],textarea', form).filter(el => el.name && el.name !== '_hp');
   const checks = $$('input[type="checkbox"]', form);
-  const required = [...fields.filter(el => el.required), ...checks.filter(el => el.required)];
+  const required = [...fields.filter(el => el.required), ...checks.filter(el => el.required), photo];
 
   /* progress */
   const fill = $('#progFill'), ptxt = $('#progText'), bar = $('.progress-bar', form);
-  const isDone = el => el.type === 'checkbox' ? el.checked : (el.value.trim().length >= (el.minLength > 0 ? el.minLength : 1) && el.checkValidity());
+  const isDone = el => el === photo ? !!photos && photos.count() >= PHOTO_MIN : el.type === 'checkbox' ? el.checked : (el.value.trim().length >= (el.minLength > 0 ? el.minLength : 1) && el.checkValidity());
   const live = $('#progLive'); let wasComplete = false;
   const progress = (silent) => {
     const done = required.filter(isDone).length, pct = Math.round(done / required.length * 100), complete = done === required.length;
@@ -504,19 +591,14 @@ function wireStoryForm() {
   progress(true);
 
   const valid = inlineErrors(form, say);
-  photo.addEventListener('change', () => {
-    const file = photo.files[0]; photo.setCustomValidity('');
-    if (!file) return;
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) photo.setCustomValidity('Please choose a JPG, PNG or WebP image.');
-    else if (file.size > PHOTO_MAX) photo.setCustomValidity('That photo is over 5 MB. Please choose a smaller one.');
-    showError(photo);
-  });
+  photos = wirePhotos(form, () => progress(true));
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (!valid()) return;
     if ($('[name="_hp"]', form).value || Date.now() - PAGE_LOADED < 3000) { form.reset(); return; }
-    const file = photo.files[0], invCode = v('#sInvite');
+    if (photos.count() < PHOTO_MIN) { say('err', 'Please add at least 2 photographs (up to 4) before sending.'); $('#phZone', form).focus(); return; }
+    const files = photos.files(), urls = photos.urls(), invCode = v('#sInvite');
     const answers = [
       ['1. Full name', v('#sName')], ['2. Business or studio name', v('#sBiz')], ['3. Website', v('#sSite')], ['4. Instagram profile', v('#sInsta')],
       ['5. City and country', v('#sCity')], ['6. Email', v('#sEmail')], ['Invite code', invCode || 'None'],
@@ -524,33 +606,33 @@ function wireStoryForm() {
       ['9. Who are your regular customers, and what do they say about you?', v('#sCustomers')], ['10. What do you do differently from others near you?', v('#sDifferent')],
       ["11. What is a moment you're proud of?", v('#sProud')], ['12. What is hard about running it?', v('#sChallenges')],
       ['13. What advice would you give someone starting out?', v('#sAdvice')],
-      ['14. Founder photograph', file ? file.name + ' (attached)' : 'Not provided'],
+      ['14. Founder photographs', urls.length ? urls.length + ' uploaded:\n' + urls.join('\n') : files.length + ' attached: ' + files.map(f => f.name).join(', ')],
       ['15. Permission to edit and publish the story', 'Yes, given'], ['16. Agrees to be contacted about the feature', 'Yes']
     ];
     const subject = 'Application: ' + v('#sName') + ' (' + v('#sBiz') + ')' + (invCode ? ' [invite ' + invCode + ']' : ''), replyTo = v('#sEmail');
     const body = answers.map(([q, a]) => q + '\n' + a).join('\n\n');
     if (location.protocol === 'file:') { openMail(subject, body); say('', 'Your email app should open with your answers ready. If it did not: ' + fallbackLinks(subject, body)); return; }
     const human = captcha.require(form, say); if (!human) return;
-    const payload = Object.fromEntries(answers);
-    const label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…'; say('', 'Sending your application…');
+    const payload = Object.fromEntries(answers); urls.forEach((u, i) => payload['Photo ' + (i + 1) + ' link'] = u);
+    const label = btn.textContent; photos.setBusy(true); btn.disabled = true; btn.textContent = 'Sending…'; say('', 'Sending your application…');
     try {
-      const { photoSent } = await postForm(payload, subject, replyTo, { file, captcha: human });
-      track('application_submit', { has_photo: !!file });
+      const { photoSent } = await postForm(payload, subject, replyTo, { files: urls.length ? [] : files, captcha: human });
+      track('application_submit', { has_photo: files.length > 0, photo_count: files.length });
       store.del();
-      showDone(answers, v('#sName'), replyTo, file && !photoSent ? subject : '');
+      showDone(answers, v('#sName'), replyTo, files.length && !urls.length && !photoSent ? subject : '');
       captcha.reset(form); form.reset(); progress(true); ds.textContent = '';
     } catch (err) {
       console.warn('Application was not delivered:', err && err.message);
       openMail(subject, body);
-      say('err', 'That did not send directly, so your email app should open with your answers ready (your answers are still here and saved). If it did not: ' + fallbackLinks(subject, body) + (file ? '<br><small>Please attach your photo to that email.</small>' : '') + reasonNote(err));
-    } finally { captcha.reset(form); btn.disabled = false; btn.textContent = label; }
+      say('err', 'That did not send directly, so your email app should open with your answers ready (your answers are still here and saved). If it did not: ' + fallbackLinks(subject, body) + '<br><small>Please attach your photographs to that email.</small>' + reasonNote(err));
+    } finally { captcha.reset(form); photos.setBusy(false); btn.textContent = label; }
   });
 
   function showDone(answers, name, email, photoSubject) {
     const done = $('#storyDone');
     $('#doneName').textContent = name.split(' ')[0] || name; $('#doneEmail').textContent = email;
     const pn = $('#donePhoto');
-    if (photoSubject) { pn.hidden = false; pn.innerHTML = 'Your photo could not be attached. Please email it to <strong>' + esc(CONFIG.email) + '</strong> with the subject <em>' + esc(photoSubject) + '</em>.'; } else pn.hidden = true;
+    if (photoSubject) { pn.hidden = false; pn.innerHTML = 'Your photographs could not be attached. Please email them to <strong>' + esc(CONFIG.email) + '</strong> with the subject <em>' + esc(photoSubject) + '</em>.'; } else pn.hidden = true;
     $('#doneSave').onclick = () => {
       const text = 'My application to ' + CONFIG.brand + '\n' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '\n\n' + answers.map(([q, a]) => q + '\n' + a).join('\n\n');
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); a.download = 'my-application-' + CONFIG.brand.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.txt';

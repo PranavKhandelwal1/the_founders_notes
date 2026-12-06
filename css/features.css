@@ -578,3 +578,61 @@ footer, .site-footer { border-top-left-radius: 32px; border-top-right-radius: 32
 .facts .fact-link, .visit-links .svc-link { gap: .5rem }
 .visit-links .svc-link { display: inline-flex; align-items: center }
 .hv .hv-latest { position: absolute; top: .8rem; left: .8rem; z-index: 1; padding: .3rem .6rem; border-radius: var(--r); background: rgba(8, 10, 14, .78); color: #FFFFFF; font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase }
+
+/* ---------- Founder photographs (question 14): custom drop zone, slots and previews ---------- */
+.ph { display: grid; gap: .9rem; min-width: 0; position: relative }
+.ph-q { margin: 0; font: 400 1rem/1.4 var(--f-body); color: var(--head) }
+.ph-q-sub { color: var(--muted) }
+.ph-input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); pointer-events: none }
+.ph-zone { all: unset; box-sizing: border-box; display: grid; justify-items: center; gap: .45rem; width: 100%; padding: clamp(28px, 5vw, 52px) 20px; text-align: center; cursor: pointer;
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: var(--r); background: var(--alt);
+  transition: border-color .35s ease, background-color .35s ease, box-shadow .35s ease }
+.ph-zone:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--alt)) }
+.ph-zone:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 3px }
+.ph-zone.is-drag { border-style: solid; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--alt)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent) }
+.ph-zone.is-full { cursor: not-allowed; opacity: .55; border-style: solid; border-color: var(--line) }
+.ph-ico { width: 34px; height: 34px; fill: none; stroke: var(--accent); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s ease }
+.ph-zone:hover .ph-ico, .ph-zone:focus-visible .ph-ico { transform: translateY(-2px) }
+.ph-zone.is-drag .ph-ico { transform: translateY(-5px) }
+.ph-title { font: 400 clamp(1.25rem, 2.4vw, 1.6rem)/1.2 var(--f-head); color: var(--head); letter-spacing: -.01em }
+.ph-sub { font: 400 1rem/1.5 var(--f-body); color: var(--muted) }
+.ph-browse { color: var(--head); border-bottom: 1px solid var(--accent); padding-bottom: 1px }
+.ph-fmt { font: 500 .7rem/1.4 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: .3rem }
+.ph-count { margin: 0; font: 500 .75rem/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.ph-count.is-ok { color: var(--accent) }
+.ph-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+.ph-slot { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; min-width: 0 }
+.ph-slot.is-filled { border: 1px solid var(--line); background: var(--alt); animation: ph-in .4s ease both }
+.ph-slot.is-filled img { width: 100%; height: 100%; object-fit: cover; display: block }
+.ph-name { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; display: grid; gap: 1px; font: 400 .72rem/1.25 var(--f-mono); color: #fff; background: linear-gradient(to top, rgba(8, 10, 12, .72), transparent); pointer-events: none }
+.ph-name b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ph-name i { font-style: normal; opacity: .78 }
+.ph-x { all: unset; box-sizing: border-box; position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  background: rgba(12, 15, 20, .72); color: #fff; backdrop-filter: blur(4px); transition: background-color .25s ease, transform .25s ease }
+.ph-x svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round }
+.ph-x:hover { background: #0C0F14; transform: scale(1.06) }
+.ph-x:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px var(--accent) }
+.ph-empty { all: unset; box-sizing: border-box; width: 100%; height: 100%; display: grid; place-content: center; justify-items: center; gap: .3rem; cursor: pointer; border-radius: var(--r);
+  border: 1px dashed var(--line); color: var(--muted); transition: border-color .3s ease, background-color .3s ease, color .3s ease }
+.ph-empty:hover { border-color: var(--accent); background: var(--alt); color: var(--head) }
+.ph-empty:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.ph-n { font: 400 1.5rem/1 var(--f-head); font-style: italic }
+.ph-tag { font: 500 .62rem/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase }
+.is-req .ph-tag { color: var(--accent) }
+.ph-max { margin: 0; font: italic 400 1rem/1.4 var(--f-head); color: var(--accent) }
+.ph-msg { margin: 0; display: none; gap: .3rem; font: 400 .92rem/1.45 var(--f-body); color: #B3261E }
+.ph-msg.on { display: grid }
+:root[data-theme="dark"] .ph-msg { color: #F0A59F }
+.ph-gate { margin: 0; font: 500 .72rem/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.story-form button[type="submit"]:disabled { opacity: .45; cursor: not-allowed; box-shadow: none }
+@keyframes ph-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+@media (max-width: 640px) { .ph-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (prefers-reduced-motion: reduce) { .ph-zone, .ph-ico, .ph-x, .ph-empty { transition: none } .ph-slot.is-filled { animation: none } .ph-zone:hover .ph-ico, .ph-zone.is-drag .ph-ico { transform: none } }
+
+.ph-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.35) }
+.ph-bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .15s linear }
+.ph-slot.is-up img { opacity: .55 }
+.ph-fail { position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; justify-items: center; text-align: center; background: rgba(8,10,12,.66); color: #fff; font: 500 .8rem/1.2 var(--f-mono) }
+.ph-retry { font: inherit; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; padding: 4px 12px; cursor: pointer }
+.ph-retry:hover, .ph-retry:focus-visible { background: #fff; color: #111 }
+.ph-fail small { font: 400 .68rem/1.25 var(--f-mono); opacity: .85; padding: 0 8px; overflow-wrap: anywhere }

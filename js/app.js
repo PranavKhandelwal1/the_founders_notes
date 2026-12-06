@@ -356,8 +356,10 @@ const captcha = (() => {
 /* Delivers one submission to every inbox. Web3Forms ties each free key to one email, so a second key (CONFIG.formAccessKeyExtra) reaches the second inbox.
    Succeeds if at least one copy arrives. Returns { photoSent }. */
 async function postForm(fields, subject, replyTo, opts) {
-  opts = opts || {}; const file = opts.file, base = Object.assign({}, fields, { _replyto: replyTo, _subject: subject, _template: 'table', _captcha: 'false' });
+  opts = opts || {}; const files = (opts.files || (opts.file ? [opts.file] : [])), file = files.length ? files[0] : null, base = Object.assign({}, fields, { _replyto: replyTo, _subject: subject, _template: 'table', _captcha: 'false' });
   const checked = opts.captcha && opts.captcha !== 'off'; if (checked) base['h-captcha-response'] = opts.captcha;
+  if (files.length > 4) throw new Error('A maximum of 4 photographs can be sent.');
+  if (files.some(f => f.size > 5 * 1024 * 1024 || (f.type && !/^image\/(jpeg|png|webp)$/.test(f.type)))) throw new Error('Each photograph must be a JPG, PNG or WebP image under 5 MB.');
   const custom = (opts.endpoint || CONFIG.formEndpoint || '').trim();
   const targets = custom ? [{ url: custom, extra: {} }]
     : [CONFIG.formAccessKey, CONFIG.formAccessKeyExtra].filter(isSet).map(k => ({ url: 'https://api.web3forms.com/submit', extra: { access_key: k.trim(), subject, from_name: CONFIG.brand + ' website', replyto: replyTo } }));
@@ -365,7 +367,7 @@ async function postForm(fields, subject, replyTo, opts) {
   if (!targets.length) targets.push({ url: 'https://formsubmit.co/ajax/' + CONFIG.email, extra: {} });
   const one = async (t, withFile) => {
     const data = Object.assign({}, base, t.extra); let res;
-    if (withFile) { const fd = new FormData(); Object.entries(data).forEach(([k, v]) => fd.append(k, v)); fd.append('attachment', file, file.name); res = await fetch(t.url, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd }); }
+    if (withFile) { const fd = new FormData(); Object.entries(data).forEach(([k, v]) => fd.append(k, v)); files.forEach((f, i) => fd.append(i ? 'attachment' + (i + 1) : 'attachment', f, f.name)); res = await fetch(t.url, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd }); }
     else res = await fetch(t.url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(Object.assign({ _honey: '' }, data)) });
     let out = {}; try { out = await res.json(); } catch (_) { }
     if (!res.ok || out.success === false || out.success === 'false') throw new Error(out.message || 'Request failed (' + res.status + ')');

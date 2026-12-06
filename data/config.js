@@ -15,6 +15,7 @@ const CONFIG = {
   linkedin: "https://www.linkedin.com/in/pranav-khandelwal-57a25b1b1/",   // your personal LinkedIn profile (shown on About page and footer). Leave empty to hide.
   whatsapp: "+919928490213",          // with country code, e.g. "+91 98765 43210"
   calendly: "https://calendly.com/thefoundersnotes/founders-notes-chat",            // e.g. "https://calendly.com/yourname/20min"
+  photoUpload: { cloudName: "aziuvklv", uploadPreset: "founders-notes" },   // founder photos on the Apply form: free Cloudinary account. cloudName + an UNSIGNED upload preset. Leave empty to fall back to email attachment (needs Web3Forms Pro).
   formEndpoint: "",                       // optional: your own form service URL (Formspree, Web3Forms...). Leave empty to use the built-in FormSubmit setup.
   formAccessKey: "3a93115a-ec37-492c-98a8-a885f6e8da09",                     // optional: free Web3Forms access key (web3forms.com). If set, forms use it instead of FormSubmit. No activation step needed.
   formAccessKeyExtra: "b2147287-6391-4943-a66f-93cf2babd7fb",                 // second free Web3Forms access key, created for your SECOND email (thefoundersnotes09@gmail.com). Every form is then delivered to both inboxes. Leave empty to use one inbox only.

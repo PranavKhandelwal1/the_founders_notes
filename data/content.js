@@ -214,7 +214,7 @@ const GF = {
   ],
   apply: {
     title: "Apply in about 10 to 15 minutes",
-    text: "The application has 15 short questions and an optional photo. Your answers are saved on your device while you write, so you can leave and come back. I read every application myself and reply {reply}.",
+    text: "The application has 15 short questions and two to four photos. Your answers are saved on your device while you write, so you can leave and come back. I read every application myself and reply {reply}.",
     ready: ["Your website and Instagram, if you have them", "A clear photo of you or your work (JPG, PNG or WebP, up to 5 MB)", "A few honest sentences about how you started"]
   }
 };
