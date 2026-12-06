@@ -571,3 +571,10 @@ footer, .site-footer { border-top-left-radius: 32px; border-top-right-radius: 32
 /* Founder's website and Instagram: Business facts and the Visit box */
 .facts .fact-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--head); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere }
 .visit .visit-links { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0 }
+
+/* Story numbers, Instagram and website icons, and the "Latest" mark on the home picture */
+.label .story-no { font: 500 .72rem/1.4 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
+.link-ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+.facts .fact-link, .visit-links .svc-link { gap: .5rem }
+.visit-links .svc-link { display: inline-flex; align-items: center }
+.hv .hv-latest { position: absolute; top: .8rem; left: .8rem; z-index: 1; padding: .3rem .6rem; border-radius: var(--r); background: rgba(8, 10, 14, .78); color: #FFFFFF; font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase }

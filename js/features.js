@@ -305,7 +305,7 @@ function enhanceStory(sh) {
   if (!links.length && s.booking) links.push(['Book with ' + s.owner.split(' ')[0], s.booking, 'founder_booking_click']);
   const corr = $('.correction', article);
   if (links.length) {
-    const visitHtml = `<aside class="visit" aria-label="Visit ${esc(s.business)}"><h2>Visit ${esc(s.business)}</h2><p class="visit-links">${links.map(([text, url, ev]) => `<a class="svc-link" data-track="${ev}" data-loc="story_visit" data-story="${SLUG}" href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`).join('')}</p></aside>`;
+    const visitHtml = `<aside class="visit" aria-label="Visit ${esc(s.business)}"><h2>Visit ${esc(s.business)}</h2><p class="visit-links">${links.map(([text, url, ev]) => `<a class="svc-link" data-track="${ev}" data-loc="story_visit" data-story="${SLUG}" href="${esc(url)}" target="_blank" rel="noopener">${ev === 'instagram_click' ? linkIcon('insta') : ev === 'founder_website_click' ? linkIcon('globe') : ''}<span>${text}</span></a>`).join('')}</p></aside>`;
     if (corr) corr.insertAdjacentHTML('beforebegin', visitHtml); else article.insertAdjacentHTML('beforeend', visitHtml);
   }
 
