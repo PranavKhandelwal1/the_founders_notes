@@ -18,7 +18,7 @@ const slugify = t => String(t).toLowerCase().normalize('NFKD').replace(/[\u0300-
 const storySlug = s => (s.slug && slugify(s.slug)) || slugify(s.owner) || ('story-' + s.id);
 const storyPath = s => '/stories/' + storySlug(s) + '/';
 const asset = p => /^(https?:|\/|data:)/.test(p) ? p : '/' + String(p).replace(/^\.\//, '');
-const PAGES = { home: '/', stories: '/stories/', about: '/about/', mission: '/mission/', 'get-featured': '/get-featured/', 'submit-story': '/submit-story/', services: '/services/', contact: '/contact/', 'editorial-policy': '/editorial-policy/', 'submission-guidelines': '/submission-guidelines/', terms: '/terms/', 'sponsored-content': '/sponsored-content/', 'website-terms': '/website-terms/', 'refund-policy': '/refund-policy/' };
+const PAGES = { home: '/', stories: '/stories/', about: '/about/', 'get-featured': '/get-featured/', 'submit-story': '/submit-story/', services: '/services/', contact: '/contact/', 'editorial-policy': '/editorial-policy/', 'submission-guidelines': '/submission-guidelines/', terms: '/terms/', 'sponsored-content': '/sponsored-content/', 'website-terms': '/website-terms/', 'refund-policy': '/refund-policy/' };
 const tally = pick => { const m = new Map(); STORIES.forEach(s => [].concat(pick(s)).filter(Boolean).forEach(k => m.set(k, (m.get(k) || 0) + 1))); return m; };
 /* A topic or country gets its own page once at least two stories share it */
 const topicNames = () => [...tally(s => Array.isArray(s.tags) ? s.tags : [])].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([k]) => k);
@@ -30,6 +30,7 @@ const CATS = (typeof CATEGORIES !== 'undefined' && Array.isArray(CATEGORIES)) ? 
 const catOf = s => CATS.find(c => c.name === s.category) || null;
 const categoryPath = c => '/category/' + c.slug + '/';
 const catCount = c => STORIES.filter(s => s.category === c.name).length;
+const shownCats = () => CATS.filter(c => catCount(c) >= 3);   // smaller categories keep their pages but are not listed
 const tagPath = t => '/tag/' + slugify(t) + '/';
 const countryPath = c => '/country/' + slugify(c) + '/';
 function parseRoute(path) {
@@ -53,7 +54,7 @@ function legacyRedirect() {
   if ((m = h.match(/^story-(.+)$/))) { const s = STORIES.find(x => x.id === m[1]); if (s) to = storyPath(s); }
   else if ((m = h.match(/^tag-(.+)$/))) to = topicNames().includes(m[1]) ? tagPath(m[1]) : PAGES.stories;
   else if ((m = h.match(/^country-(.+)$/))) to = placeNames().includes(m[1]) ? countryPath(m[1]) : PAGES.stories;
-  else to = { stories: '/stories/', about: '/about/', 'get-featured': '/get-featured/', faq: '/get-featured/#faq', services: '/services/', 'get-in-touch': '/contact/', contact: '/contact/', principles: '/about/#principles', voices: '/about/#voices' }[h] || null;
+  else to = { stories: '/stories/', about: '/about/', 'get-featured': '/get-featured/', faq: '/get-featured/#faq', services: '/services/', 'get-in-touch': '/contact/', contact: '/contact/', principles: '/about/#principles', voices: '/about/#voices', mission: '/about/#mission' }[h] || null;
   if (to) location.replace(to);
 }
 
@@ -121,24 +122,34 @@ function art(s, align = 'xMidYMid', ty = 375) {
     }
     g = `<g ${ln}>${p}</g>${a}`;
   }
-  return `<svg viewBox="0 0 600 450" preserveAspectRatio="${align} slice" aria-hidden="true" focusable="false"><rect width="600" height="450" fill="${c.color}"/>${g}<text x="40" y="${ty}" font-family="'Newsreader',Georgia,serif" font-weight="400" font-size="170" letter-spacing="-6" fill="${c.ink}">${esc(initialsOf(s))}</text></svg>`;
+  return `<svg viewBox="0 0 600 450" preserveAspectRatio="${align} slice" aria-hidden="true" focusable="false"><rect width="600" height="450" fill="${c.color}"/>${g}<text x="40" y="${ty}" font-family="'Newsreader',Georgia,serif" font-weight="400" font-size="170" letter-spacing="-6" fill="${c.ink}">${s.image ? '' : esc(initialsOf(s))}</text></svg>`;
 }
 
 /* Cover picture: the person's photo fills the banner. If the file is missing, a plain neutral block with their initials shows instead. */
 const media = (s, align, ty) => art(s, align, ty) + (s.image ? `<img src="${esc(asset(s.image))}" alt="${esc(s.imageAlt || s.owner)}" style="object-position:${esc(s.imagePos || 'center 25%')}" loading="lazy" onerror="this.remove()">` : '');
 const igHref = v => /^https?:/.test(v) ? v : 'https://instagram.com/' + String(v).replace(/[@\s]/g, '');
 
+/* The founder's own website and Instagram, as [label, link, text shown, tracking name]. Only what the story actually has. */
+const founderLinks = s => [
+  s.website && ['Website', s.website, s.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, ''), 'founder_website_click'],
+  s.instagram && ['Instagram', igHref(s.instagram), '@' + String(s.instagram).replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/^@/, '').replace(/[\/?].*$/, ''), 'instagram_click']
+].filter(Boolean);
+
+const linkIcon = name => ICONS[name].replace('<svg ', '<svg class="link-ico" aria-hidden="true" focusable="false" ');
+
 /* ---------- Shared pieces ---------- */
 const catVars = s => { const c = coverOf(s); return `--cat:${c.accent};--cat-ink:light-dark(${c.inkLight},${c.inkDark})`; };
 const tagsOf = s => Array.isArray(s.tags) ? s.tags : [];
-const labelHtml = s => `<p class="label">${catOf(s) ? `<span class="cat-name">${esc(catOf(s).name)}</span>` : tagsOf(s).length ? `<span class="cat-name">${esc(tagsOf(s).slice(0, 2).join(' \u00b7 '))}</span>` : ''}${s.sample ? '<span class="sample">Sample</span>' : ''}</p>`;
+const isLatest = s => (s._orig || s) === STORIES[0];   // STORIES is sorted newest first
+const latestHtml = s => isLatest(s) ? '<span class="latest">Latest</span>' : '';
+/* Each story keeps its number for good: it is the id in data/stories.js. */
+const storyNo = s => 'Story ' + (s._orig || s).id;
+const labelHtml = s => `<p class="label">${latestHtml(s)}<span class="story-no">${storyNo(s)}</span>${catOf(s) ? `<span class="cat-name">${esc(catOf(s).name)}</span>` : tagsOf(s).length ? `<span class="cat-name">${esc(tagsOf(s).slice(0, 2).join(' \u00b7 '))}</span>` : ''}${s.sample ? '<span class="sample">Sample</span>' : ''}</p>`;
 const tagsHtml = s => tagsOf(s).length ? `<ul class="tags" aria-label="Tags">${tagsOf(s).map(t => topicLinked().includes(t) ? `<li><a href="${tagPath(t)}">${esc(t)}</a></li>` : `<li>${esc(t)}</li>`).join('')}</ul>` : '';
-
-const numHtml = s => `<span class="num mono">#${STORIES.length - STORIES.indexOf(s._orig || s)}</span>`;
 
 function cardHtml(s) {
   return `<article class="card" style="${catVars(s)}">
-<div class="cover" style="background:${coverOf(s).color}">${media(s)}${numHtml(s)}</div>
+<div class="cover" style="background:${coverOf(s).color}">${media(s)}</div>
 <div class="card-body">
   ${labelHtml(s)}
   <h3><a href="${storyPath(s)}">${esc(s.headline)}</a></h3>
@@ -147,14 +158,6 @@ function cardHtml(s) {
 </div>
   </article>`;
 }
-const inviteHtml = () => `<article class="card invite">
-  <div class="card-body">
-<span class="mono">For business owners</span>
-<h3>Teach or run a studio? Get featured for free.</h3>
-<p>A short chat, a draft you approve, and a story that's yours to share.</p>
-<a class="btn btn-cta" href="/submit-story/">Tell your story</a>
-  </div>
-</article>`;
 
 /* ---------- Home: search, lead, grid ---------- */
 let query = '', fTag = '', fCountry = '', fCat = null, pageNo = 1;
@@ -180,19 +183,19 @@ function renderStories(announce) {
   if (home) { const shown = list.slice(0, 4); lead = shown[0]; rest = shown.slice(1); }   // the home page shows only the latest few
   else { pages = Math.max(1, Math.ceil(list.length / PER_PAGE)); pageNo = Math.min(Math.max(pageNo, 1), pages); rest = list.slice((pageNo - 1) * PER_PAGE, pageNo * PER_PAGE); }
   ($('#lead') || N()).innerHTML = lead ? `<article class="lead" style="${catVars(lead)}">
-  <div class="cover">${media(lead, 'xMinYMid')}${numHtml(lead)}</div>
+  <div class="cover">${media(lead, 'xMinYMid')}</div>
   <div class="lead-body">
     <span class="mono feat-label">${q ? 'Best match' : 'Featured story'}</span>
     ${labelHtml(lead)}
     <h2>${esc(lead.headline)}</h2>
     <p class="summary">${esc(lead.summary)}</p>
     <p class="byline mono"><span>${esc(lead.owner)}</span><span>${esc(lead.location)}</span><span>${esc(lead.readTime)}</span></p>
-    <a class="btn btn-dark" href="${storyPath(lead)}">Read the story</a>
+    <a class="svc-link" href="${storyPath(lead)}">Read the story</a>
   </div>
 </article>` : (list.length ? '' : (fCat && !q && !fTag && !fCountry) ? `<p class="empty">${esc(fCat.empty)} <a href="/get-featured/">Get featured</a> or <a href="/stories/">read all stories</a>.</p>` : `<p class="empty">No stories match${query ? ' &ldquo;' + esc(query) + '&rdquo;' : ' those filters'}. Try another word, or choose &ldquo;All&rdquo;.</p>`);
-  ($('#grid') || N()).innerHTML = rest.map(cardHtml).join('') + (home || pageNo === pages ? inviteHtml() : '');
+  ($('#grid') || N()).innerHTML = rest.map(cardHtml).join('');
   const url = n => (location.pathname + (n > 1 ? '?page=' + n : ''));
-  ($('#seeAll') || N()).innerHTML = home ? (list.length > 4 ? `<a class="btn btn-line" href="/stories/">See all ${list.length} stories</a>` : '')
+  ($('#seeAll') || N()).innerHTML = home ? (list.length > 4 ? `<a class="svc-link" href="/stories/">See all ${list.length} stories</a>` : '')
     : pages > 1 ? `<nav class="pager" aria-label="Pages of stories">${pageNo > 1 ? `<a class="pg-prev" href="${url(pageNo - 1)}" data-page="${pageNo - 1}" rel="prev">&larr; Previous</a>` : ''}${Array.from({ length: pages }, (_, i) => i + 1).map(n => n === pageNo ? `<span class="pg-cur" aria-current="page">${n}</span>` : `<a href="${url(n)}" data-page="${n}" aria-label="Page ${n}">${n}</a>`).join('')}${pageNo < pages ? `<a class="pg-next" href="${url(pageNo + 1)}" data-page="${pageNo + 1}" rel="next">Next &rarr;</a>` : ''}</nav><p class="pager-note mono">Showing ${(pageNo - 1) * PER_PAGE + 1}–${Math.min(pageNo * PER_PAGE, list.length)} of ${list.length} stories</p>` : '';
   if (announce) ($('#live') || N()).textContent = `Showing ${list.length} ${list.length === 1 ? 'story' : 'stories'}.`;
 }
@@ -215,7 +218,7 @@ function showStory(s, opts = {}) {
   <div class="wrap story" style="${catVars(s)}">
 <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/stories/">Stories</a><span aria-hidden="true">/</span>${catOf(s) ? `<a href="${categoryPath(catOf(s))}">${esc(catOf(s).name)}</a><span aria-hidden="true">/</span>` : ''}<span aria-current="page">${esc(s.owner)}</span></nav>
 <header class="story-head">
-  ${catOf(s) || s.sample || s.series ? `<p class="label">${catOf(s) ? `<a class="cat-name" href="${categoryPath(catOf(s))}">${esc(catOf(s).name)}</a>` : ''}${s.series ? `<span class="cat-name">${esc(s.series)}</span>` : ''}${s.sample ? '<span class="sample">Sample</span>' : ''}</p>` : ''}
+  <p class="label">${latestHtml(s)}<span class="story-no">${storyNo(s)}</span>${catOf(s) ? `<a class="cat-name" href="${categoryPath(catOf(s))}">${esc(catOf(s).name)}</a>` : ''}${s.series ? `<span class="cat-name">${esc(s.series)}</span>` : ''}${s.sample ? '<span class="sample">Sample</span>' : ''}</p>
   <h1 tabindex="-1" id="storyTitle">${esc(s.headline)}</h1>
   <p class="dek">${esc(s.summary)}</p>
   <p class="story-meta"><span>By ${(s.author || CONFIG.owner) === CONFIG.owner ? `<a href="/about/" rel="author">${esc(CONFIG.owner)}</a>` : esc(s.author)}</span>${s.readTime ? `<span>${esc(s.readTime)}</span>` : ''}${s.published ? `<time datetime="${esc(s.published)}">${esc(new Date(s.published + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}</time>` : ''}</p>
@@ -223,7 +226,7 @@ function showStory(s, opts = {}) {
 </header>
 <div class="story-grid">
   <div>
-    <div class="cover">${media(s)}${numHtml(s)}</div>
+    <div class="cover">${media(s)}</div>
     <div class="article">
       ${paras.join('')}
       ${s.sample ? '<p class="end-note">This is a sample story with an invented person, business and place, shown to demonstrate the format.</p>' : ''}
@@ -234,13 +237,13 @@ function showStory(s, opts = {}) {
     <div class="box">
       <h2>Business facts</h2>
       <dl class="facts">
-        ${fact('Business', s.business)}${fact('Owner', s.owner)}${fact('Location', s.location)}${fact('Founded', /\b(1[89]|20)\d{2}\b/.test(String(s.founded || '')) ? s.founded : '')}${fact('Offers', s.offers)}${s.instagram ? `<div><dt>Instagram</dt><dd><a class="ig-link" data-track="instagram_click" data-loc="story_facts" data-story="${esc(storySlug(s))}" href="${esc(igHref(s.instagram))}" target="_blank" rel="noopener" aria-label="${esc(s.business)} on Instagram" title="Instagram">${ICONS.insta}</a></dd></div>` : ''}
+        ${fact('Business', s.business)}${fact('Owner', s.owner)}${fact('Location', s.location)}${fact('Founded', /\b(1[89]|20)\d{2}\b/.test(String(s.founded || '')) ? s.founded : '')}${fact('Offers', s.offers)}${founderLinks(s).map(([k, url, text, ev]) => `<div><dt>${k}</dt><dd><a class="fact-link" data-track="${ev}" data-loc="story_facts" href="${esc(url)}" target="_blank" rel="noopener">${k === 'Instagram' ? linkIcon('insta') : ''}<span>${esc(text)}</span></a></dd></div>`).join('')}
       </dl>
     </div>
   </aside>
 </div>
 <aside class="story-cta" aria-labelledby="storyCtaTitle">
-  <div><h2 id="storyCtaTitle">Run an independent business? Tell your story.</h2><p>Features are free, and nothing is published until you have approved it in writing.</p></div>
+  <div><h2 id="storyCtaTitle">Run an independent business?</h2><p>Features are free, and nothing is published until you have approved it in writing.</p></div>
   <a class="btn btn-cta" href="/get-featured/" data-loc="story_end">Get featured</a>
 </aside>
 <section class="more" aria-labelledby="moreTitle">
@@ -260,7 +263,7 @@ function renderHero() {
   if (!$('#heroVisual')) return;
   const picks = STORIES.slice(0, 3);
   ($('#heroVisual') || N()).innerHTML = picks.map((s, i) =>
-    `<a class="hv" href="${storyPath(s)}" style="background:${coverOf(s).color}">${media(s, 'xMinYMid', i === 0 ? 375 : 282)}${numHtml(s)}<span class="hv-cap"><span class="mono">${esc((catOf(s) || {}).name || tagsOf(s)[0] || 'Story')}${s.sample ? ' &middot; Sample' : ''}</span><strong>${esc(s.business)}</strong></span></a>`
+    `<a class="hv" href="${storyPath(s)}" style="background:${coverOf(s).color}">${media(s, 'xMinYMid', i === 0 ? 375 : 282)}${isLatest(s) ? '<span class="hv-latest mono">Latest</span>' : ''}<span class="hv-cap"><span class="mono">${storyNo(s)} &middot; ${esc((catOf(s) || {}).name || tagsOf(s)[0] || 'Story')}${s.sample ? ' &middot; Sample' : ''}</span><strong>${esc(s.business)}</strong></span></a>`
   ).join('');
 }
 const ICONS = {
@@ -271,17 +274,13 @@ const ICONS = {
   globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>'
 };
 function renderContact() {
-  const rows = [
-    ['mail', CONFIG.email, mailto('Hello from the website')],
-    ['chat', 'WhatsApp', waUrl()],
-    ['insta', 'Instagram ' + CONFIG.instagram, igUrl()]
-  ];
+  const rows = [['mail', CONFIG.email, mailto('Hello from the website')]];
   const sc = $('#svcCall'); if (sc) { sc.href = calUrl(); if (external(sc.href)) { sc.target = '_blank'; sc.rel = 'noopener'; } }
   const cl = $('#callLink'); if (cl) { cl.href = calUrl(); if (external(cl.href)) { cl.target = '_blank'; cl.rel = 'noopener'; } }
   ($('#chatList') || N()).innerHTML = rows.map(([ic, name, url]) =>
     `<li><a class="crow" href="${esc(url)}"${external(url) ? ' target="_blank" rel="noopener"' : ''}><span class="ci" aria-hidden="true">${ICONS[ic]}</span><span class="ct"><strong>${esc(name)}</strong></span><span class="go" aria-hidden="true">&rarr;</span></a></li>`
   ).join('');
-  ($('#footCats') || N()).innerHTML = '<li><a href="/stories/">All stories</a></li>' + CATS.map(c => `<li><a href="${categoryPath(c)}">${esc(c.name)}</a></li>`).join('');
+  ($('#footCats') || N()).innerHTML = shownCats().map(c => `<li><a href="${categoryPath(c)}">${esc(c.name)}</a></li>`).join('');
 }
 const header = $('#siteHeader'), menuBtn = $('#menuBtn');
 function setMenu(open) {
@@ -448,7 +447,7 @@ document.addEventListener('click', e => {
 const fill = t => esc(String(t)).replace(/\{owner\}/g, esc(CONFIG.owner)).replace(/\{brand\}/g, esc(CONFIG.brand)).replace(/\{email\}/g, `<a href="${esc(mailto(''))}">${esc(CONFIG.email)}</a>`).replace(/\{reply\}/g, esc(CONFIG.replyTime || 'within a few days')).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
 function renderCategoryTiles() {
   const el = $('#catTiles'); if (!el) return;
-  el.innerHTML = CATS.map(c => { const n = catCount(c); return `<li><a class="cat-tile" href="${categoryPath(c)}"><strong>${esc(c.name)}</strong><span>${esc(c.blurb)}</span><small>${n ? n + (n === 1 ? ' story' : ' stories') : 'No stories yet'}</small></a></li>`; }).join('');
+  el.innerHTML = shownCats().map(c => { const n = catCount(c); return `<li><a class="cat-tile" href="${categoryPath(c)}"><strong>${esc(c.name)}</strong><span>${esc(c.blurb)}</span><small>${n} stories</small></a></li>`; }).join('');
 }
 function renderPolicy() {
   const el = $('#policyBody'), P = typeof POLICIES !== 'undefined' && POLICIES[curPage]; if (!el || !P) return;
@@ -462,8 +461,8 @@ function renderGetFeatured() {
   if (typeof GF === 'undefined') return;
   const ul = a => a.map(t => `<li>${fill(t)}</li>`).join(''), cards = a => a.map(k => `<li><h3>${esc(k.title)}</h3><p>${esc(k.text)}</p></li>`).join('');
   const set = (id, html) => { const e = $(id); if (e) e.innerHTML = html; };
-  set('#gfWho', ul(GF.who)); set('#gfNotFit', esc(GF.notFit)); set('#gfKinds', cards(GF.kinds)); set('#gfWhy', cards(GF.why));
-  set('#gfReceive', ul(GF.receive)); set('#gfProcess', cards(GF.process)); set('#gfApplyTitle', esc(GF.apply.title));
+  set('#gfWho', ul(GF.who)); set('#gfNotFit', esc(GF.notFit)); set('#gfWhy', cards(GF.why));
+  set('#gfReceive', ul(GF.receive)); set('#gfApplyTitle', esc(GF.apply.title));
   set('#gfApplyText', fill(GF.apply.text)); set('#gfReady', ul(GF.apply.ready));
 }
 function renderStatic() {
@@ -504,7 +503,7 @@ function applyConfig() {
   $$('[data-x-link]').forEach(e => { if (isSet(CONFIG.x)) { e.href = CONFIG.x; e.target = '_blank'; e.rel = 'noopener'; } else e.hidden = true; });
   $$('[data-fb-link]').forEach(e => { if (isSet(CONFIG.facebook)) { e.href = CONFIG.facebook; e.target = '_blank'; e.rel = 'noopener'; } else e.hidden = true; });
   setLink('[data-cal-link]', calUrl());
-  $$('[data-linkedin-link]').forEach(e => { if (isSet(CONFIG.linkedin)) { e.href = CONFIG.linkedin; e.target = '_blank'; e.rel = 'me noopener'; } else if (e.matches('.f-owner')) e.removeAttribute('href'); else e.hidden = true; });
+  $$('[data-linkedin-link]').forEach(e => { if (isSet(CONFIG.linkedin)) { e.href = CONFIG.linkedin; e.target = '_blank'; e.rel = 'me noopener'; } else e.hidden = true; });
   ($('#footTag') || N()).textContent = CONFIG.tagline;
   ($('#year') || N()).textContent = new Date().getFullYear();
 }
@@ -527,31 +526,6 @@ $('#themeToggle').addEventListener('click', () => {
 });
 paintToggle();
 
-/* ---------- Floating buttons ---------- */
-/* The theme toggle is always visible. "Book a call" steps aside where the same option is already on screen. */
-const fabCall = $('.fab-call'), fabHide = new Set();
-const paintFab = () => fabCall.classList.toggle('away', fabHide.size > 0);
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? fabHide.add(x.target) : fabHide.delete(x.target)); paintFab(); }, { threshold: 0.15 });
-  [$('#get-in-touch'), $('footer')].forEach(el => el && io.observe(el));
-}
-
-/* ---------- Copy email ---------- */
-($('#copyBtn') || N()).addEventListener('click', async () => {
-  const out = $('#copied') || N();
-  try { await navigator.clipboard.writeText(CONFIG.email); }
-  catch (e) {
-    const t = document.createElement('textarea'); t.value = CONFIG.email; t.style.position = 'fixed'; t.style.opacity = '0';
-    document.body.appendChild(t); t.select();
-    try { document.execCommand('copy'); } catch (_) { }
-    t.remove();
-  }
-  const btn = $('#copyBtn') || N(), label = btn.textContent;
-  out.textContent = 'Email address copied.';
-  btn.textContent = 'Copied';
-  setTimeout(() => { out.textContent = ''; btn.textContent = label; }, 2000);
-});
-
 /* ---------- Whole story cards are clickable, on the home page and the reading page ---------- */
 document.addEventListener('click', e => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -563,7 +537,7 @@ document.addEventListener('click', e => {
 
 /* ---------- Pages: every page is a real address (/about/, /stories/name/ ...) ---------- */
 let curPage = 'home';
-const PAGE_H1 = { stories: 'All founder stories', about: 'About The Founders Notes', mission: 'Our mission: why The Founders Notes exists', 'get-featured': 'Get featured on The Founders Notes for free', 'submit-story': 'Apply to be featured on The Founders Notes', services: 'Website design and booking systems for independent businesses', contact: 'Contact The Founders Notes', 'editorial-policy': 'Editorial policy', 'submission-guidelines': 'Submission guidelines', terms: 'Terms and conditions', 'sponsored-content': 'Sponsored content and commercial relationships', 'website-terms': 'Website Design & Development Terms', 'refund-policy': 'Refund & Cancellation Policy' };
+const PAGE_H1 = { stories: 'All founder stories', about: 'About The Founders Notes', 'get-featured': 'Get featured on The Founders Notes', 'submit-story': 'Apply to be featured on The Founders Notes', services: 'Website design and booking systems for independent businesses', contact: 'Contact The Founders Notes', 'editorial-policy': 'Editorial policy', 'submission-guidelines': 'Submission guidelines', terms: 'Terms and conditions', 'sponsored-content': 'Sponsored content and commercial relationships', 'website-terms': 'Website Design & Development Terms', 'refund-policy': 'Refund & Cancellation Policy' };
 const POLICY_PAGES = ['editorial-policy', 'submission-guidelines', 'terms', 'sponsored-content', 'website-terms', 'refund-policy'];
 function showPage(r) {
   const p = r.page; curPage = p; document.body.dataset.page = p;
@@ -587,8 +561,14 @@ function showPage(r) {
     h1.textContent = r.category ? r.category.title : r.tag ? r.tag + ' founders: stories and journeys' : r.country ? 'Independent founders in ' + r.country : PAGE_H1[p];
   }
 }
+/* A page never links to itself: footer entries for the current page become plain text, and on Get featured the header button goes to the form */
+function fixSelfLinks(page) {
+  $$('footer a[href^="/"]').forEach(a => { if (a.getAttribute('href') === location.pathname) { a.removeAttribute('href'); a.setAttribute('aria-current', 'page'); } });
+  if (page === 'get-featured') $$('.nav-cta, .nav-cta-m').forEach(a => { a.setAttribute('href', '/submit-story/'); a.textContent = 'Apply to be featured'; });
+}
 function route() {
   const r = parseRoute(location.pathname);
+  fixSelfLinks(r.page);
   if (r.story) { showStory(r.story, { initial: true }); setStoryMeta(r.story); return; }
   fTag = r.tag || ''; fCountry = r.country || ''; fCat = r.category || null;
   $('#homeView').hidden = false;

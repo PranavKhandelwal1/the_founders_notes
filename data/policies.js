@@ -43,7 +43,7 @@ const POLICIES = {
 
   "submission-guidelines": {
     title: "Submission guidelines",
-    updated: "2026-11-25",
+    updated: "2026-12-05",
     intro: "Everything to know before you apply to be featured on {brand}. Being featured is free, and nothing is published without your written approval.",
     sections: [
       { h: "Who can apply",
@@ -52,7 +52,7 @@ const POLICIES = {
              "Small-business owners and independent creatives, such as photographers, makers, designers and writers.",
              "People whose work grew out of a personal turning point, such as a career change, a recovery or becoming a parent."] },
       { h: "What you will be asked",
-        p: ["The application has 15 short questions and takes about 10 to 15 minutes. Your answers are saved on your device while you write, so you can leave and come back."],
+        p: ["The application has 15 short questions and an optional photo, and takes about 10 to 15 minutes. Your answers are saved on your device while you write, so you can leave and come back."],
         ul: ["About you: your name, business, website, Instagram, location and email.",
              "Your journey: how you started, your first year, your customers, what you do differently, a moment you are proud of, what is hard and what advice you would give.",
              "Photo and permissions: an optional photo, and your permission to edit and publish the story after you have approved it."] },
@@ -66,7 +66,7 @@ const POLICIES = {
              "I write the story and send you the full draft.",
              "You change anything you like. It goes live only after you have approved it in writing."] },
       { h: "What I may not be able to feature",
-        p: ["I cannot feature businesses that are not yet operating, accounts I cannot tell are real, or submissions that read as advertising rather than a story. I may also decline when a story is not a fit for the publication right now. Payment cannot change that decision."] },
+        p: ["I cannot feature businesses that are not yet operating, accounts I cannot tell are real, or submissions that read as advertising rather than a story. Every other genuine founder story is featured, free. Payment cannot change that decision."] },
       { h: "After it is published",
         p: ["You can ask for changes or removal at any time. You will find a badge and quote cards for sharing on your story page, under \"Your founder kit\"."] },
       { h: "Languages",
@@ -131,14 +131,14 @@ const POLICIES = {
 
   "website-terms": {
     title: "Website Design & Development Terms",
-    updated: "2026-11-28",
+    updated: "2026-12-05",
     intro: "These terms apply when {brand} builds, redesigns or improves a website for you. They are written in plain language, and they work together with the written proposal we agree for your project. If the proposal says something different for your project, the proposal wins.",
     sections: [
       { h: "Who these terms are between",
         p: ["Your website is built by {owner}, an independent web developer based in India, working through {brand}. \"I\" means {owner}. \"You\" means the person or business ordering the work. You can reach me at {email}."] },
       { h: "Scope and proposal",
         p: ["Before any work begins you receive a written proposal. It sets out what I will build, the pages and features included, the price, the payment steps and an estimated timeline. Work starts once you accept the proposal and the first payment is received.",
-           "The prices shown on this site are starting prices. The price in your proposal is the one that applies."] },
+           "The price in your proposal is the one that applies."] },
       { h: "Payment",
         ul: ["Prices are in US dollars (USD) unless the proposal says otherwise.",
              "A deposit of 50% of the project price is due to begin work. The remaining balance is due before the finished website is launched or handed over.",
@@ -158,7 +158,7 @@ const POLICIES = {
            "Unless you ask me not to in writing, I may show the finished website in my portfolio and on {brand}, with a link to it."] },
       { h: "Launch and support after launch",
         p: ["After launch, I will fix any fault in what was agreed in the proposal, free of charge, if you tell me within 14 days. Faults that come from changes made by someone else, from third-party services or from new requests are not covered, and I will quote for them separately.",
-           "Ongoing care, such as updates, backups, small content changes and monitoring, is a separate service (Website Maintenance), available from $29 USD per month and agreed in writing."] },
+           "Ongoing care, such as updates, backups, small content changes and monitoring, is a separate service (Website Maintenance), agreed in writing."] },
       { h: "Search engine results",
         p: ["I build websites with sound search engine foundations, and I offer SEO and website visibility work. Nobody can promise a position in search results, because search engines decide that, so I do not guarantee rankings, traffic, enquiries or sales."] },
       { h: "Confidentiality and your information",

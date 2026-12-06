@@ -20,30 +20,21 @@ function siteStats() {
   };
 }
 
-/* ---------- Browse by topic and country: each choice is a real page ---------- */
+/* ---------- Browse by category and country: each choice is a real page ---------- */
 function renderFilters() {
   const box = $('#filters');
   if (!box) return;
-  const topics = topicLinked(), pages = placeNames();
+  const pages = placeNames();
   // every country is listed; a country with 2+ stories opens its own page, a country with one story opens that story
   const places = [...tally(countryOf)].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([k]) => k);
   const target = c => pages.includes(c) ? countryPath(c) : storyPath(STORIES.find(s => countryOf(s) === c));
-  if (curPage === 'home' || (!CATS.length && !topics.length && !places.length)) { box.hidden = true; return; }   // the home page has its own category tiles
+  if (curPage === 'home' || (!CATS.length && !places.length)) { box.hidden = true; return; }   // the home page has its own category tiles
   box.hidden = false;
   const on = fCat || fTag || fCountry;
   const catChip = c => `<a class="chip${fCat && fCat.slug === c.slug ? ' on' : ''}" href="${categoryPath(c)}"${fCat && fCat.slug === c.slug ? ' aria-current="page"' : ''}>${esc(c.name)}</a>`;
-  const chip = t => `<a class="chip${fTag === t ? ' on' : ''}" href="${tagPath(t)}"${fTag === t ? ' aria-current="page"' : ''}>${esc(t)}</a>`;
-  box.innerHTML = `<nav class="chips" aria-label="Browse stories by category"><a class="chip${!on ? ' on' : ''}" href="/stories/">All</a>${CATS.map(catChip).join('')}${topics.length ? `<span class="more-tags"><button type="button" class="chip more-btn${fTag ? ' on' : ''}" id="moreBtn" aria-expanded="false" aria-controls="morePanel">Topics <span aria-hidden="true">&#9662;</span></button><span class="more-panel" id="morePanel" hidden>${topics.map(chip).join('')}</span></span>` : ''}</nav>` +
+  box.innerHTML = `<nav class="chips" aria-label="Browse stories by category"><a class="chip${!on ? ' on' : ''}" href="/stories/">All</a>${shownCats().map(catChip).join('')}</nav>` +
     (places.length ? `<label class="sr-only" for="fCountry">Country</label><select id="fCountry" class="select"><option value="/stories/">All countries</option>${places.map(c =>
       `<option value="${target(c)}"${c === fCountry ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>` : '');
-  const mb = $('#moreBtn'), mp = $('#morePanel');
-  if (mb && mp) {
-    mb.onclick = e => { e.stopPropagation(); const open = mp.hidden; mp.hidden = !open; mb.setAttribute('aria-expanded', String(open)); };
-    mp.onclick = e => e.stopPropagation();
-    if (!window._moreTagsWired) { window._moreTagsWired = true;
-      document.addEventListener('click', () => { const p = $('#morePanel'), b = $('#moreBtn'); if (p && !p.hidden) { p.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
-      document.addEventListener('keydown', e => { const p = $('#morePanel'), b = $('#moreBtn'); if (e.key === 'Escape' && p && !p.hidden) { p.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); } }); }
-  }
 }
 
 /* ---------- Search tags, link previews and structured data (one set per page) ---------- */
@@ -97,7 +88,7 @@ const orgLd = () => ({
   sameAs: [...(isSet(CONFIG.instagram) ? [instaUrl()] : []), ...(isSet(CONFIG.facebook) ? [CONFIG.facebook] : [])]
 });
 const itemListLd = list => ({ '@type': 'ItemList', itemListElement: list.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: storyUrl(s), name: s.headline })) });
-const PAGE_NAMES = { stories: 'Stories', about: 'About', mission: 'Our mission', 'get-featured': 'Get featured', 'submit-story': 'Tell your story', services: 'Build With Us', contact: 'Contact', 'editorial-policy': 'Editorial policy', 'submission-guidelines': 'Submission guidelines', terms: 'Terms and conditions', 'sponsored-content': 'Sponsored content', 'website-terms': 'Website terms', 'refund-policy': 'Refund policy' };
+const PAGE_NAMES = { stories: 'Stories', about: 'About', 'get-featured': 'Get featured', 'submit-story': 'Apply to be featured', services: 'Build With Us', contact: 'Contact', 'editorial-policy': 'Editorial policy', 'submission-guidelines': 'Submission guidelines', terms: 'Terms and conditions', 'sponsored-content': 'Sponsored content', 'website-terms': 'Website terms', 'refund-policy': 'Refund policy' };
 
 /* Home, list and information pages */
 function setPageMeta(r) {
@@ -125,7 +116,7 @@ function setPageMeta(r) {
   if (r.page === 'home') graph.push(orgLd(), { '@type': 'WebSite', '@id': siteBase() + '/#website', name: brand, url: siteBase() + '/', publisher: { '@id': siteBase() + '/#organization' } });
   else graph.push(crumbLd(crumbs));
   if (r.page === 'stories') graph.push({ '@type': 'CollectionPage', name: title, description, url: siteBase() + r.path, mainEntity: itemListLd(subset) });
-  if (r.page === 'about' || r.page === 'mission') graph.push({ '@type': 'AboutPage', name: title, description, url: siteBase() + r.path });
+  if (r.page === 'about') graph.push({ '@type': 'AboutPage', name: title, description, url: siteBase() + r.path });
   if (typeof POLICIES !== 'undefined' && POLICIES[r.page]) graph.push({ '@type': 'WebPage', name: title, description, url: siteBase() + r.path, isPartOf: { '@id': siteBase() + '/#website' }, dateModified: POLICIES[r.page].updated });
   if (r.page === 'contact') graph.push({ '@type': 'ContactPage', name: title, description, url: siteBase() + r.path });
   if (r.page === 'services') graph.push({ '@type': 'Service', name: 'Website design for yoga and wellness studios', provider: { '@id': siteBase() + '/#organization' }, areaServed: 'Worldwide', description });
@@ -275,11 +266,6 @@ function download(blob, name) {
 
 /* ---------- Story page extras ---------- */
 let curStory = null;
-const yearsIn = s => {
-  const f = parseInt(s.founded, 10); if (!f) return '';
-  const y = new Date().getFullYear() - f;
-  return y >= 1 ? y + (y === 1 ? ' year' : ' years') : 'Started ' + f;
-};
 const videoHtml = v => {
   const yt = String(v).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]{6,})/);
   if (yt) return `<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${esc(yt[1])}" title="Video" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
@@ -296,49 +282,36 @@ function enhanceStory(sh) {
   if (!grid || !article) return;
   if (sh._lang) article.lang = sh._lang;
 
-  /* at a glance */
   const offers = String(s.offers || '').split(',').map(t => t.trim()).filter(Boolean);
-  const glance = [['Discipline', discOf(s)], ['Based in', s.location], ['In business', yearsIn(s)], ['Offers', offers.length ? offers.length + (offers.length === 1 ? ' service' : ' services') : '']].filter(g => g[1]);
-  if (glance.length) grid.insertAdjacentHTML('beforebegin', `<dl class="glance" aria-label="At a glance">${glance.map(g => `<div><dt class="mono">${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join('')}</dl>`);
+  const SLUG = storySlug(s);
 
-  /* tools: language, listen, share */
+  /* tools: language, listen, copy link */
   const langs = s.translations ? Object.entries(s.translations) : [];
   const langBar = langs.length ? `<div class="langs" role="group" aria-label="Language">
     <button type="button" class="chip${sh._lang ? '' : ' on'}" data-act="lang" data-lang="">English</button>
     ${langs.map(([code, t]) => `<button type="button" class="chip${sh._lang === code ? ' on' : ''}" data-act="lang" data-lang="${esc(code)}" lang="${esc(code)}">${esc(t.label || code)}</button>`).join('')}</div>` : '';
-  const shareText = encodeURIComponent((sh.headline || s.business) + ' ' + storyUrl(s));
-  const U = encodeURIComponent(storyUrl(s)), T = encodeURIComponent(sh.headline || s.business), SLUG = storySlug(s);
   const tr = m => ` data-track="article_share" data-method="${m}" data-story="${SLUG}"`;
-  const shareA = (m, href, icon, label, blank = true) => `<a class="icon-btn" href="${href}"${blank ? ' target="_blank" rel="noopener"' : ''} aria-label="${label}" title="${label}"${tr(m)}>${IC[icon]}</a>`;
   head.insertAdjacentHTML('beforeend', `${langBar}<div class="tools" aria-label="Story tools">
     ${window.speechSynthesis ? iconBtn('listen', 'listen', LISTEN_LABEL, ' aria-pressed="false"') : ''}
-    ${window.speechSynthesis ? '<span class="tools-sep" aria-hidden="true"></span>' : ''}
-    ${shareA('whatsapp', 'https://wa.me/?text=' + shareText, 'whatsapp', 'Share on WhatsApp')}
-    ${shareA('x', 'https://twitter.com/intent/tweet?text=' + T + '&url=' + U, 'x', 'Share on X')}
-    ${shareA('linkedin', 'https://www.linkedin.com/sharing/share-offsite/?url=' + U, 'linkedin', 'Share on LinkedIn')}
-    ${shareA('facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + U, 'facebook', 'Share on Facebook')}
-    ${shareA('email', 'mailto:?subject=' + T + '&body=' + U, 'mail', 'Share by email', false)}
     ${iconBtn('copylink', 'link', 'Copy link', tr('copy_link'))}
-    ${navigator.share ? iconBtn('share', 'share', 'Share', tr('native')) : ''}
     <span class="sr-only" id="toolNote" role="status" aria-live="polite"></span></div>`);
 
   /* founder's own audio / video */
   const mediaBits = (s.video ? videoHtml(s.video) : '') + (s.audio ? `<audio class="embed-audio" controls preload="none" src="${esc(asset(s.audio))}"></audio>` : '');
   if (mediaBits) article.insertAdjacentHTML('afterbegin', `<div class="founder-media">${mediaBits}</div>`);
 
-  /* visit / follow / book */
-  const btns = [];
-  if (s.instagram) btns.push(`<a class="btn btn-cta" data-track="instagram_click" data-loc="story_visit" data-story="${SLUG}" href="${esc(igHref(s.instagram))}" target="_blank" rel="noopener">Follow on Instagram</a>`);
-  if (s.website) btns.push(`<a class="btn btn-line" data-track="founder_website_click" data-loc="story_visit" data-story="${SLUG}" href="${esc(s.website)}" target="_blank" rel="noopener">Visit website</a>`);
-  if (s.booking) btns.push(`<a class="btn btn-line" href="${esc(s.booking)}" target="_blank" rel="noopener">Book with ${esc(s.owner.split(' ')[0])}</a>`);
-  btns.push(`<a class="btn btn-line" href="/stories/">Read more stories</a>`);
-  const visitHtml = `<aside class="visit" aria-label="Visit ${esc(s.business)}"><h2>Visit ${esc(s.business)}</h2><p>${esc(s.location || '')}${s.offers ? ' &middot; ' + esc(offers.slice(0, 3).join(', ')) : ''}</p><div class="visit-btns">${btns.join('')}</div></aside>`;
+  /* the founder's website and Instagram; a booking page only when they have neither */
+  const links = founderLinks(s).map(([k, url, , ev]) => [k === 'Website' ? 'Visit website' : 'Follow on Instagram', url, ev]);
+  if (!links.length && s.booking) links.push(['Book with ' + s.owner.split(' ')[0], s.booking, 'founder_booking_click']);
   const corr = $('.correction', article);
-  if (corr) corr.insertAdjacentHTML('beforebegin', visitHtml); else article.insertAdjacentHTML('beforeend', visitHtml);
+  if (links.length) {
+    const visitHtml = `<aside class="visit" aria-label="Visit ${esc(s.business)}"><h2>Visit ${esc(s.business)}</h2><p class="visit-links">${links.map(([text, url, ev]) => `<a class="svc-link" data-track="${ev}" data-loc="story_visit" data-story="${SLUG}" href="${esc(url)}" target="_blank" rel="noopener">${ev === 'instagram_click' ? linkIcon('insta') : ev === 'founder_website_click' ? linkIcon('globe') : ''}<span>${text}</span></a>`).join('')}</p></aside>`;
+    if (corr) corr.insertAdjacentHTML('beforebegin', visitHtml); else article.insertAdjacentHTML('beforeend', visitHtml);
+  }
 
   /* founder kit */
   if (side) {
-    side.insertAdjacentHTML('beforeend', `<div class="box kit"><h2>Your founder kit</h2>
+    side.insertAdjacentHTML('beforeend', `<details class="box kit"><summary>Your founder kit</summary>
       <p>Featured here? Share your story with these.</p>
       ${s.image ? `<div class="card-style" role="group" aria-label="Quote card style"><button type="button" class="chip${cardStyle === 'photo' ? ' on' : ''}" data-act="cardstyle" data-style="photo" aria-pressed="${cardStyle === 'photo'}">With photo</button><button type="button" class="chip${cardStyle === 'text' ? ' on' : ''}" data-act="cardstyle" data-style="text" aria-pressed="${cardStyle === 'text'}">Text only</button></div>` : ''}
       <div class="kit-btns">
@@ -347,9 +320,7 @@ function enhanceStory(sh) {
         <button type="button" class="btn btn-line btn-sm" data-act="badge">Copy badge code</button>
         <button type="button" class="btn btn-line btn-sm" data-act="caption">Copy caption</button>
       </div>
-      <p class="kit-badge"><img src="/assets/badge/featured-badge.svg" alt="Featured in ${esc(CONFIG.brand)} badge" width="150" height="50"></p></div>`);
-    const cta = $('.cta-box', side);
-    if (cta) cta.insertAdjacentHTML('beforeend', `<p class="audit-line"><a href="/contact/" data-prefill="I was featured in ${esc(CONFIG.brand)} and would like the free mini website audit. My website or Instagram link: ">Featured here? Ask for your free mini website audit.</a></p>`);
+      <p class="kit-badge"><img src="/assets/badge/featured-badge.svg" alt="Featured in ${esc(CONFIG.brand)} badge" width="150" height="50"></p></details>`);
   }
 }
 
@@ -381,7 +352,6 @@ document.addEventListener('click', async e => {
   const sh = curStory, s = sh._orig || sh, act = b.dataset.act;
   if (act === 'listen') toggleListen(b);
   else if (act === 'copylink') { await copyText(storyUrl(s)); flash(b, 'Link copied'); }
-  else if (act === 'share') { try { await navigator.share({ title: sh.headline, url: storyUrl(s) }); } catch (_) { } }
   else if (act === 'badge') { await copyText(badgeCode(s)); flash(b, 'Code copied'); }
   else if (act === 'caption') { await copyText(`I'm featured in ${CONFIG.brand}! Read my story: ${storyUrl(s)}`); flash(b, 'Caption copied'); }
   else if (act === 'card-square' || act === 'card-story') {
@@ -401,13 +371,63 @@ document.addEventListener('click', async e => {
   }
 });
 
+/* ---------- Inline form errors, linked to their field so screen readers read them ---------- */
+const fieldProblem = el => {
+  if (el.type === 'checkbox') return el.required && !el.checked ? 'Please tick this box to continue.' : '';
+  if (el.type === 'file') return el.validationMessage;
+  const x = el.value.trim();
+  if (el.required && !x) return 'Please fill in this field.';
+  if (el.type === 'email' && x && !el.checkValidity()) return 'Please enter an email address like name@example.com.';
+  if (x && el.minLength > 0 && x.length < el.minLength) return 'Please write at least ' + el.minLength + ' characters.';
+  return '';
+};
+function setError(el, text) {
+  const id = el.id + '-err';
+  const ids = (el.getAttribute('aria-describedby') || '').split(' ').filter(x => x && x !== id);
+  let box = document.getElementById(id);
+  if (text) {
+    if (!box) { box = document.createElement('small'); box.id = id; box.className = 'field-err'; el.closest('label').after(box); }
+    box.textContent = text; ids.push(id); el.setAttribute('aria-invalid', 'true');
+  } else { if (box) box.remove(); el.removeAttribute('aria-invalid'); }
+  if (ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby');
+  return !text;
+}
+const showError = el => setError(el, fieldProblem(el)), clearError = el => setError(el, '');
+function inlineErrors(form, say) {
+  const note = $('.note', form), idle = note.innerHTML, idleClass = note.className;
+  const fields = () => $$('input, textarea', form).filter(el => el.id && el.name !== '_hp' && !el.closest('.fn-captcha'));
+  let shown = 0;   // how many problems the summary line is currently reporting
+  const summary = n => {
+    if (n === shown) return;
+    shown = n;
+    if (n) say('err', n === 1 ? 'Please fix the field marked above.' : 'Please fix the ' + n + ' fields marked above.');
+    else { note.className = idleClass; note.innerHTML = idle; }
+  };
+  const update = e => {
+    if (e.target.getAttribute('aria-invalid') !== 'true') return;
+    showError(e.target); if (shown) summary($$('[aria-invalid="true"]', form).length);
+  };
+  form.addEventListener('input', update); form.addEventListener('change', update);
+  form.addEventListener('reset', () => {
+    fields().forEach(el => { if (el.getAttribute('aria-invalid')) clearError(el); });
+    if (shown) summary(0);
+  });
+  return () => {
+    const bad = fields().filter(el => !showError(el));
+    summary(bad.length);
+    if (bad.length) bad[0].focus();
+    return !bad.length;
+  };
+}
+
 /* ---------- Form helper (nominations, newsletter) ---------- */
 function wireForm(form, build) {
   const note = $('.note', form), btn = $('button[type="submit"]', form);
   const say = (kind, html) => { note.className = 'note' + (kind ? ' ' + kind : ''); note.innerHTML = html; };
+  const valid = form.id === 'nominateForm' ? inlineErrors(form, say) : () => form.checkValidity() || (form.reportValidity(), false);
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (!valid()) return;
     if ($('[name="_hp"]', form).value || Date.now() - PAGE_LOADED < 3000) { form.reset(); return; }
     const { subject, fields, body, replyTo, endpoint } = build();
     if (location.protocol === 'file:') {
@@ -430,7 +450,7 @@ function wireForm(form, build) {
   });
 }
 
-/* ---------- Apply to be featured: 15 questions, saved draft, progress, confirmation ---------- */
+/* ---------- Apply to be featured: 15 required questions and an optional photo, saved draft, progress, confirmation ---------- */
 const PHOTO_MAX = 5 * 1024 * 1024, DRAFT_KEY = 'fn-apply-draft-v1';
 function wireStoryForm() {
   const form = $('#storyForm'); if (!form) return;
@@ -448,7 +468,7 @@ function wireStoryForm() {
   const live = $('#progLive'); let wasComplete = false;
   const progress = (silent) => {
     const done = required.filter(isDone).length, pct = Math.round(done / required.length * 100), complete = done === required.length;
-    ptxt.textContent = complete ? 'Ready to send' : done + ' of ' + required.length + ' answered'; fill.style.width = pct + '%'; bar.setAttribute('aria-valuenow', pct);
+    ptxt.textContent = complete ? 'Ready to send' : done + ' of ' + required.length + ' required'; fill.style.width = pct + '%'; bar.setAttribute('aria-valuenow', pct);
     form.classList.toggle('is-complete', complete);
     if (complete && !wasComplete && silent !== true) {
       form.classList.remove('celebrate'); void form.offsetWidth; form.classList.add('celebrate');   // plays once per fill
@@ -483,28 +503,29 @@ function wireStoryForm() {
   $('#draftClear').addEventListener('click', () => { if (!confirm('Clear everything you have typed and start again?')) return; form.reset(); store.del(); banner.hidden = true; ds.textContent = ''; progress(true); });
   progress(true);
 
+  const valid = inlineErrors(form, say);
   photo.addEventListener('change', () => {
     const file = photo.files[0]; photo.setCustomValidity('');
     if (!file) return;
     if (!/^image\/(jpeg|png|webp)$/.test(file.type)) photo.setCustomValidity('Please choose a JPG, PNG or WebP image.');
     else if (file.size > PHOTO_MAX) photo.setCustomValidity('That photo is over 5 MB. Please choose a smaller one.');
-    if (!photo.checkValidity()) photo.reportValidity();
+    showError(photo);
   });
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (!valid()) return;
     if ($('[name="_hp"]', form).value || Date.now() - PAGE_LOADED < 3000) { form.reset(); return; }
     const file = photo.files[0], invCode = v('#sInvite');
     const answers = [
       ['1. Full name', v('#sName')], ['2. Business or studio name', v('#sBiz')], ['3. Website', v('#sSite')], ['4. Instagram profile', v('#sInsta')],
-      ['5. City and country', v('#sCity')], ['Email', v('#sEmail')], ['Invite code', invCode || 'None'],
-      ['6. How did you start, and why this business?', v('#sStarted')], ['7. What did your first year look like?', v('#sYear1')],
-      ['8. Who are your regular customers, and what do they say about you?', v('#sCustomers')], ['9. What do you do differently from others near you?', v('#sDifferent')],
-      ["10. What is a moment you're proud of?", v('#sProud')], ['11. What is hard about running it?', v('#sChallenges')],
-      ['12. What advice would you give someone starting out?', v('#sAdvice')],
-      ['13. Founder photograph', file ? file.name + ' (attached)' : 'Not provided'],
-      ['14. Permission to edit and publish the story', 'Yes, given'], ['15. Agrees to be contacted about the feature', 'Yes']
+      ['5. City and country', v('#sCity')], ['6. Email', v('#sEmail')], ['Invite code', invCode || 'None'],
+      ['7. How did you start, and why this business?', v('#sStarted')], ['8. What did your first year look like?', v('#sYear1')],
+      ['9. Who are your regular customers, and what do they say about you?', v('#sCustomers')], ['10. What do you do differently from others near you?', v('#sDifferent')],
+      ["11. What is a moment you're proud of?", v('#sProud')], ['12. What is hard about running it?', v('#sChallenges')],
+      ['13. What advice would you give someone starting out?', v('#sAdvice')],
+      ['14. Founder photograph', file ? file.name + ' (attached)' : 'Not provided'],
+      ['15. Permission to edit and publish the story', 'Yes, given'], ['16. Agrees to be contacted about the feature', 'Yes']
     ];
     const subject = 'Application: ' + v('#sName') + ' (' + v('#sBiz') + ')' + (invCode ? ' [invite ' + invCode + ']' : ''), replyTo = v('#sEmail');
     const body = answers.map(([q, a]) => q + '\n' + a).join('\n\n');

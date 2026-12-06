@@ -12,8 +12,7 @@
 .label,
 .chip,
 .crumbs,
-.pager-note,
-.to-top {
+.pager-note {
    text-transform: none;
    letter-spacing: .01em
 }
@@ -285,10 +284,6 @@ body {
    background: transparent
 }
 
-body[data-page="home"] .f-cta {
-   display: none
-}
-
 @media (min-width: 860px) {
    .about-band-grid {
       grid-template-columns: 1fr 2fr
@@ -387,26 +382,9 @@ body[data-page="home"] .f-cta {
    line-height: 1.55
 }
 
-.gf-steps {
-   counter-reset: s
-}
-
-.gf-steps li {
-   counter-increment: s
-}
-
-.gf-steps h3::before {
-   content: counter(s) ". ";
-   color: var(--accent)
-}
-
 .gf-ready {
    margin: 1.2rem 0 0;
    font-weight: 600
-}
-
-.gf-apply {
-   margin-top: 1.4rem
 }
 
 @media (min-width: 760px) {
@@ -528,7 +506,7 @@ body[data-page="home"] .f-cta {
 
 @media (max-width: 639px) {
    .f-col h3 { padding-bottom: .6rem }
-   .f-col a { min-height: 40px; font-size: .98rem }
+   .f-col a { font-size: .98rem }
 }
 
 @media (min-width: 640px) {
@@ -543,7 +521,7 @@ body[data-page="home"] .f-cta {
 
 @media (min-width: 980px) {
    .f-grid {
-      grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr
+      grid-template-columns: 1.5fr 1fr 1fr 1fr
    }
 
    .f-brand {
@@ -607,7 +585,6 @@ header .nav-cta-m {
 button.btn,
 .nav-cta,
 .nav-cta-m,
-.fab-call,
 .cookie-banner button,
 .consent button {
    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -627,3 +604,13 @@ header .nav-cta-m {
 .f-copy p { margin: 0 }
 .f-meta { justify-content: flex-end }
 @media (max-width: 640px) { .f-meta { justify-content: flex-start } }
+
+/* Home: quiet links */
+.about-band-services { margin: 1rem 0 0; color: var(--muted) }
+.about-band-links a, .about-band-services a { display: inline-flex; align-items: center; min-height: 44px }
+.about-band-services a { color: var(--link); text-underline-offset: 4px }
+.gf-band .svc-link { color: #FFFFFF; text-decoration-color: #6B7480 }
+.proof cite a { display: inline-flex; align-items: center; min-height: 44px }
+
+/* About: 44px tap target on the review proof */
+.tm3-proof { min-height: 44px }

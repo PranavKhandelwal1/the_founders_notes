@@ -567,7 +567,7 @@ a {
 
 .keyfacts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: clamp(40px, 6vw, 80px);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line)
@@ -990,38 +990,6 @@ section {
 
 .card h3 a:focus-visible {
   outline: none
-}
-
-.invite {
-  background: var(--invite-bg);
-  color: #fff;
-  border-color: var(--invite-line);
-  justify-content: center
-}
-
-.invite .card-body {
-  justify-content: center;
-  padding: clamp(28px, 3.4vw, 44px);
-  gap: 1.2rem;
-  flex: 1
-}
-
-.invite h3 {
-  color: #fff;
-  font-size: clamp(1.8rem, 2.8vw, 2.4rem)
-}
-
-.invite p {
-  color: #B7C0CE;
-  font-size: 1.05rem
-}
-
-.invite .mono {
-  color: var(--on-dark)
-}
-
-.invite .btn {
-  align-self: flex-start
 }
 
 /* ---------- Story page ---------- */
@@ -1813,14 +1781,12 @@ section {
 }
 
 /* ---------- Footer ---------- */
-.invite .btn-cta,
 .box.cta-box .btn-cta,
 footer .btn-cta {
   background: #F2F5F7;
   color: #0C0F14
 }
 
-.invite .btn-cta:hover,
 .box.cta-box .btn-cta:hover,
 footer .btn-cta:hover {
   background: #fff
@@ -1845,36 +1811,6 @@ footer {
 
 footer :focus-visible {
   outline-color: #fff
-}
-
-.f-cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.6rem 3rem;
-  padding: clamp(28px, 4.5vw, 60px);
-  margin-bottom: clamp(44px, 6vw, 88px);
-  border: 1px solid #232B37;
-  border-radius: var(--r);
-  background: linear-gradient(135deg, #10161E 0%, #0B0F15 100%)
-}
-
-.f-cta h2 {
-  color: #fff;
-  font-size: clamp(1.9rem, 3.8vw, 3.1rem);
-  max-width: 18ch
-}
-
-.f-cta h2 em {
-  font-style: italic;
-  color: var(--on-dark)
-}
-
-.f-cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .75rem
 }
 
 .f-grid {
@@ -1916,13 +1852,14 @@ footer :focus-visible {
 
 .f-social {
   display: flex;
-  gap: .6rem;
+  flex-wrap: wrap;
+  gap: .5rem;
   margin-top: 1.5rem
 }
 
 .f-social a {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border: 1px solid #2A313C;
   border-radius: 50%;
   display: grid;
@@ -2004,18 +1941,6 @@ footer :focus-visible {
   gap: .6rem 1.8rem
 }
 
-.to-top {
-  color: #E4E9F1;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem
-}
-
-.to-top:hover {
-  color: #fff
-}
-
 /* ---------- Floating buttons ---------- */
 .fab {
   position: fixed;
@@ -2027,8 +1952,7 @@ footer :focus-visible {
   gap: 10px
 }
 
-.fab .theme-toggle,
-.fab-call {
+.fab .theme-toggle {
   height: 52px;
   box-shadow: 0 14px 30px -10px rgba(12, 15, 20, .5), 0 0 0 1px rgba(255, 255, 255, .12)
 }
@@ -2049,40 +1973,6 @@ footer :focus-visible {
   height: 20px
 }
 
-.fab-call {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .6rem;
-  padding: 0 1.4rem;
-  border-radius: 999px;
-  background: var(--cta);
-  color: var(--cta-ink);
-  text-decoration: none;
-  font: 500 .7rem/1 var(--f-mono);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  white-space: nowrap
-}
-
-.fab-call:hover {
-  background: var(--cta-hover)
-}
-
-.fab-call.away {
-  display: none
-}
-
-.fab-call svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round
-}
-
 .fab :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px
@@ -2093,17 +1983,12 @@ footer :focus-visible {
     gap: 8px
   }
 
-  .fab .theme-toggle,
-  .fab-call {
+  .fab .theme-toggle {
     height: 48px
   }
 
   .fab .theme-toggle {
     width: 48px
-  }
-
-  .fab-call {
-    padding: 0 1rem
   }
 }
 
@@ -2190,9 +2075,6 @@ footer :focus-visible {
 .article figure { margin: clamp(28px, 4vw, 44px) 0 }
 .article figure img { display: block; width: 100%; height: auto; border-radius: var(--r); background: var(--alt) }
 .article figcaption { margin-top: .7rem; font: 500 .7rem/1.5 var(--f-mono); letter-spacing: .08em; color: var(--muted) }
-.ig-link { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; color: var(--head); text-decoration: none }
-.ig-link:hover { background: var(--head); color: var(--bg) }
-.ig-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
 .icon-links { display: flex; flex-wrap: wrap; gap: .75rem }
 .icon-links a { width: 48px; height: 48px; border: 1px solid #4A5567; border-radius: 50%; display: grid; place-items: center; color: #fff !important; text-decoration: none }
 .icon-links a:hover { border-color: #fff; background: rgba(255, 255, 255, .08); text-decoration: none }
@@ -2206,8 +2088,8 @@ img, svg, video { max-width: 100% }
 h1, h2, h3 { overflow-wrap: break-word; text-wrap: balance }
 .fab { right: max(clamp(14px, 2.4vw, 28px), env(safe-area-inset-right)); bottom: max(clamp(14px, 2.4vw, 28px), env(safe-area-inset-bottom)) }
 footer { padding-bottom: env(safe-area-inset-bottom) }
-.to-top, .f-col a, .f-social a, .crow, .btn { min-height: 44px }
-.to-top, .f-col a { display: inline-flex; align-items: center }
+.f-col a, .f-social a, .crow, .btn { min-height: 44px }
+.f-col a { display: inline-flex; align-items: center }
 @media (hover: none) { .card:hover .cover svg, .lead:hover .cover svg { transform: none } }
 @media (max-width: 900px) {
   .hero-visual { max-width: 680px; margin-inline: auto }
@@ -2223,10 +2105,7 @@ footer { padding-bottom: env(safe-area-inset-bottom) }
   .article p { font-size: 1.12rem }
   .article p:first-of-type { font-size: 1.22rem }
 }
-@media (max-width: 480px) {
-  .fab-call { width: 52px; padding: 0; font-size: 0; gap: 0 }
-  .fab-call svg { width: 21px; height: 21px }
-}
+
 @media (max-width: 360px) {
   .wrap { padding-inline: 16px }
   .hero-title { font-size: 2.3rem }
@@ -2239,5 +2118,8 @@ footer { padding-bottom: env(safe-area-inset-bottom) }
 .f-owner { color: inherit; text-decoration: underline; text-underline-offset: 3px }
 .f-owner:hover { color: #fff }
 .about-li { margin-top: 1.4rem }
-.f-meta > a:not(.to-top) { color: #E4E9F1; text-decoration: none }
-.f-meta > a:not(.to-top):hover { color: #fff; text-decoration: underline }
+
+.f-meta a { display: inline-flex; align-items: center; min-height: 44px }
+
+.f-meta > a { color: #E4E9F1; text-decoration: none }
+.f-meta > a:hover { color: #fff; text-decoration: underline }
