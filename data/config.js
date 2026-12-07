@@ -22,7 +22,7 @@ const CONFIG = {
   captcha: false,                          // "I'm not a robot" check on every form (hCaptcha, free through Web3Forms). Needs hCaptcha switched on for the key in your Web3Forms dashboard. true = on, false = off.
   captchaSiteKey: "",                     // leave empty to use Web3Forms' shared hCaptcha key; paid plans can add their own site key here.
   emailCopy: "thefoundersnotes09@gmail.com", // second inbox: also added as CC when a visitor's email app opens as the fallback
-  siteUrl:  "https://thefoundersnotes.com",                        // your live address once you have a domain, e.g. "https://foundersnotes.com" (used for share links, canonical link and preview images)
+  siteUrl: "https://thefoundersnotes.com",                        // your live address once you have a domain, e.g. "https://foundersnotes.com" (used for share links, canonical link and preview images)
   newsletterEndpoint: "",                 // optional: Mailchimp / Buttondown / Formspree form URL for newsletter sign-ups. Leave empty to receive each sign-up by email.
   analytics: { domain: "", src: "" },     // optional privacy-friendly analytics. Plausible: domain "yourdomain.com" (src can stay empty). Update privacy.html if you switch it on.
   tagline: "Free success stories about independent founders, from anywhere in the world."
