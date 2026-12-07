@@ -436,7 +436,7 @@ function wireForm(form, build) {
       return;
     }
     const human = captcha.require(form, say); if (!human) return;
-    const label = btn.textContent; photos.setBusy(true); btn.disabled = true; btn.textContent = 'Sending…'; say('', 'Sending…');
+    const label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…'; say('', 'Sending…');
     try {
       await postForm(fields, subject, replyTo, { endpoint, captcha: human });
       track(form.id === 'newsletterForm' ? 'newsletter_signup' : 'nomination_submit');
@@ -446,7 +446,7 @@ function wireForm(form, build) {
       console.warn('Form was not delivered:', err && err.message);
       openMail(subject, body);
       say('err', 'That did not send directly, so your email app should open with the message ready. If it did not: ' + fallbackLinks(subject, body) + reasonNote(err));
-    } finally { captcha.reset(form); photos.setBusy(false); btn.textContent = label; }
+    } finally { captcha.reset(form); btn.disabled = false; btn.textContent = label; }
   });
 }
 
