@@ -181,3 +181,43 @@ html { scroll-padding-top: 88px; }
 @media (prefers-reduced-transparency: reduce) {
    .site-header, :root[data-theme="dark"] .site-header { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none }
 }
+
+/* ---------- "Advertise": animated underline + subtle hover ---------- */
+.nav-links a[href="/advertise/"] {
+   position: relative;
+   transition: color .3s ease, transform .3s ease
+}
+
+.nav-links a[href="/advertise/"]::after {
+   content: "";
+   position: absolute;
+   left: 0;
+   right: 0;
+   bottom: -7px;
+   height: 2px;
+   border-radius: 2px;
+   background: currentColor;
+   transform: scaleX(0);
+   transform-origin: left center;
+   transition: transform .4s cubic-bezier(.22, 1, .36, 1)
+}
+
+@media (min-width: 861px) {
+   .nav-links a[href="/advertise/"]:hover,
+   .nav-links a[href="/advertise/"]:focus-visible {
+      color: var(--head);
+      transform: translateY(-1px)
+   }
+
+   .nav-links a[href="/advertise/"]:hover::after,
+   .nav-links a[href="/advertise/"]:focus-visible::after {
+      transform: scaleX(1)
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .nav-links a[href="/advertise/"],
+   .nav-links a[href="/advertise/"]::after { transition: none }
+   .nav-links a[href="/advertise/"]:hover { transform: none }
+}
+

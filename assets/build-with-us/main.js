@@ -188,97 +188,142 @@
   /* ---------- Enquiry form ---------- */
   /* One key only: a robot-check token works once. The second inbox gets its copy by Gmail forwarding. */
   var KEY = '3a93115a-ec37-492c-98a8-a885f6e8da09';
-  var HCAPTCHA_KEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2';
   var form = document.getElementById('enquire-form');
   var statusEl = document.getElementById('enquire-status');
 
-  var serviceSel = document.getElementById('enq-service');
-
-  [].slice.call(document.querySelectorAll('a[data-service]')).forEach(function (a) {
-    a.addEventListener('click', function () {
-      var want = a.getAttribute('data-service');
-      [].slice.call(serviceSel.options).forEach(function (o) { if (o.text.indexOf(want) === 0) serviceSel.value = o.value; });
-      var pre = a.getAttribute('data-message');
-      var msg = document.getElementById('enq-msg');
-      if (pre && msg && !msg.value.trim()) msg.value = pre.replace(/\\n/g, '\n');
-      setTimeout(function () { var n = document.getElementById('enq-name'); if (n) n.focus({ preventScroll: true }); }, 600);
-    });
-  });
-
   if (form) {
+    var STEPS = 4, cur = 1, sending = false;
+    var f = form.elements;
+    var panes = [].slice.call(form.querySelectorAll('.eq-pane'));
+    var dots = [].slice.call(form.querySelectorAll('.eq-dots li'));
+    var fill = document.getElementById('eq-fill'), bar = form.querySelector('.eq-bar');
+    var stepTxt = document.getElementById('eq-step'), pctTxt = document.getElementById('eq-pct');
+    var back = document.getElementById('eq-back'), next = document.getElementById('eq-next');
+    var done = document.getElementById('eq-done');
+    var cards = [].slice.call(form.querySelectorAll('input[name="service"]'));
     var say = function (msg, cls) { statusEl.textContent = msg; statusEl.className = 'form-status body-5 ' + (cls || ''); };
+    var errOf = function (id, show) { var e = document.getElementById(id); if (e) e.hidden = !show; };
+    var mark = function (el, errId, ok) {
+      if (el) { el.classList.toggle('is-invalid', !ok); if (ok) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid', 'true'); }
+      errOf(errId, !ok);
+    };
+    /* Instagram: accepts "name", "@name" or a pasted profile link; only checked when something is entered */
+    var igClean = function (v) {
+      return String(v || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[?#\/].*$/, '').replace(/^@+/, '');
+    };
     var checks = {
-      name: function (v) { return !!v; },
-      email: function (v) { return /^\S+@\S+\.\S+$/.test(v); },
-      message: function (v) { return !!v; }
+      service: function () { return cards.some(function (c) { return c.checked; }); },
+      name: function () { return !!f.name.value.trim(); },
+      email: function () { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()); },
+      instagram: function () { var v = igClean(f.instagram.value); return !v || /^[A-Za-z0-9._]{1,30}$/.test(v); }
     };
-    var errId = { name: 'enq-name-err', email: 'enq-email-err', message: 'enq-msg-err' };
-    var mark = function (el, ok) {
-      el.classList.toggle('is-invalid', !ok);
-      if (ok) { el.removeAttribute('aria-invalid'); } else { el.setAttribute('aria-invalid', 'true'); }
-      var er = document.getElementById(errId[el.name]);
-      if (er) er.hidden = ok;
+    var ui = {
+      service: function (ok) { errOf('eq-service-err', !ok); },
+      name: function (ok) { mark(f.name, 'enq-name-err', ok); },
+      email: function (ok) { mark(f.email, 'enq-email-err', ok); },
+      instagram: function (ok) { mark(f.instagram, 'enq-ig-err', ok); }
     };
-    Object.keys(checks).forEach(function (n) {
-      var el = form.elements[n];
-      el.addEventListener('blur', function () { if (el.value.trim() || el.classList.contains('is-invalid')) mark(el, checks[n](el.value.trim())); });
-      el.addEventListener('input', function () { if (el.classList.contains('is-invalid') && checks[n](el.value.trim())) mark(el, true); });
+    var firstField = { 1: null, 2: 'name', 3: 'email', 4: 'instagram' };
+    var stepKeys = { 1: ['service'], 2: ['name'], 3: ['email'], 4: ['instagram'] };
+    var validStep = function (n) {
+      var ok = true;
+      stepKeys[n].forEach(function (k) { var g = checks[k](); ui[k](g); if (!g) ok = false; });
+      if (!ok) { say(''); var k0 = stepKeys[n][0]; var el = k0 === 'service' ? cards[0] : f[k0]; if (el) el.focus(); }
+      return ok;
+    };
+
+    var go = function (n, quiet) {
+      cur = n;
+      panes.forEach(function (p, i) { p.hidden = (i + 1) !== n; });
+      var pct = Math.round(n / STEPS * 100);
+      fill.style.width = pct + '%';
+      bar.setAttribute('aria-valuenow', String(pct));
+      stepTxt.textContent = 'Step ' + n + ' of ' + STEPS;
+      pctTxt.textContent = pct + '%';
+      dots.forEach(function (d, i) {
+        d.classList.toggle('is-current', i + 1 === n); d.classList.toggle('is-done', i + 1 < n);
+        if (i + 1 === n) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+      });
+      back.hidden = n === 1;
+      next.textContent = n === STEPS ? 'Submit enquiry' : 'Continue';
+      if (!quiet) {
+        var r = form.getBoundingClientRect();
+        if (r.top < 0) form.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+        var target = firstField[n] ? f[firstField[n]] : document.getElementById('eq-q1');
+        if (target) target.focus({ preventScroll: true });
+      }
+    };
+    go(1, true);
+
+    /* live validation once a field has been marked */
+    var note = document.getElementById('eq-note');
+    var showNote = function () { var c = cards.filter(function (x) { return x.checked; })[0]; if (note) note.hidden = !(c && c.value === 'Free Website Audit'); };
+    cards.forEach(function (c) { c.addEventListener('change', function () { errOf('eq-service-err', false); say(''); showNote(); }); });
+    ['name', 'email', 'instagram'].forEach(function (k) {
+      var el = f[k];
+      el.addEventListener('blur', function () { if (el.value.trim() || el.classList.contains('is-invalid')) { if (k === 'instagram' && !el.value.trim()) { ui[k](true); } else ui[k](checks[k]()); } });
+      el.addEventListener('input', function () { if (el.classList.contains('is-invalid') && checks[k]()) ui[k](true); });
     });
-    /* "I'm not a robot" (hCaptcha via Web3Forms), loaded when the visitor first touches the form */
-    var capBox = form.querySelector('[data-fn-captcha]'), capState = 'idle', capId;
-    var capDraw = function () {
-      if (capState !== 'ready' || capId !== undefined || !window.hcaptcha || !capBox) return;
-      capBox.textContent = '';
-      capId = window.hcaptcha.render(capBox, { sitekey: HCAPTCHA_KEY, theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light' });
+
+    /* "Choose this service" buttons elsewhere on the page pre-select a card and jump to the name step */
+    [].slice.call(document.querySelectorAll('a[data-service]')).forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (sending) return;
+        if (!done.hidden) reset();
+        var want = a.getAttribute('data-service').toLowerCase(), hit = null;
+        cards.forEach(function (c) { if ((c.getAttribute('data-alias') || '').split('|').indexOf(want) > -1) hit = c; });
+        if (hit) { hit.checked = true; errOf('eq-service-err', false); showNote(); }
+        var pre = a.getAttribute('data-message');
+        var msg = document.getElementById('enq-msg');
+        if (pre && msg && !msg.value.trim()) msg.value = pre.replace(/\\n/g, '\n');
+        setTimeout(function () { if (hit && cur === 1) go(2, true); var n = f.name; if (n && cur === 2) n.focus({ preventScroll: true }); }, 600);
+      });
+    });
+
+    back.addEventListener('click', function () { if (!sending && cur > 1) { say(''); go(cur - 1); } });
+
+    var reset = function () {
+      form.reset();
+      cards.forEach(function (c) { c.checked = false; });
+      [f.name, f.email, f.instagram].forEach(function (el) { el.classList.remove('is-invalid'); el.removeAttribute('aria-invalid'); });
+      ['eq-service-err', 'enq-name-err', 'enq-email-err', 'enq-ig-err'].forEach(function (id) { errOf(id, false); });
+      form.classList.remove('is-done'); done.hidden = true; say('');
+      showNote(); go(1, true);
     };
-    var capLoad = function () {
-      if (!capBox || capState !== 'idle' || location.protocol === 'file:' || /jsdom/i.test(navigator.userAgent)) return;
-      capState = 'loading';
-      window.fnCaptchaReady = function () { capState = 'ready'; capDraw(); };
-      var s = document.createElement('script');
-      s.src = 'https://js.hcaptcha.com/1/api.js?render=explicit&onload=fnCaptchaReady'; s.async = true; s.defer = true;
-      s.onerror = function () { capState = 'idle'; };
-      document.head.appendChild(s);
-    };
-    ['focusin', 'pointerdown', 'touchstart'].forEach(function (ev) { form.addEventListener(ev, capLoad, { passive: true }); });
-    var sending = false;
+    document.getElementById('eq-again').addEventListener('click', function () { reset(); document.getElementById('eq-q1').focus(); });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (sending) return;
-      var f = form.elements, bad = null;
-      Object.keys(checks).forEach(function (n) {
-        var ok = checks[n](f[n].value.trim());
-        mark(f[n], ok);
-        if (!ok && !bad) bad = f[n];
-      });
-      if (bad) { say('Please check the highlighted fields.', 'is-error'); bad.focus(); return; }
+      if (!validStep(cur)) return;
+      if (cur < STEPS) { say(''); go(cur + 1); return; }
       if (f.botcheck.value) return;
-      capLoad();
-      var token = capId !== undefined && window.hcaptcha ? window.hcaptcha.getResponse(capId) : '';
-      if (capBox && !token) { say('Please tick “I’m not a robot” before sending.', 'is-error'); capBox.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-      var btn = form.querySelector('button[type="submit"]');
-      var label = btn.innerHTML;
-      sending = true; btn.disabled = true; btn.textContent = 'Sending…'; say('Sending…');
+      var service = (cards.filter(function (c) { return c.checked; })[0] || {}).value || '';
+      var ig = igClean(f.instagram.value);
       var data = {
-        name: f.name.value.trim(), email: f.email.value.trim(), service: f.service.value,
-        website: f.website.value.trim(), message: f.message.value.trim(),
-        subject: 'Services enquiry: ' + f.service.value, from_name: 'The Founders Notes (services page)'
+        service: service, name: f.name.value.trim(), email: f.email.value.trim(),
+        instagram: ig ? '@' + ig : 'Not provided', message: f.message.value.trim() || 'Not provided',
+        subject: 'Services enquiry: ' + service, from_name: 'The Founders Notes (services page)'
       };
-      if (token) data['h-captcha-response'] = token;
+      var label = next.textContent;
+      sending = true; next.disabled = true; back.disabled = true; next.textContent = 'Sending…'; form.setAttribute('aria-busy', 'true'); say('Sending…');
       fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(Object.assign({ access_key: KEY }, data))
       }).then(function (r) { return r.json(); }).then(function (r) { return !!r.success; }, function () { return false; }).then(function (ok) {
-        sending = false; btn.disabled = false; btn.innerHTML = label;
-        if (capId !== undefined && window.hcaptcha) { try { window.hcaptcha.reset(capId); } catch (_) { } }
+        sending = false; next.disabled = false; back.disabled = false; next.textContent = label; form.removeAttribute('aria-busy');
         if (ok) {
           fnTrack('services_enquiry_submit', { service: data.service });
-          form.reset();
-          say('Thank you, ' + data.name.split(' ')[0] + '. Your message is on its way, and I’ll reply within 2 working days.', 'is-ok');
+          var first = data.name.split(' ')[0];
+          form.reset(); cards.forEach(function (c) { c.checked = false; }); showNote(); go(1, true);
+          say('');
+          document.getElementById('eq-done-title').textContent = 'Thank you, ' + first + '.';
+          document.getElementById('eq-done-text').textContent = 'Your enquiry is on its way, and I’ll reply within 2 working days.';
+          form.classList.add('is-done'); done.hidden = false; done.focus();
         } else {
-          say('Sorry, that did not send. Your message is still here, so you can try again or email hello@thefoundersnotes.com.', 'is-error');
+          say('Sorry, that did not send. Your answers are still here, so you can try again or email hello@thefoundersnotes.com.', 'is-error');
+          statusEl.focus();
         }
-        statusEl.focus();
       });
     });
   }

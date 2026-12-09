@@ -150,6 +150,17 @@ const outFile = routePath => path.join(OUT, routePath === '/' ? 'index.html' : r
     const html = fs.readFileSync(bwu, 'utf8').replace('/assets/build-with-us/styles.css', '/assets/build-with-us/styles.css?v=' + ver('styles.css')).replace('/assets/build-with-us/main.js', '/assets/build-with-us/main.js?v=' + ver('main.js'));
     fs.writeFileSync(outFile('/services/'), html);
   }
+  /* The Advertise With Us page (/advertise/) is hand-built in pages/advertise.html. */
+  const adv = path.join(ROOT, 'pages', 'advertise.html');
+  if (fs.existsSync(adv)) {
+    const fp = (d, f) => crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'assets', d, f))).digest('hex').slice(0, 8);
+    const html = fs.readFileSync(adv, 'utf8')
+      .replace('/assets/build-with-us/styles.css', '/assets/build-with-us/styles.css?v=' + fp('build-with-us', 'styles.css'))
+      .replace('/assets/advertise/styles.css', '/assets/advertise/styles.css?v=' + fp('advertise', 'styles.css'))
+      .replace('/assets/advertise/main.js', '/assets/advertise/main.js?v=' + fp('advertise', 'main.js'));
+    fs.mkdirSync(path.dirname(outFile('/advertise/')), { recursive: true });
+    fs.writeFileSync(outFile('/advertise/'), stamp(html));
+  }
   /* Moved pages. GitHub Pages cannot redirect on the server, so the old address gets a small page that forwards. Not in the sitemap. */
   for (const [from, to] of Object.entries({ '/mission/': '/about/#mission' })) {
     fs.mkdirSync(path.dirname(outFile(from)), { recursive: true });
@@ -161,7 +172,7 @@ const outFile = routePath => path.join(OUT, routePath === '/' ? 'index.html' : r
   /* Pages that ask search engines not to index them (thin tag and category pages) stay out of the sitemap. */
   const isNoindex = r => /<meta name="robots" content="noindex/i.test(pages[r] || '');
   const SITEMAP_SKIP = new Set(['/website-terms/', '/refund-policy/']);   // linked only from the Build With Us page, so kept out of the sitemap
-  const urls = [...routes.filter(r => !isNoindex(r) && !SITEMAP_SKIP.has(r)), '/privacy.html'];
+  const urls = [...routes.filter(r => !isNoindex(r) && !SITEMAP_SKIP.has(r)), ...(fs.existsSync(path.join(ROOT, 'pages', 'advertise.html')) ? ['/advertise/'] : []), '/privacy.html'];
   /* lastmod: a story page uses its own published date; the home page and the stories list use the newest story date.
      Pages with no honest date carry none, because Google ignores dates that are always "today". */
   const lastmod = {}; let newest = '';
@@ -189,7 +200,7 @@ const outFile = routePath => path.join(OUT, routePath === '/' ? 'index.html' : r
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
   /* ---------- 7. Check every internal link ---------- */
-  const known = new Set(routes);
+  const known = new Set([...routes, ...(fs.existsSync(path.join(ROOT, 'pages', 'advertise.html')) ? ['/advertise/'] : [])]);
   for (const [r, html] of Object.entries(pages)) {
     for (const m of html.matchAll(/<a [^>]*href="(\/[^"]*)"/g)) {
       const p = m[1].split('#')[0].split('?')[0];
