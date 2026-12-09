@@ -632,7 +632,7 @@ const STORIES = [
     summary: "Rosa Ricciulli discovered yoga during a challenging period in her life. After completing her 200-hour Yoga Teacher Training in Rishikesh, India, in February 2026, she returned to Italy and began sharing the practice through Rose Yoga Flow. In her own words, she reflects on finding her teaching style, creating an inclusive space and having the courage to start before everything feels perfect.",
     business: "Rose Yoga Flow",
     owner: "Rosa Ricciulli",
-    location: "Italy",
+    location: "Florence, Italy",
     founded: "2026",
     offers: "Yoga classes, pranayama, yoga philosophy and mindful movement",
     instagram: "@roseyogaflow",
@@ -667,11 +667,6 @@ const STORIES = [
     pullQuote: "You don't need to have everything figured out from the beginning. Just start, stay curious and trust your own journey.",
     pullAfter: 8
   }
-
-
-
-
-
 ];
 
 /* Newest story first, automatically.
