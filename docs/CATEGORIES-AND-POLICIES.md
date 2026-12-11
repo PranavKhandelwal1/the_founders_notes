@@ -1,6 +1,6 @@
 # Categories and policy pages
 
-**Give a story a category.** In `data/stories.js` each story has `category: "..."`. Use exactly one of: Entrepreneurship, Yoga & Wellness, Small Businesses, Creatives, Personal Journeys. A typo stops the build with a clear message. A missing category prints a note.
+**Give a story a category.** In `data/stories.js` each story has `category: "..."`. Use exactly one of: Studio Owners, Instructors, Small Businesses, Creatives, Personal Journeys. A typo stops the build with a clear message. A missing category prints a note.
 
 **Add a category.** Add one entry to `data/categories.js`. It gets a page at `/category/<slug>/`, a place in the filter bar, the home page tiles, the footer and the sitemap automatically.
 

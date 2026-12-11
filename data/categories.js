@@ -1,7 +1,7 @@
 /* ============================================================================
    CATEGORIES: the five sections of the publication.
 
-   Every story has ONE primary category: add  category: "Yoga & Wellness"  to the story in data/stories.js
+   Every story has ONE primary category: add  category: "Instructors"  to the story in data/stories.js
    (the name must match one of the names below exactly). Tags are still free-form and show on the story page.
 
    To add a sixth category later, add one more entry here. It gets its own page at /category/<slug>/, a place in the
@@ -11,22 +11,22 @@
 
 const CATEGORIES = [
   {
-    slug: "entrepreneurship",
-    name: "Entrepreneurship",
-    blurb: "Founders building something of their own: why they started, what it took, and how it grew.",
-    title: "Entrepreneurship: founder stories",
-    description: "Founder stories about starting and growing an independent business: the first steps, the hard weeks and what the founders would tell someone starting out.",
-    intro: "Stories about people who set out to build a business of their own. How it began, what the first year looked like, what was harder than expected, and what they would tell someone starting today.",
-    empty: "No entrepreneurship stories are published yet."
+    slug: "studio-owners",
+    name: "Studio Owners",
+    blurb: "People who opened and run their own studios: why they started, what it took, and how it grew.",
+    title: "Studio Owners: founder stories",
+    description: "Founder stories from studio owners: the first steps, the hard weeks and what they would tell someone opening a studio of their own.",
+    intro: "Stories about people who set out to open and run a studio of their own. How it began, what the first year looked like, what was harder than expected, and what they would tell someone starting today.",
+    empty: "No studio owner stories are published yet."
   },
   {
-    slug: "yoga-wellness",
-    name: "Yoga & Wellness",
-    blurb: "Teachers, practitioners and studio owners in yoga, movement and wellbeing.",
-    title: "Yoga & Wellness: founder stories",
-    description: "Stories from yoga teachers, studio owners and wellness practitioners around the world: how they found their practice and built their work around it.",
-    intro: "Stories from the people who teach and practise yoga, movement, meditation and wellbeing for a living. How they found their practice, how they started teaching, and what a normal week looks like.",
-    empty: "No yoga and wellness stories are published yet."
+    slug: "instructors",
+    name: "Instructors",
+    blurb: "Teachers and practitioners of yoga, movement, meditation and wellbeing.",
+    title: "Instructors: founder stories",
+    description: "Stories from yoga, movement and wellness instructors around the world: how they found their practice and built their work around it.",
+    intro: "Stories from the people who teach yoga, movement, meditation and wellbeing for a living. How they found their practice, how they started teaching, and what a normal week looks like.",
+    empty: "No instructor stories are published yet."
   },
   {
     slug: "small-businesses",

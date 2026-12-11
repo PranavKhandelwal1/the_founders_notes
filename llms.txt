@@ -46,7 +46,7 @@ The Founders' Notes publishes original editorial content. Please attribute conte
 - About: https://thefoundersnotes.com/about/
 - Build With Us (web design and SEO services): https://thefoundersnotes.com/services/
 - Stories: https://thefoundersnotes.com/stories/
-- Categories: https://thefoundersnotes.com/category/entrepreneurship/ , /category/yoga-wellness/ , /category/small-businesses/ , /category/creatives/ , /category/personal-journeys/
+- Categories: https://thefoundersnotes.com/category/studio-owners/ , /category/instructors/ , /category/small-businesses/ , /category/creatives/ , /category/personal-journeys/
 - Editorial policy: https://thefoundersnotes.com/editorial-policy/
 - Submission guidelines: https://thefoundersnotes.com/submission-guidelines/
 - Sponsored content and commercial relationships: https://thefoundersnotes.com/sponsored-content/
