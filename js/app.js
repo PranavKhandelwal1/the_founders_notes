@@ -403,8 +403,8 @@ msgForm.addEventListener('submit', async e => {
     return;
   }
   const human = captcha.require(msgForm, setNote); if (!human) return;
-  const label = msgBtn.textContent;
-  msgBtn.disabled = true; msgBtn.textContent = 'Sending\u2026'; setNote('', 'Sending your message\u2026');
+  const lab = $('.cb-label', msgBtn) || msgBtn, label = lab.textContent;
+  msgBtn.disabled = true; lab.textContent = 'Sending\u2026'; setNote('', 'Sending your message\u2026');
   try {
     await postForm({ name: n, email: em, business: biz, website_or_instagram: link, enquiry_type: type, message: msg }, subject, em, { captcha: human });
     track('contact_submit', { enquiry_type: type });
@@ -416,7 +416,7 @@ msgForm.addEventListener('submit', async e => {
     setNote('err', 'That did not send directly, so your email app should open with the message ready. If it did not: ' + fallbackLinks(subject, body) + reasonNote(err));
   } finally {
     captcha.reset(msgForm);
-    msgBtn.disabled = false; msgBtn.textContent = label;
+    msgBtn.disabled = false; lab.textContent = label;
   }
 });
 
@@ -596,3 +596,14 @@ renderStatic();
 initFeatures();
 applyConfig(); // second pass for elements created by renderStatic
 route();
+
+
+// Form submit buttons: play the hover animation on touch screens too (when scrolled into view, and on tap)
+(() => {
+  if (!matchMedia('(hover: none)').matches) return;
+  $$('.msg-submit').forEach(b => {
+    let t; const play = () => { b.classList.add('is-playing'); clearTimeout(t); t = setTimeout(() => b.classList.remove('is-playing'), 2800); };
+    b.addEventListener('pointerdown', play);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) play(); }), { threshold: .9 }).observe(b);
+  });
+})();

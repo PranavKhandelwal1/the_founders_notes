@@ -185,6 +185,33 @@
     update();
   });
 
+  /* ---------- Service buttons on touch screens: no hover, so play the animation when the button comes into view or is tapped ---------- */
+  (function () {
+    var touch = window.matchMedia('(hover: none)');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var btns = [].slice.call(document.querySelectorAll('.pricing-section .price-card .btn'));
+    if (!btns.length) return;
+    var play = function (b) {
+      if (b.classList.contains('is-playing')) return;
+      b.classList.add('is-playing');
+      setTimeout(function () { b.classList.remove('is-playing'); }, 2800);
+    };
+    btns.forEach(function (b) {
+      b.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch' && !calm.matches) play(b); });
+    });
+    if (!('IntersectionObserver' in window)) return;
+    var seen = new WeakSet();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) { seen.delete(en.target); return; }
+        if (!touch.matches || calm.matches || seen.has(en.target)) return;
+        seen.add(en.target);
+        setTimeout(function () { play(en.target); }, 350);
+      });
+    }, { threshold: 0.9 });
+    btns.forEach(function (b) { io.observe(b); });
+  })();
+
   /* ---------- Enquiry form ---------- */
   /* One key only: a robot-check token works once. The second inbox gets its copy by Gmail forwarding. */
   var KEY = '3a93115a-ec37-492c-98a8-a885f6e8da09';

@@ -155,3 +155,10 @@ html[data-theme="dark"] .ad-form .field input:-webkit-autofill, html[data-theme=
   .eq-pane:not([hidden]) { animation: none; }
   .ad-aud-item:hover .ad-aud-fig img, .ad-way:hover { transform: none; }
 }
+
+/* ---- Shared form frame (matches the main-site forms) ---- */
+.ad-form.eq { --frame: #BFE0D2; --frame-ink: #0C0F14; background: var(--frame) !important; border: 0 !important; border-radius: 28px !important; padding: clamp(10px, 1.2vw, 14px) !important; gap: 0 !important; box-shadow: 0 30px 70px -40px rgba(12,15,20,.35) }
+html[data-theme="dark"] .ad-form.eq { --frame: #8FC9B8 }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .ad-form.eq { --frame: #8FC9B8 } }
+.ad-form.eq > .frame-title { margin: 0; color: var(--frame-ink); font-size: clamp(1.35rem, 2.2vw, 1.8rem); font-weight: 700; letter-spacing: -.02em; padding: .7rem 1rem 1rem; line-height: 1.2 }
+.ad-form.eq > .msg-card { background: var(--bg); border-radius: 20px; padding: clamp(18px, 2.6vw, 32px); display: grid; gap: 28px }

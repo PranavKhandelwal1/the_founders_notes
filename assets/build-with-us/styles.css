@@ -1621,8 +1621,8 @@ html[data-theme="dark"] .tm3-eyebrow::before,html[data-theme="dark"] .tm3-eyebro
   box-shadow: 0 26px 48px -26px rgba(0,0,0,.85), 0 0 0 1px rgba(214,185,120,.18);
 }
 .svc-group .price-card .btn { transition: background-color 300ms ease, transform 400ms cubic-bezier(.22,1,.36,1); }
-.svc-group .price-card .btn span { display: inline-block; transition: transform 400ms cubic-bezier(.22,1,.36,1); }
-.svc-group .price-card .btn:hover span { transform: translateX(5px); }
+.svc-group .price-card .btn .cb-arrow { display: inline-block; transition: transform 400ms cubic-bezier(.22,1,.36,1); }
+.svc-group .price-card .btn:hover .cb-arrow { transform: translateX(5px); }
 .svc-group .carousel-btn { transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, opacity 350ms ease, transform 400ms cubic-bezier(.22,1,.36,1), box-shadow 400ms ease; }
 .svc-group .carousel-btn svg { transition: transform 400ms cubic-bezier(.22,1,.36,1); }
 .svc-group .carousel-btn--next:hover:not(:disabled) svg { transform: translateX(3px); }
@@ -1632,10 +1632,10 @@ html[data-theme="dark"] .tm3-eyebrow::before,html[data-theme="dark"] .tm3-eyebro
 @media (max-width: 47.99rem) { .svc-cat-count { margin-left: 0; width: 100%; } }
 @media (prefers-reduced-motion: reduce) {
   .svc-group .pricing-grid .price-card,
-  .svc-group .price-card .btn span,
+  .svc-group .price-card .btn .cb-arrow,
   .svc-group .carousel-btn svg { transition: none; }
   .svc-group .pricing-grid .price-card:hover,
-  .svc-group .price-card .btn:hover span,
+  .svc-group .price-card .btn:hover .cb-arrow,
   .svc-group .carousel-btn:hover svg { transform: none; }
 }
 
@@ -1932,3 +1932,99 @@ html:not([data-theme="light"]) .eq .field textarea:-webkit-autofill {
   .nav-links a[href="/advertise/"]:hover { transform: none; }
 }
 
+
+/* ---------- Service cards: header row with price, divider, description, full-width button, checklist ---------- */
+html:root:root .pricing-section .pricing-grid { padding: 6px 2px 26px; margin-inline: -2px; }
+html:root:root .pricing-section .pricing-grid .price-card {
+  gap: 0;
+  padding: clamp(22px, 2.2vw, 28px);
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  box-shadow: 0 16px 16px rgba(0, 0, 0, 0.12), 0 8px 8px rgba(0, 0, 0, 0.12);
+}
+html:root:root .pricing-section .price-card .price-label { margin: 0 0 18px; color: #3f6b52; letter-spacing: 0.14em; font-size: .7rem; }
+html:root:root .price-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 20px; width: 100%; }
+html:root:root .pricing-section .price-card .price-head h3 { flex: 1 1 8.5rem; min-width: 0; margin: 0; color: #111111; font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.12; font-weight: 600; letter-spacing: -0.03em; }
+html:root:root .price-box { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; margin-left: auto; }
+html:root:root .price-from { font-size: .68rem; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; color: #666666; white-space: nowrap; }
+html:root:root .pricing-section .price-card .price-amount { margin: 0; color: #111111; font-size: clamp(2rem, 2.6vw, 2.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+html:root:root .pricing-section .price-card .price-amount span { display: inline; font-size: .8125rem; font-weight: 500; letter-spacing: 0; color: #666666; }
+html:root:root .pricing-section .price-card .price-amount--custom { font-size: clamp(1.35rem, 1.8vw, 1.6rem); letter-spacing: -0.035em; }
+html:root:root .price-divider { width: 100%; height: 1px; margin: 22px 0; border: 0; background: #e4e4e6; }
+html:root:root .pricing-section .price-card .price-description { margin: 0 0 22px; max-width: none; color: #5f5f63; font-size: 1rem; line-height: 1.5; }
+html:root:root .pricing-section .price-card .btn { order: 0; width: 100%; margin: 0 0 26px; justify-content: center; background: #000000; color: #ffffff; box-shadow: none; transition: background-color 200ms var(--ease), transform 200ms var(--ease); }
+html:root:root .pricing-section .price-card .btn:hover { background: #2b2b2b; }
+html:root:root .pricing-section .price-card .check-list { margin: 0; gap: 10px; color: #1c1c1e; }
+html:root:root .pricing-section .price-card .check-list li { align-items: flex-start; gap: 10px; line-height: 1.4; }
+html:root:root .pricing-section .price-card .check-list li::before { color: #3f6b52; flex: none; }
+/* The first card in each group is shown as a dark panel */
+html:root:root .pricing-section .pricing-grid .price-card--featured { background: #181818; color: #ffffff; border-color: #313131; box-shadow: none; }
+html:root:root .pricing-section .pricing-grid .price-card--featured:hover { border-color: #8fc9b8; box-shadow: none; }
+html:root:root .pricing-section .price-card--featured .price-label { color: #8fc9b8; }
+html:root:root .pricing-section .price-card--featured .price-head h3, html:root:root .pricing-section .price-card--featured .price-amount { color: #ffffff; }
+html:root:root .pricing-section .price-card--featured .price-from, html:root:root .pricing-section .price-card--featured .price-amount span { color: #a3a3a3; }
+html:root:root .pricing-section .price-card--featured .price-divider { background: #313131; }
+html:root:root .pricing-section .price-card--featured .price-description { color: #b5b5b5; }
+html:root:root .pricing-section .price-card--featured .btn { background: #ffffff; color: #000000; }
+html:root:root .pricing-section .price-card--featured .btn:hover { background: #e6e6e6; }
+html:root:root .pricing-section .price-card--featured .check-list { color: #e5e5e5; }
+html:root:root .pricing-section .price-card--featured .check-list li::before { color: #8fc9b8; }
+/* Arrows sit beside the dots under the cards, so they never cover card content */
+.svc-group .carousel-btn { top: auto; bottom: -44px; transform: none; width: 40px; height: 40px; }
+.svc-group .carousel-btn:active:not(:disabled) { transform: scale(0.95); }
+.svc-group .carousel-btn--prev { left: 0; }
+.svc-group .carousel-btn--next { right: 0; }
+.svc-group .carousel-btn:disabled { opacity: .35; visibility: visible; }
+.svc-group .carousel-dots { height: 44px; margin-top: 0; align-items: center; }
+html:root:root .pricing-section .carousel-btn { box-shadow: none; background: #ffffff; border-color: #ffffff; color: #000000; }
+html:root:root .pricing-section .carousel-btn:disabled { opacity: .35; }
+@media (max-width: 47.99rem) {
+  .svc-group .carousel-btn { display: none; }
+  .svc-group .pricing-grid { scroll-padding-inline: 0; }
+  html:root:root .pricing-section .pricing-grid .price-card { flex-basis: min(84%, 340px); padding: 22px 20px; }
+  html:root:root .pricing-section .price-card .price-head h3 { flex-basis: 100%; }
+  .price-box { align-items: flex-start; text-align: left; margin-left: 0; }
+}
+/* When every card already fits, there is nothing to scroll, so the arrows are hidden */
+.svc-group .carousel:has(.carousel-btn--prev:disabled):has(.carousel-btn--next:disabled) .carousel-btn { display: none; }
+
+/* ---------- Button hover animation: label slides away, two circles spin in, then "LET'S TALK!" appears ---------- */
+.pricing-section .price-card .btn { position: relative; overflow: hidden; --cb-a-bg: #ffffff; --cb-a-fg: #000000; --cb-y-bg: #8fc9b8; --cb-y-fg: #0b1f17; }
+.pricing-section .price-card--featured .btn { --cb-a-bg: #000000; --cb-a-fg: #ffffff; }
+.cb-text { display: inline-flex; align-items: center; gap: 8px; transition: transform 700ms cubic-bezier(.34, 1.3, .64, 1), opacity 300ms ease; }
+.cb-ov { position: absolute; inset: 0; pointer-events: none; }
+.cb-circle { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; display: grid; place-items: center; border-radius: 50%; font: 700 .6rem/1 var(--font-body, system-ui, sans-serif); letter-spacing: .02em; opacity: 0; filter: blur(5px); transform: translateX(var(--x0)) rotate(var(--r0)); transition: transform 700ms cubic-bezier(.34, 1.4, .64, 1), opacity 300ms ease, filter 300ms ease; }
+.cb-circle img { display: block; width: auto; height: 19px; }
+.cb-fn { --x0: -98px; --r0: -180deg; background: var(--cb-a-bg); color: var(--cb-a-fg); }
+.cb-you { --x0: 98px; --r0: 180deg; background: var(--cb-y-bg); color: var(--cb-y-fg); }
+.cb-plus { position: absolute; left: 50%; top: 50%; font-size: 1.15rem; line-height: 1; font-weight: 600; opacity: 0; transform: translate(-50%, -50%) translateY(16px); transition: transform 500ms cubic-bezier(.34, 1.3, .64, 1), opacity 300ms ease; }
+.cb-hover { position: absolute; left: 50%; top: 50%; display: flex; white-space: nowrap; transform: translate(-6px, -50%); font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.cb-hover > span { opacity: 0; }
+@keyframes cb-fn-settle { to { transform: translateX(-55px) rotate(0deg); } }
+@keyframes cb-you-settle { to { transform: translateX(-31px) rotate(0deg); } }
+@keyframes cb-plus-out { to { opacity: 0; transform: translate(-50%, -50%) translateX(-36px); } }
+@keyframes cb-word { from { opacity: 0; transform: translateX(-20px); filter: blur(2px); } to { opacity: 1; transform: none; filter: blur(0); } }
+/* plays on hover (desktop) and, on touch screens, when the button scrolls into view or is tapped */
+  .pricing-section .price-card .btn:hover, .pricing-section .price-card .btn.is-playing { transform: scale(1.03); }
+  .pricing-section .price-card .btn:hover .cb-text, .pricing-section .price-card .btn.is-playing .cb-text { transform: translateY(-3rem); opacity: 0; }
+  .pricing-section .price-card .btn:hover .cb-circle, .pricing-section .price-card .btn.is-playing .cb-circle { opacity: 1; filter: blur(0); }
+  .pricing-section .price-card .btn:hover .cb-fn, .pricing-section .price-card .btn.is-playing .cb-fn { transform: translateX(-27px) rotate(0deg); animation: cb-fn-settle 600ms 500ms cubic-bezier(.22, 1, .36, 1) forwards; }
+  .pricing-section .price-card .btn:hover .cb-you, .pricing-section .price-card .btn.is-playing .cb-you { transform: translateX(27px) rotate(0deg); animation: cb-you-settle 600ms 500ms cubic-bezier(.22, 1, .36, 1) forwards; }
+  .pricing-section .price-card .btn:hover .cb-plus, .pricing-section .price-card .btn.is-playing .cb-plus { opacity: 1; transform: translate(-50%, -50%); animation: cb-plus-out 400ms 500ms ease forwards; }
+  .pricing-section .price-card .btn:hover .cb-hover > span, .pricing-section .price-card .btn.is-playing .cb-hover > span { animation: cb-word 500ms cubic-bezier(0, 0, 0, 1) both; }
+  .pricing-section .price-card .btn:hover .cb-hover > span:nth-child(1), .pricing-section .price-card .btn.is-playing .cb-hover > span:nth-child(1) { animation-delay: 600ms; }
+  .pricing-section .price-card .btn:hover .cb-hover > span:nth-child(2), .pricing-section .price-card .btn.is-playing .cb-hover > span:nth-child(2) { animation-delay: 700ms; }
+@media (prefers-reduced-motion: reduce) {
+  .cb-ov { display: none; }
+  .pricing-section .price-card .btn:hover, .pricing-section .price-card .btn.is-playing { transform: none; }
+  .pricing-section .price-card .btn:hover .cb-text, .pricing-section .price-card .btn.is-playing .cb-text { transform: none; opacity: 1; }
+}
+
+/* ---- Shared form frame (matches the main-site forms) ---- */
+.enquire-form.eq { --frame: #BFE0D2; --frame-ink: #0C0F14; background: var(--frame) !important; border: 0 !important; border-radius: 28px !important; padding: clamp(10px, 1.2vw, 14px) !important; gap: 0 !important; box-shadow: 0 30px 70px -40px rgba(12,15,20,.35) }
+html[data-theme="dark"] .enquire-form.eq { --frame: #8FC9B8 }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .enquire-form.eq { --frame: #8FC9B8 } }
+.enquire-form.eq > .frame-title { margin: 0; color: var(--frame-ink); font-size: clamp(1.35rem, 2.2vw, 1.8rem); font-weight: 700; letter-spacing: -.02em; padding: .7rem 1rem 1rem; line-height: 1.2 }
+.enquire-form.eq > .msg-card { background: var(--paper); border-radius: 20px; padding: clamp(18px, 2.6vw, 32px); display: grid; gap: 28px }
