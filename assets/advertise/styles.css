@@ -162,3 +162,10 @@ html[data-theme="dark"] .ad-form.eq { --frame: #8FC9B8 }
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .ad-form.eq { --frame: #8FC9B8 } }
 .ad-form.eq > .frame-title { margin: 0; color: var(--frame-ink); font-size: clamp(1.35rem, 2.2vw, 1.8rem); font-weight: 700; letter-spacing: -.02em; padding: .7rem 1rem 1rem; line-height: 1.2 }
 .ad-form.eq > .msg-card { background: var(--bg); border-radius: 20px; padding: clamp(18px, 2.6vw, 32px); display: grid; gap: 28px }
+
+/* Simplified page: shorter hero on phones, tighter sections */
+@media (max-width: 55.99rem) {
+  .ad-hero-fig { display: none; }
+  .ad-sec { padding-block: clamp(44px, 10vw, 64px); }
+  .ad-ways-grid { gap: 14px; }
+}
