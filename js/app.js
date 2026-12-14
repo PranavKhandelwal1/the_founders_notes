@@ -487,9 +487,17 @@ function renderStatic() {
 }
 function renderProof() {
   const el = $('#proof'); if (!el) return;
+  if (typeof FOUNDER_VOICES !== 'undefined' && FOUNDER_VOICES.length) {
+    el.classList.add('proof--fvoices');
+    el.innerHTML = `<p class="proof-label mono">From our featured founders</p>
+      <ul class="fvoices" tabindex="0" role="region" aria-label="Feedback from featured founders">${FOUNDER_VOICES.map(t => `<li class="fvoice"><blockquote><p>${esc(t.quote)}</p></blockquote>
+        <div class="fvoice-by">${t.image ? `<img src="${esc(t.image)}" alt="${esc(t.name)}, founder of ${esc(t.business)}" width="${t.imageWidth || 56}" height="${t.imageHeight || 56}" loading="lazy" decoding="async">` : ''}
+          <p><strong>${esc(t.name)}</strong><span>${esc(t.business)} &middot; ${esc(t.role)}</span>${t.story ? `<a href="${esc(t.story)}">Read the story</a>` : ''}</p></div></li>`).join('')}</ul>`;
+    return;
+  }
   const pick = STORIES.find(s => !s.sample && s.pullQuote);   // STORIES is already sorted newest first
   if (!pick) { el.hidden = true; return; }
-  el.innerHTML = `<figure style="margin:0"><blockquote><p>${esc('“' + pick.pullQuote + '”')}</p><cite>${esc(pick.owner)}, ${esc(pick.business)} &middot; <a href="${esc(storyUrl(pick))}">Read the story</a></cite></blockquote></figure>`;
+  el.innerHTML = `<figure style="margin:0"><blockquote><p>${esc('\u201C' + pick.pullQuote + '\u201D')}</p><cite>${esc(pick.owner)}, ${esc(pick.business)} &middot; <a href="${esc(storyUrl(pick))}">Read the story</a></cite></blockquote></figure>`;
 }
 function applyConfig() {
   $$('[data-reply-time]').forEach(e => { e.textContent = CONFIG.replyTime || 'within a few days'; });
