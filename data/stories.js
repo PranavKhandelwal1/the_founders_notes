@@ -726,7 +726,78 @@ const STORIES = [
     ],
     pullQuote: "Believe in yourself and don't wait until you feel completely ready, because you probably never will.",
     pullAfter: 4
-  }
+  },
+   
+{
+  id: "20",
+  published: "2026-12-13",
+  image: "images/vasilina-britikova.jpg",
+  imageAlt: "Vasilina Britikova, founder of VSYOGAFLOW yoga studio in Portland, Oregon",
+  tags: [
+    "Yoga",
+    "Yoga Studio",
+    "Wellness Entrepreneurs",
+    "Women's Wellness",
+    "Founder Stories"
+  ],
+  category: "Studio Owners",
+  sample: false,
+  headline: "From Finding My Spark to Building a Yoga Community: My Story",
+  summary: "I once found myself working two jobs, studying at university and living paycheck to paycheck in St. Petersburg. During a difficult period in my life, I discovered yoga in Thailand. What began as a personal practice gradually became my life's work. Today, I am the founder of VSYOGAFLOW, a community-focused yoga studio in Portland, Oregon, where I share yoga, breathwork, sound healing and a space for people to reconnect with themselves.",
+  business: "VSYOGAFLOW",
+  owner: "Vasilina Britikova",
+  location: "Portland, Oregon, USA",
+  founded: "September 2026",
+  offers: "Yoga classes, slow flow, breathwork, sound baths, yoga nidra, prenatal yoga, Mom and Me classes, private sessions, corporate wellness and retreats",
+  instagram: "@vsyogaflow",
+  website: "https://vsyogaflow.com",
+  email: "vsyogaflow@gmail.com",
+  readTime: "8 min read",
+  initials: "VB",
+  seo: {
+    title: "Vasilina Britikova: The Founder of VSYOGAFLOW Yoga Studio",
+    description: "Discover how I turned my personal yoga journey into VSYOGAFLOW, a community-focused yoga studio in Portland, Oregon.",
+    slug: "vasilina-britikova-vsyogaflow-yoga-studio",
+    focusKeyword: "VSYOGAFLOW",
+    secondaryKeywords: [
+      "Vasilina Britikova",
+      "yoga studio Portland Oregon",
+      "Portland yoga classes",
+      "prenatal yoga Portland",
+      "slow flow yoga",
+      "breathwork and sound healing",
+      "community yoga studio",
+      "Russian-speaking yoga classes Portland"
+    ]
+  },
+  body: [
+    "There was a time when I felt I had nothing left to give. I was working two jobs, studying at university and living paycheck to paycheck in St. Petersburg. Somewhere between the responsibilities and the pressure of everyday life, I fell into a deep depression. It felt as though the light had gone out, and I did not know how to bring it back.",
+    "Knowing something needed to change, I travelled to Thailand. I spent time in Buddhist temples, learned to meditate and eventually joined a friend for yoga on the beach. When I returned home, I walked into my first studio class. The experience was overwhelming: I shook and cried on the mat. Something opened that day, and I began to feel a connection with myself that I had been missing. From that moment, I practised every single day, even if only for ten minutes.",
+    "The people closest to me noticed the change before I fully recognised it myself. My friends saw my spark returning and asked me to share what I had discovered. I began teaching friends, then friends of friends, simply because I loved sharing the practice. What started informally eventually became something much bigger. I gained professional certifications and gradually turned yoga into the work I wanted to dedicate my life to.",
+    "My training took me across different countries and disciplines. I studied anatomy at university and completed a 420-hour certification in Europe, alongside training in breathwork and sound healing. After moving to the United States, I continued my education through 200-hour, multiple 50-hour and 500-hour trainings, accumulating more than 1,000 hours of training in total. Along the way, I lived in South Africa, travelled to more than 30 countries and taught free classes on beaches and in parks, as well as in New York studios and through private sessions.",
+    "I originally came to the United States to celebrate my birthday and eventually decided to stay. When I later moved to Portland to be with my partner, I started building my teaching community all over again. I connected with local studios, worked with private clients, taught corporate events and organised retreats. Each new place meant meeting people, building relationships and finding ways to share the practice.",
+    "The idea for my own studio came from one quiet realisation: if not now, never. I had spent years developing my practice, teaching in different environments and discovering the kind of experience I wanted to create. I finally decided it was time to build something of my own.",
+    "In September 2026, I opened VSYOGAFLOW on the third floor of a building on NW Glisan Street in Northwest Portland. I started with almost no budget and a great deal of faith in what I was building. The first few months meant taking on almost everything myself: teaching classes, marketing the studio, managing schedules, building the website and booking system, and finding opportunities to meet people in the neighbourhood.",
+    "Rather than relying on one big launch, I focused on building genuine connections with the local community. Open houses, community events, small classes and personal recommendations helped introduce people to the studio. Students began telling others about their experiences, and the community gradually grew. In one recent month, we welcomed around 75 first-time students.",
+    "Today, VSYOGAFLOW has a team of six teachers, more than 30 classes each week, a five-star Google rating, private sessions, corporate wellness offerings and retreats. What surprised me most was how quickly the studio became more than a place to practise yoga. Within months, the business expanded into the rest of the third floor, opening up possibilities for an even bigger community space.",
+    "The next stage of my vision includes treatment rooms for massage and Reiki, a dedicated room for mothers, a nourishment bar and a gathering space where people can connect beyond their classes. For me, the studio is not simply about adding more services. It is about creating an environment where people can find different ways to care for themselves and feel part of something welcoming.",
+    "The people who come to VSYOGAFLOW are mostly women. Some are professionals carrying more stress than they let others see. Others are mothers and mothers-to-be attending prenatal yoga or Mom and Me classes. We also welcome Russian-speaking students who appreciate being able to practise in their own language. Many students arrive for one class and end up staying. Our classes are intentionally small, with space for no more than twelve mats. This allows me and the other teachers to get to know students by name and understand how their bodies are feeling on any given day. Over time, I see people arriving a little calmer and leaving a little lighter. That sense of connection is the yoga family I hoped to build.",
+    "At VSYOGAFLOW, the focus is not on performance. I want students to practise in a way that supports their nervous systems rather than feeling pressured to keep up with fast or demanding classes. Our schedule includes slow flow, breathwork, sound baths, yoga nidra, prenatal yoga and classes where mothers can practise alongside their little ones.",
+    "Behind the welcoming and gentle atmosphere is a foundation of extensive training. I bring more than 1,000 hours of education and practice across anatomy, breathwork and sound healing into my teaching. I teach in both English and Russian, making the studio accessible to students who feel more comfortable practising in either language.",
+    "Community is also an important part of the studio's identity. Every Saturday, we host a Community Flow class on a pay-what-feels-right basis, with half of the proceeds going to a local nonprofit. Beyond Portland, I also organise retreats in places including Maui, Mt. Hood, Sedona and Ojai, giving students opportunities to take their practice beyond the studio walls.",
+    "When I think about the moments that make me proudest, I do not point to business figures or milestones. My favourite moments happen quietly on the mat. I watch students arrive feeling tense or disconnected and, over several weeks, begin to change. They build physical strength, become more confident in their bodies and gradually develop greater trust in themselves. Their breathing slows, their shoulders relax and experiences that once felt heavy begin to soften.",
+    "Every time I witness that change, I remember my own first class: shaking and crying on the mat. That experience remains at the heart of why VSYOGAFLOW exists. The practice that helped me through one of the darkest periods of my life is now something I get to share with others.",
+    "Building a studio, however, has not been without its challenges. Money is one of the biggest pressures. Starting with almost no budget meant that every decision carried weight, from paying rent and buying equipment to compensating teachers fairly while keeping classes accessible. As a new founder, I also find myself wearing many different hats, managing teaching, marketing, bookkeeping, scheduling and cleaning alongside the wider responsibilities of running the business.",
+    "There is also the personal challenge of building something from scratch in a new country, far away from family. It can be demanding to create a business and a sense of belonging at the same time. What keeps me moving forward is the same practice that helped me rediscover myself years ago: showing up for my daily yoga practice and seeing students continue to show up for theirs.",
+    "For anyone thinking about starting a business, I encourage dreaming big but not stopping at the dream. I believe in developing a clear strategy, creating a step-by-step plan, understanding the numbers from the beginning and taking the next step even when everything does not feel perfectly ready.",
+    "I also believe it is important to protect the reason you started. Running a business can demand so much time and energy that it becomes easy to lose touch with the thing that inspired you in the first place. For me, keeping my own practice alive is essential. It helps me stay connected to the purpose behind my work and to the energy I want to share with others.",
+    "VSYOGAFLOW began with a personal experience that changed the direction of my life. From my first emotional yoga class in St. Petersburg to teaching across countries and eventually opening my own studio in Portland, my journey has been shaped by the belief that even a small daily practice can make a difference.",
+    "My mission is simple: yoga gave me back my spark when I had none, and I want to pass it on. I believe that even one small spark, like a piece of glitter, can be enough for someone to begin feeling a change. Through VSYOGAFLOW, I am creating a space where people can slow down, reconnect and discover that spark for themselves."
+  ],
+  pullQuote: "Yoga gave me back my spark when I had none, and I want to pass it on.",
+  pullAfter: 16
+}
+
 ];
 
 /* Newest story first, automatically.
