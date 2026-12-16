@@ -816,7 +816,7 @@ const STORIES = [
   summary: "As a mum and entrepreneur, I know how easy it is for women to put themselves last. I created Pink Pilates to give women a space where they can prioritise themselves, feel welcome and build meaningful connections. What began as an idea combining Reformer Pilates, femininity, music and a love of pink has grown into two studios, an incredible community and plans for a third location.",
   business: "Pink Pilates",
   owner: "Tammy Gregory",
-  location: "London, UK",
+  location: "London, United Kingdom",
   offers: "Reformer Pilates, women-only classes, Mommy & Munchkins sessions, teenage classes, Pilates After Dark, private celebrations and social community events",
   instagram: "@Pinkpilatesx",
   website: "https://pinkpilates.co.uk/",
