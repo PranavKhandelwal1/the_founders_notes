@@ -810,7 +810,7 @@ const STORIES = [
     "Women Entrepreneurs",
     "Fitness Business"
   ],
-  category: "Founder Stories",
+  category: "Studio Owners",
   sample: false,
   headline: "Tammy Gregory: Building Pink Pilates into a Community for Women",
   summary: "As a mum and entrepreneur, I know how easy it is for women to put themselves last. I created Pink Pilates to give women a space where they can prioritise themselves, feel welcome and build meaningful connections. What began as an idea combining Reformer Pilates, femininity, music and a love of pink has grown into two studios, an incredible community and plans for a third location.",
