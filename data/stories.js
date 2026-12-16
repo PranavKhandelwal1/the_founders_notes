@@ -796,7 +796,72 @@ const STORIES = [
   ],
   pullQuote: "Yoga gave me back my spark when I had none, and I want to pass it on.",
   pullAfter: 16
+},
+
+{
+  id: "21",
+  published: "2026-12-16",
+  image: "images/tammy-gregory.jpeg",
+  imageAlt: "Tammy Gregory, founder of Pink Pilates",
+  tags: [
+    "Pilates",
+    "Reformer Pilates",
+    "Women's Wellness",
+    "Women Entrepreneurs",
+    "Fitness Business"
+  ],
+  category: "Founder Stories",
+  sample: false,
+  headline: "Tammy Gregory: Building Pink Pilates into a Community for Women",
+  summary: "As a mum and entrepreneur, I know how easy it is for women to put themselves last. I created Pink Pilates to give women a space where they can prioritise themselves, feel welcome and build meaningful connections. What began as an idea combining Reformer Pilates, femininity, music and a love of pink has grown into two studios, an incredible community and plans for a third location.",
+  business: "Pink Pilates",
+  owner: "Tammy Gregory",
+  location: "London, UK",
+  offers: "Reformer Pilates, women-only classes, Mommy & Munchkins sessions, teenage classes, Pilates After Dark, private celebrations and social community events",
+  instagram: "@Pinkpilatesx",
+  website: "https://pinkpilates.co.uk/",
+  email: "pinkpilatesx@gmail.com",
+  readTime: "7 min read",
+  initials: "TG",
+  seo: {
+    title: "Tammy Gregory: The Founder of Pink Pilates in London",
+    description: "Meet Tammy Gregory, founder of Pink Pilates, and discover how she built a women-focused Pilates experience and community in London.",
+    slug: "tammy-gregory-pink-pilates-london",
+    focusKeyword: "Pink Pilates",
+    secondaryKeywords: [
+      "Tammy Gregory",
+      "Reformer Pilates London",
+      "women-only Pilates London",
+      "women's fitness community",
+      "Mommy and Munchkins Pilates",
+      "women entrepreneurs",
+      "Pilates studio founder",
+      "women's wellness"
+    ]
+  },
+  body: [
+    "As a mum and entrepreneur, I know how easy it is for women to put themselves last. Between family, work and everything else life throws at us, making time for ourselves can feel like another thing on an already endless to-do list. I wanted to create a space where women could prioritise themselves without feeling intimidated, judged or out of place. I fell in love with the idea of combining Reformer Pilates with everything I love: femininity, music, community and, of course, pink! I wanted women to walk through our doors and immediately feel that they belonged. I also wanted them to know they could bring their children along if they needed to.",
+    "I had eight months to prepare while waiting for the leases, but somehow, I ended up doing the complete opposite of everything I had planned. My first year was full of bad hair days, no sleep, forgetting to eat, losing weight and making far too many mistakes. I was so exhausted that I often made decisions without thinking them through. I built a bad team, then an even worse team, and eventually, I almost got it right! It was chaotic, expensive and exhausting. Somewhere amongst all the madness, we managed to open a second studio and build an incredible community. Would I do it again? Absolutely. Would I do it differently? Almost everything!",
+    "Our clients are women from all walks of life, each with their own story and their own reasons for walking through our doors. I'd like to think that almost every woman who comes into contact with me leaves thinking, “That lady helped me. She genuinely cares.” My workouts are unconventional and tough, but every single one is delivered with love. I absolutely love what I do, and I think that shows.",
+    "My mum and baby classes, in particular, are a testament to change, development and devotion. Watching women rebuild their strength, regain their confidence and rediscover themselves alongside their babies is something incredibly special to be part of. These women are often juggling so much already, and seeing them make the decision to show up for themselves is something I never take for granted.",
+    "I wanted Pink Pilates to be more than somewhere women simply come to exercise. We've created an entire experience around being a woman. From our women-only studios and intimate classes of eight to our Mommy & Munchkins sessions, teenage classes, Pilates After Dark and private celebrations, everything has been designed with women in mind.",
+    "We've also launched The Pink Room, our social community where women can connect, attend events and build friendships outside of fitness. For me, that's just as important as what happens during a workout. The pink aesthetic might get you through the door, but the way we make you feel is what keeps you coming back.",
+    "Opening our second studio in Angel has been a massive achievement for me, and now we have plans to open our third location in January. I came from a council estate in Birmingham with nothing. Sometimes I have to stop and remind myself just how far I've come. When I think about where I started and what we've managed to build, it still feels quite surreal.",
+    "Equally, watching women who initially walked through our doors alone become friends, attend our social events and support one another makes me incredibly proud. Somewhere along the way, an idea in my head became a community that women genuinely feel part of. I never wanted Pink Pilates to be just about fitness, and seeing those friendships develop reminds me why creating that environment mattered so much.",
+    "But some of the moments that mean the most to me happen in our mum and baby classes. Watching mums come in after a sleepless night, babies in tow, saying, “I know I'm going to be even more tired, but I'm doing this for me.” That willpower, that drive and that determination to show up for themselves despite everything else they have going on is something else. There's nothing quite like it.",
+    "What's the hardest part of running a business? Everything! People tell you that running your own business gives you freedom. You see business owners flying off on holiday, working from beaches and living their best lives. Sorry, whereeeeeee is that life? Because nobody's sent me the itinerary!",
+    "Honestly, I'd say the hardest thing is trying to please everyone. I could have 100 amazing reviews and one bad comment will have me reassessing my whole life! I genuinely want to make a difference, so when someone leaves disappointed, I sometimes feel like I've failed them personally. Learning that you can give something your absolute everything and still not get it right for everyone is probably one of my hardest lessons.",
+    "However, I wouldn't change it. Running Pink Pilates has shown me what I'm capable of and made me realise that I can do this. If anything, the challenges have made me want even more. There are always things to improve, decisions to make and new ideas to bring to life, and I think that's part of what keeps me going.",    
+    "My advice to anyone thinking about starting a business is simple: don't be under the illusion that any of this is easy or that you're going to get rich overnight. It's a lie! All the bad things you hear are real. You will suffer, you will lose sleep, you will lose money and you may even lose friends. There will be days when you question your own sanity.",
+    "You have to have the strength, drive and determination to pull yourself through those moments. Be prepared to work harder than you ever have in your life. Everyone wants the lifestyle, but very few people talk about what it actually costs you to get there.",
+    "And even with people standing right next to you, you will still feel alone at times. I think that's something more people should talk about. Building a business can be an incredibly personal journey, and there will be moments when you have to find the strength to keep going even when things feel overwhelming.",
+    "When I look at Pink Pilates today, I see so much more than studios, classes and business milestones. I see women who have found confidence, friendships and a place where they feel comfortable being themselves. I see mums making time for themselves, women supporting one another and a community that has grown beyond anything I first imagined.",   
+    "I started with an idea: to create a space where women could put themselves first without feeling like they had to fit into someone else's idea of fitness. Today, that idea continues to grow. We've opened two studios, built a community and are preparing for the next chapter. There is still so much I want to do, and I'm excited to see where we take it next."
+  ],
+  pullQuote: "The pink aesthetic might get you through the door, but the way we make you feel is what keeps you coming back.",
+  pullAfter: 5
 }
+
 
 ];
 
