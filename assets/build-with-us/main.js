@@ -34,9 +34,12 @@
     };
     themeBtn.addEventListener('click', function () {
       var next = isDark() ? 'light' : 'dark';
-      doc.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) { }
-      paint();
+      var apply = function () {
+        doc.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) { }
+        paint();
+      };
+      if (window.fnThemeSwitch) window.fnThemeSwitch(themeBtn, apply); else apply();
     });
     paint();
   }

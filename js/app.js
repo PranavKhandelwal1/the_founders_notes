@@ -488,11 +488,29 @@ function renderStatic() {
 function renderProof() {
   const el = $('#proof'); if (!el) return;
   if (typeof FOUNDER_VOICES !== 'undefined' && FOUNDER_VOICES.length) {
-    el.classList.add('proof--fvoices');
-    el.innerHTML = `<p class="proof-label mono">From our featured founders</p>
-      <ul class="fvoices" tabindex="0" role="region" aria-label="Feedback from featured founders">${FOUNDER_VOICES.map(t => `<li class="fvoice"><blockquote><p>${esc(t.quote)}</p></blockquote>
-        <div class="fvoice-by">${t.image ? `<img src="${esc(t.image)}" alt="${esc(t.name)}, founder of ${esc(t.business)}" width="${t.imageWidth || 56}" height="${t.imageHeight || 56}" loading="lazy" decoding="async">` : ''}
-          <p><strong>${esc(t.name)}</strong><span>${esc(t.business)} &middot; ${esc(t.role)}</span>${t.story ? `<a href="${esc(t.story)}">Read the story</a>` : ''}</p></div></li>`).join('')}</ul>`;
+    el.classList.add('proof--fv');
+    const n = FOUNDER_VOICES.length;
+    el.innerHTML = `<p class="fv-label"><span>From our featured founders</span></p>
+      <div class="fv-track" tabindex="0" role="region" aria-label="Feedback from featured founders">${FOUNDER_VOICES.map((t, i) => `<article class="fv-card"${n > 1 ? ` aria-label="${i + 1} of ${n}"` : ''}>
+        <figure class="fv-portrait">${t.image ? `<img src="${esc(t.image)}" alt="${esc(t.name)}, founder of ${esc(t.business)}" width="${t.imageWidth || 400}" height="${t.imageHeight || 400}" loading="lazy" decoding="async">` : ''}</figure>
+        <div class="fv-content">
+          <span class="fv-mark" aria-hidden="true">\u201C</span>
+          <blockquote><p>${esc(t.quote)}</p></blockquote>
+          <div class="fv-by">
+            <p><strong>${esc(t.name)}</strong><span>${esc(t.business)}</span><em>${esc(t.role)}</em></p>
+            ${t.story ? `<a class="fv-link" href="${esc(t.story)}">Read the story <span aria-hidden="true">\u2192</span></a>` : ''}
+          </div>
+        </div></article>`).join('')}</div>
+      ${n > 1 ? `<div class="fv-dots" role="group" aria-label="Choose a testimonial">${FOUNDER_VOICES.map((t, i) => `<button type="button" class="fv-dot" aria-label="Show testimonial ${i + 1} of ${n}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div>` : ''}`;
+    const track = $('.fv-track', el), dots = $$('.fv-dot', el);
+    if (dots.length) {
+      const go = i => track.scrollTo({ left: track.children[i].offsetLeft - track.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+      track.addEventListener('scroll', () => {
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        dots.forEach((d, k) => k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+      }, { passive: true });
+    }
     return;
   }
   const pick = STORIES.find(s => !s.sample && s.pullQuote);   // STORIES is already sorted newest first
@@ -530,11 +548,14 @@ function paintToggle() {
   b.setAttribute('aria-label', 'Switch to ' + next + ' mode');
   b.title = 'Switch to ' + next + ' mode';
 }
-$('#themeToggle').addEventListener('click', () => {
+$('#themeToggle').addEventListener('click', e => {
   const next = currentTheme() === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  try { localStorage.setItem('theme', next); } catch (e) { }
-  paintToggle();
+  const apply = () => {
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (err) { }
+    paintToggle();
+  };
+  window.fnThemeSwitch ? window.fnThemeSwitch(e.currentTarget, apply) : apply();
 });
 paintToggle();
 

@@ -169,3 +169,7 @@ html[data-theme="dark"] .ad-form.eq { --frame: #8FC9B8 }
   .ad-sec { padding-block: clamp(44px, 10vw, 64px); }
   .ad-ways-grid { gap: 14px; }
 }
+
+/* Hero is text only (photo removed) */
+.ad-hero-grid.ad-hero-grid { grid-template-columns: minmax(0, 1fr) }
+.ad-hero-copy { max-width: 44rem }

@@ -1,0 +1,40 @@
+/* Editorial polish: restrained refinements on top of the existing design tokens. */
+html { scroll-padding-top: 88px; -webkit-text-size-adjust: 100% }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility }
+::selection { background: color-mix(in srgb, var(--accent) 38%, transparent); color: var(--head) }
+p, li, blockquote { text-wrap: pretty }
+h1, h2 { letter-spacing: -.015em }
+
+/* Navigation: one underline style for every link (same as Build With Us / Advertise) */
+.nav-links a:not(.btn):not(.nav-cta) { position: relative }
+.nav-links a:not(.btn):not(.nav-cta)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; border-radius: 2px; background: currentColor; transform: scaleX(0); transform-origin: left center }
+.nav-links a[aria-current="page"]:not(.btn):not(.nav-cta)::after { transform: scaleX(1) }
+@media (prefers-reduced-motion: no-preference) {
+  .nav-links a:not(.btn):not(.nav-cta) { transition: color .3s ease, transform .3s ease }
+  .nav-links a:not(.btn):not(.nav-cta)::after { transition: transform .4s cubic-bezier(.22, 1, .36, 1) }
+}
+@media (min-width: 861px) {
+  .nav-links a:not(.btn):not(.nav-cta):hover, .nav-links a:not(.btn):not(.nav-cta):focus-visible { color: var(--head); transform: translateY(-1px) }
+  .nav-links a:not(.btn):not(.nav-cta):hover::after, .nav-links a:not(.btn):not(.nav-cta):focus-visible::after { transform: scaleX(1) }
+}
+
+/* Theme toggle */
+.theme-toggle svg { transition: transform .5s cubic-bezier(.2, .7, .2, 1) }
+.theme-toggle:hover svg { transform: rotate(18deg) }
+.theme-toggle:active { transform: scale(.94) }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .btn { transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s cubic-bezier(.2, .7, .2, 1) }
+  .btn-cta:hover, .btn-dark:hover { transform: translateY(-1px) }
+  .btn:active { transform: translateY(0) scale(.985) }
+  .theme-toggle { transition: border-color .25s ease, transform .2s ease }
+
+  .card { transition: border-color .3s ease }
+  .card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)) }
+  .cover img { transition: transform .9s cubic-bezier(.2, .7, .2, 1) }
+  .card:hover .cover img, .lead:hover .cover img { transform: scale(1.035) }
+
+  .f-col a, .f-social a, .card h3 a { transition: color .25s ease, border-color .25s ease }
+}
+@media (hover: none) { .card:hover .cover img, .lead:hover .cover img { transform: none } .btn-cta:hover, .btn-dark:hover { transform: none } }

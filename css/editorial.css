@@ -615,3 +615,6 @@ header .nav-cta-m {
 /* About: 44px tap target on the review proof */
 .tm3-proof { min-height: 44px }
 
+
+/* Get featured intro: single column now that the tick list is gone */
+.gf-intro-grid.gf-intro-grid:not(:has(.hero-checks)) { grid-template-columns: minmax(0, 760px) }
