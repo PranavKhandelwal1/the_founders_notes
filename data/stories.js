@@ -860,9 +860,72 @@ const STORIES = [
   ],
   pullQuote: "The pink aesthetic might get you through the door, but the way we make you feel is what keeps you coming back.",
   pullAfter: 5
+},
+
+{
+  id: "22",
+  published: "2026-12-20",
+  image: "images/tatiana-stollman.jpeg",
+  imageAlt: "Tatiana Stollman, founder of Svastha Yoga Wellness Community Hub in the San Francisco Bay Area",
+  tags: [
+    "Yoga",
+    "Wellness",
+    "Wellness Entrepreneur",
+    "Yoga Studio",
+    "Meditation",
+    "Personal Training",
+    "Community Wellness"
+  ],
+  category: "Studio Owner",
+  sample: false,
+  headline: "Sometimes You Have to Trust the Whisper of the Universe: My Journey to Svastha Yoga Wellness Community Hub",
+  summary: "After more than 15 years working in yoga, personal training, meditation, nutrition and wellness, I never expected to open my own studio. But a question that kept appearing during meditation led me to create Svastha Yoga Wellness Community Hub in the San Francisco Bay Area — a welcoming space built around movement, connection and community.",
+  business: "Svastha Yoga Wellness Community Hub",
+  owner: "Tatiana Stollman",
+  location: "San Francisco Bay Area, California, USA",
+  founded: "September 2024",
+  offers: "Yoga, Pilates, personal training, meditation, red light therapy and wellness room rentals",
+  website: "https://www.svasthayogahub.com/",
+  readTime: "7 min read",
+  initials: "TS",
+  seo: {
+    title: "Tatiana Stollman: Founder of Svastha Yoga Wellness Community Hub",
+    description: "Meet Tatiana Stollman, the wellness professional behind Svastha Yoga Wellness Community Hub in the San Francisco Bay Area. Discover how meditation inspired her to open a welcoming space for yoga, wellness and community.",
+    slug: "tatiana-stollman-svastha-yoga-wellness-community-hub",
+    focusKeyword: "Svastha Yoga Wellness Community Hub",
+    secondaryKeywords: [
+      "Tatiana Stollman",
+      "San Francisco Bay Area yoga studio",
+      "wellness community hub",
+      "yoga and Pilates studio",
+      "meditation and wellness",
+      "wellness entrepreneur",
+      "personal training Bay Area",
+      "holistic wellness professionals"
+    ]
+  },
+  body: [
+    "Sometimes you have to trust the whisper of the universe. My journey to opening Svastha Yoga Wellness Community Hub in the San Francisco Bay Area is living proof of that. For a long time, people would ask me when I was going to open my own space. I was already busy with plenty of work, happy with how things were going and enjoying the way I had built my wellness practice. So, whenever the question came up, I would simply move past it.",
+    "Then, in the spring of 2024, something changed. During meditation, a question appeared in my mind: What are you doing? It kept coming back, day after day. I couldn't quite understand what it meant, but I decided to stay with the question rather than ignore it. After spending about a month meditating on it, I realised that it was connected to opening my own studio.",
+    "To say I was surprised would be an understatement. Opening a space of my own hadn't been part of my immediate plans. Still, I decided to trust the process and take the first steps. Once I started looking into it, things moved rather quickly. By September 2024, Svastha Yoga Wellness Community Hub had opened its doors.",
+    "I have been working in the wellness field in the San Francisco Bay Area for more than 15 years, with experience across yoga, personal training, weight loss, meditation and nutrition. I am a certified Personal Trainer and Yoga Instructor, hold a Nutrition Specialization, and have studied and practised meditation for over 15 years. Throughout that time, my motivation has remained simple: I enjoy helping people find ways to feel better, become healthier, enjoy life and experience more peace.",
+    "When I began creating the studio, I had a very clear feeling in mind. I wanted people to feel relaxed the moment they walked through the door. I paid attention to the decor, furniture, colours and all the little details because I wanted the environment to feel welcoming rather than intimidating. Beyond the physical space, I wanted people to feel connected and to have access to excellent yoga taught by instructors who genuinely cared.",
+    "Svastha offers several styles of yoga, Pilates and other wellness services, including personal training and red light therapy. I also created two wellness rooms, Chakra and Mandala, which are available for holistic professionals who need a space to offer their services. Practitioners such as massage therapists, Reiki practitioners and acupuncturists can use these rooms to work with their own clients.",
+    "I offer the rooms at a very competitive rate because I understand that not every independent wellness professional wants or needs to take on the expense of an entire studio. Sometimes, all someone needs is a room of their own — a comfortable place where they can welcome clients and build their practice. Supporting those professionals is an important part of what I want the hub to be.",
+    "Community has always been close to my heart. I am originally from Costa Rica and grew up in a big family, so being around people, sharing experiences and creating connections have always felt natural to me. I wanted to bring that same sense of togetherness into the studio. One way I do that is through free monthly potlucks, where people come together simply to hang out, share a meal and enjoy each other's company. They are such a lovely time.",
+    "I also enjoy experimenting with different events and activities. My philosophy is quite straightforward: if we have a space, let's use it. A wellness studio doesn't have to be only a place where people arrive for a class and leave immediately afterwards. It can also be somewhere people meet, talk, discover new interests and feel part of something.",
+    "One of the things I appreciate most about having my own studio is being able to work in an environment that I created with so much intention. I see my own clients there and enjoy chatting with people who come in for yoga. Although I now have instructors teaching most of the classes, I make time in my busy schedule to stop by, say hello and learn everyone's names. Those small interactions matter to me. I want people to feel that they are recognised and welcome.",
+    "My work extends beyond the studio, too. I continue to offer my own wellness services, working with clients both in person and remotely. My approach brings together the different areas I have studied and practised over the years. In yoga, I create sessions that are creative, enjoyable and tailored to the person in front of me. I also make time for an extended savasana at the end of each session, guiding people through a deep, head-to-toe relaxation process.",
+    "In personal training, I work with people on goals such as weight loss, muscle tone, core conditioning, strength and cardiovascular fitness. My areas of specialisation also include women's fitness health, youth exercise, senior fitness, nutrition, and physical prehabilitation and rehabilitation. I believe that training should be varied, purposeful and suited to the individual. Just as importantly, I want the person I am working with to feel comfortable and at ease.",
+    "Nutrition and meditation are also important parts of the work I do. I provide dietary guidance alongside personal training and yoga sessions, as well as more comprehensive nutritional consultations through different packages. Meditation is another practice I encourage people to explore. It doesn't always require a huge commitment to begin experiencing its value. Sometimes, a little practice can go a long way.",
+    "Over the years, people have approached me to talk about opening their own businesses or making a change in their lives. I always encourage them to follow their dreams, but I also believe in taking practical steps. You don't have to figure everything out at once. Start moving towards your goal in small ways, and seek advice when you need it, especially if you don't have a business background. Many towns offer free classes and resources for entrepreneurs, which can be a useful place to begin.",
+    "Fear and doubt are part of taking a big step. I don't think anyone should expect those feelings to disappear completely before they begin. There will always be moments when you question yourself or wonder whether you are making the right decision. My advice is to move past that fear, start making decisions and keep going. Once you begin taking action, things can become clearer, and the rewards can be much bigger than you imagined.",
+    "Today, I run two businesses: Svastha Yoga Wellness Community Hub and my own wellness services. Both allow me to do what I enjoy most — support people's health, create meaningful connections and contribute to a community where wellness is accessible in different ways. Looking back, I am grateful that I listened to that question during meditation instead of brushing it aside like I had done so many times before.",
+    "Sometimes the next chapter doesn't arrive as a perfectly organised plan. Sometimes it begins with a question, a feeling or a quiet voice that keeps asking you to pay attention. For me, that whisper led to a studio, a community and a new way of bringing people together. I am glad I trusted it."
+  ],
+  pullQuote: "Sometimes you have to trust the whisper of the universe.",
+  pullAfter: 2
 }
-
-
 ];
 
 /* Newest story first, automatically.
