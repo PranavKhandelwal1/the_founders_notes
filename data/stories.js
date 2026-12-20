@@ -876,7 +876,7 @@ const STORIES = [
     "Personal Training",
     "Community Wellness"
   ],
-  category: "Studio Owner",
+  category: "Studio Owners",
   sample: false,
   headline: "Sometimes You Have to Trust the Whisper of the Universe: My Journey to Svastha Yoga Wellness Community Hub",
   summary: "After more than 15 years working in yoga, personal training, meditation, nutrition and wellness, I never expected to open my own studio. But a question that kept appearing during meditation led me to create Svastha Yoga Wellness Community Hub in the San Francisco Bay Area — a welcoming space built around movement, connection and community.",
