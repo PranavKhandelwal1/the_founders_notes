@@ -885,6 +885,7 @@ const STORIES = [
   location: "San Francisco Bay Area, California, USA",
   founded: "September 2024",
   offers: "Yoga, Pilates, personal training, meditation, red light therapy and wellness room rentals",
+  instagram: "@svasthayogahub",
   website: "https://www.svasthayogahub.com/",
   readTime: "7 min read",
   initials: "TS",
