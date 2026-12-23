@@ -1005,7 +1005,7 @@ const STORIES = [
 {
   id: "24",
   published: "2026-12-23",
-  image: "images/mark-whittington.jpg",
+  image: "images/mark-whittington.JPG",
   imageAlt: "Mark Whittington, founder of ZenCork in Byron Bay, Australia",
   tags: [
     "Sustainable Wellness",
@@ -1014,8 +1014,8 @@ const STORIES = [
     "Eco-Friendly Products",
     "Wellness Business",
     "Byron Bay"
-  ],
-  category: "Entrepreneur",
+  ], 
+  category: "Small Businesses",
   sample: false,
   headline: "From Slippery Yoga Mats to Natural Cork: How I Built ZenCork",
   summary: "I started ZenCork because I was tired of slipping on yoga mats and wanted something more natural. What began as a search for a better mat grew into a Byron Bay wellness brand offering natural cork yoga mats, blocks and recovery tools, built around durability, thoughtful choices and ethical manufacturing.",
