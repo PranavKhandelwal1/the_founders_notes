@@ -1000,9 +1000,9 @@ const STORIES = [
 //   ],
 //   pullQuote: "It's not about how good you are at yoga, how flexible you are or what the person next to you is doing. It's about showing up, doing what you can and being supported along the way.",
 //   pullAfter: 18
-// },
+// }
    
-{
+,{
   id: "24",
   published: "2026-12-23",
   image: "images/mark-whittington.jpg",
