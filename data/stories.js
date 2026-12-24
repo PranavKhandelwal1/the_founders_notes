@@ -1015,7 +1015,7 @@ const STORIES = [
     "Wellness Business",
     "Byron Bay"
   ], 
-  category: "Small Businesses",
+  category: "Wellness Entrepreneurs",
   sample: false,
   headline: "From Slippery Yoga Mats to Natural Cork: How I Built ZenCork",
   summary: "I started ZenCork because I was tired of slipping on yoga mats and wanted something more natural. What began as a search for a better mat grew into a Byron Bay wellness brand offering natural cork yoga mats, blocks and recovery tools, built around durability, thoughtful choices and ethical manufacturing.",
