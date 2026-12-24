@@ -54,5 +54,14 @@ const CATEGORIES = [
     description: "Founder stories shaped by a turning point: recovery, a career change, motherhood or a new direction, and how it led to the work the founders do today.",
     intro: "Stories where a turning point led to the work: a recovery, a career change, becoming a parent, or simply a new direction. Told in the founders' own words and approved by them.",
     empty: "No personal journey stories are published yet."
+  },
+  {
+  slug: "wellness-entrepreneurs",
+  name: "Wellness Entrepreneurs",
+  blurb: "Founders building independent businesses in wellness, yoga, fitness and holistic living.",
+  title: "Wellness Entrepreneurs: founder stories",
+  description: "Meet the entrepreneurs building independent businesses across wellness, yoga, fitness and holistic living.",
+  intro: "Stories about the people building businesses around wellbeing. From wellness products and holistic services to yoga, fitness and mindful living, discover the founders behind independent wellness brands.",
+  empty: "No wellness entrepreneur stories are published yet."
   }
 ];
