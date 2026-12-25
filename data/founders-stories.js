@@ -40,6 +40,7 @@ const FOUNDERS = {
     { slug: "independent-retail", name: "Independent Retail", blurb: "Shops and independent sellers." },
     { slug: "small-businesses", name: "Small Businesses", blurb: "Local businesses and the people who keep them going." },
     { slug: "entrepreneurship", name: "Entrepreneurship", blurb: "Journeys into starting and running something of your own." },
+    { slug: "technology-and-web-development", name: "Technology & Web Development", blurb: "Web designers, developers and digital agencies." },
     { slug: "marketing-and-advertising", name: "Marketing & Advertising", blurb: "Agencies, consultants and independent marketing businesses." }
   ]
 };
@@ -213,6 +214,127 @@ const FOUNDERS_STORIES = [
         url: "https://www.hzpady.com"
       }
     ]
-  }
+  },
+    {
+      id: "f4",
+      published: "2026-12-25",
+      headline: "Cameron Denny: Building Affordable Websites That Help Local Businesses Grow",
+      summary: "After building businesses of his own and working in sales, Cameron Denny relaunched Cairde Designs in 2023 to help home service businesses establish a stronger online presence. Today, he leads a remote team creating affordable websites, local SEO strategies and digital solutions for businesses across the United States.",
+      owner: "Cameron Denny",
+      business: "Cairde Designs",
+      location: "Austin, Texas, United States",
+      image: "images/founders/cameron-denny.jpg",
+      imageAlt: "Cameron Denny, founder of Cairde Designs",
+      website: "https://cairdedesigns.com/",
+      social: {
+        instagram: "https://www.instagram.com/cairdedesigns/",
+        linkedin: ""
+      },
+      email: "info@cairdedesigns.com",
+      tags: [
+        "Entrepreneurship",
+        "Web Design",
+        "Small Business",
+        "Local SEO",
+        "Digital Marketing",
+        "Home Services",
+        "Business Growth"
+      ],
+      category: "Small Businesses",
+      subcategory: "Technology & Web Development",
+      readTime: "6 min read",
+      pullQuote: "You do not need everything figured out before you start. Get comfortable talking to people.",
+      pullAfter: 3,
+      body: [
+        "Before Cairde Designs became my full-time business, I had already experienced what it meant to build something from the ground up. I had run several businesses of my own, including a streetwear clothing brand, a cleaning service and a bike repair shop. Along the way, I built the websites for those businesses myself, learning firsthand how much time and effort goes into managing an online presence.",
+        "Those experiences showed me something that would eventually shape my approach to web design. Business owners often spend hours dealing with websites, SEO and marketing when their time could be better spent doing the work they are actually good at. I also spent years working in sales, where I met hardworking business owners whose websites did not reflect the quality of their services. Many were priced out of professional web design because agencies wanted thousands of dollars upfront.",
+        "That was the reason I relaunched Cairde Designs in 2023. I wanted to make professional websites more accessible, particularly for home service businesses that needed a strong online presence without taking on a large upfront expense. Our approach was simple: offer quality websites through affordable monthly payments and help business owners spend less while achieving more.",
+        "My first paid website project came almost by accident. I was working in window sales when I started a conversation with a man standing beside a freshly wrapped truck. He was starting an appliance repair business in Dallas, and I offered to build him a website. He agreed, and I closed the project for $500. It was a small beginning, but it became the first step towards building Cairde Designs.",
+        "For a long time, I worked on the business during evenings and weekends while maintaining my full-time sales job. I was learning how to run a web design agency as I went, balancing client conversations, website projects and everything else that came with starting a business. Interestingly, I signed my first few clients before Cairde Designs even had a website of its own.",
+        "Today, we primarily work with home service and local service businesses across the United States. Our clients include HVAC, roofing, tree service, remodeling, paving, pool and cleaning companies. Many approach us because their existing websites are outdated or slow and are not generating the consistent enquiries they need.",
+        "What our clients value is having a professional WordPress website, a properly set up Google Business Profile and local SEO that work together to generate leads. We focus on keeping the process straightforward and affordable rather than adding unnecessary services or expensive agency retainers.",
+        "One thing we do differently is make it easier for business owners to picture what their new website could look like before committing. We use AI to create free website mockups featuring photographs of their actual work. This gives owners a clearer idea of how their business could be presented online and what a redesigned website might achieve.",
+        "Our tagline, Spend Less Achieve More, reflects the way we approach our work. We believe local businesses deserve professional digital experiences without having to stretch their budgets just to get started.",
+        "A particularly meaningful milestone came in 2025, when I decided to leave my full-time sales job and commit to Cairde Designs completely. What began with a $500 website has grown into a business supported by a remote team, helping clients across the country. I am proud of the relationships we have built along the way, as well as the opportunity to design websites for nonprofits at no cost.",
+        "Running the business has also taught me that delivering a good website is only part of serving a client well. Early on, I assumed that if a website looked great and everything worked smoothly, clients would naturally be happy. Over time, I realised that people also want to know you are available, listening and supporting them after the work is delivered. That is why we now reach out to every client at least once a week.",
+        "Another lesson was learning not to take everything on myself. In the early days, I handled sales, administration and project management alongside the actual website work. Trying to manage every part of the business became difficult, and looking back, I wish I had brought in help much earlier.",
+        "Building Cairde Designs has shown me that entrepreneurship is not about having every answer from the beginning. It is about learning through experience, listening to customers and improving how you work as the business grows.",
+        "My advice to anyone starting out is that you do not need everything figured out before you begin. Get comfortable talking to people, because even the best service can struggle if nobody knows it exists. And just as importantly, ask for help sooner rather than trying to do everything yourself.",
+        "Today, Cairde Designs continues to help home service and local businesses build a stronger online presence through accessible website design, local SEO and practical digital solutions. For me, the journey is a reminder that a business does not have to start with a huge investment or a perfect plan. Sometimes, it starts with a conversation beside a truck and a willingness to take the first opportunity."
+      ],
+      featuredLinks: [
+        {
+          label: "Cairde Designs",
+          url: "https://cairdedesigns.com/"
+        },
+        {
+          label: "Instagram",
+          url: "https://www.instagram.com/cairdedesigns/"
+        }
+      ]
+    },
+    {
+      id: "f5",
+      published: "2026-12-23",
+      image: "images/founders/mark-whittington.jpg",
+      imageAlt: "Mark Whittington, founder of ZenCork in Byron Bay, Australia",
+      tags: [
+        "Sustainable Wellness",
+        "Cork Yoga Mats",
+        "Yoga Accessories",
+        "Eco-Friendly Products",
+        "Wellness Business",
+        "Byron Bay"
+      ], 
+      category: "Wellness Entrepreneurs",
+      subcategory: "Independent Retail",
+      sample: false,
+      headline: "From Slippery Yoga Mats to Natural Cork: How I Built ZenCork",
+      summary: "I started ZenCork because I was tired of slipping on yoga mats and wanted something more natural. What began as a search for a better mat grew into a Byron Bay wellness brand offering natural cork yoga mats, blocks and recovery tools, built around durability, thoughtful choices and ethical manufacturing.",
+      business: "ZenCork",
+      owner: "Mark Whittington",
+      location: "Byron Bay, Australia",
+      founded: "",
+      offers: "Natural cork yoga mats, yoga blocks and massage balls",
+      instagram: "@zencorkyoga",
+      website: "https://zencorkbyronbay.com",
+      email: "markwhittington29@gmail.com",
+      readTime: "5 min read",
+      initials: "MW",
+      seo: {
+        title: "Mark Whittington: The Founder Behind ZenCork",
+        description: "Meet Mark Whittington, founder of ZenCork in Byron Bay. Discover how frustration with slippery, synthetic yoga mats inspired a natural cork yoga and recovery products business.",
+        slug: "mark-whittington-zencork-byron-bay",
+        focusKeyword: "ZenCork",
+        secondaryKeywords: [
+          "Mark Whittington",
+          "cork yoga mats Australia",
+          "natural cork yoga accessories",
+          "eco-friendly yoga products",
+          "Byron Bay wellness brand",
+          "cork yoga blocks",
+          "cork massage balls",
+          "sustainable yoga equipment"
+        ]
+      },
+      body: [
+        "I started ZenCork for a pretty simple reason: I got tired of slipping on yoga mats, and I was equally tired of using mats that weren't natural. I wanted something different — a mat that felt right to practise on and was made from a material I felt better about choosing. So I set out to make a cork yoga mat. That idea eventually grew into ZenCork, my Byron Bay-based business offering natural cork yoga mats, blocks and recovery tools.",
+        "For me, it has always been about keeping things simple. I love the idea of creating practical wellness products that are kinder to the planet and built to last. I didn't want to make products just for the sake of adding another option to the market. I wanted to offer useful gear that people could genuinely enjoy using in their yoga, Pilates and recovery routines.",
+        "The first year was very much a learning experience. I started with the cork yoga mat, and once I understood that people wanted more, I gradually expanded the range to include cork blocks and massage balls. I learned a lot along the way, particularly about what customers were looking for and how to turn a small product idea into a functioning business.",
+        "At first, I used a third-party warehouse to handle fulfilment. It seemed like a practical way to manage orders, but I soon realised that the shipping costs were eating into my margins. I had to look at the numbers and rethink how I was running things. Eventually, I brought fulfilment in-house and started packing and posting every order myself from home in Byron Bay.",
+        "That change meant more hands-on work, but it gave me greater control over the process. Every order now passes through my hands, and I know exactly what is going out to the customer. It has also taught me to pay close attention to the numbers, especially advertising spend and shipping costs. Those details can make a big difference when you're growing a small product business.",
+        "Most of my regular customers are women in their 40s and 50s from across Australia. They are thoughtful about what they buy and care about choosing products that are natural and made to last. Many are looking for something that supports how their bodies feel, whether they practise yoga, enjoy Pilates or simply want tools to help with recovery after a long day.",
+        "What I want ZenCork to stand for is straightforward: natural cork products that are practical, durable and made with care. I am committed to working with ethical manufacturing and choosing 100% natural products, from the products themselves through to the packaging. I believe these choices matter, and I want them to be part of the business rather than just something I talk about.",
+        "Another thing I do differently is give each order personal attention by packing and posting everything myself. I also want people to have the opportunity to experience the recovery tools in a real setting before deciding whether they are right for them. That is why I am working with local physiotherapists, osteopaths and clinics, so the products can be tried during actual sessions rather than only discovered through an online purchase.",
+        "One of my proudest moments has been getting the full range developed and in stock. Seeing the products come together was a big step, but packing and posting orders from my own place in Byron Bay has been especially rewarding. Each parcel represents someone choosing a natural product over a plastic alternative. Knowing that makes the work feel worthwhile.",
+        "Of course, running ZenCork comes with its challenges. Shipping costs are one of the biggest things I have to manage because they can quickly affect the margins. Bringing fulfilment in-house was one way to address that, but keeping the business financially healthy while continuing to grow remains an ongoing consideration.",
+        "There is also an interesting challenge that comes with making durable products. Because cork lasts so long, customers don't necessarily need to replace their products regularly. That is a good thing, and it is exactly what I want from something built to last, but it also means repeat purchases can be harder to generate. I have to keep thinking about how to grow the business without losing sight of what it stands for.",
+        "Time is another constant challenge. I run ZenCork alongside another job, so fitting everything into the day can be difficult. Between managing orders, keeping an eye on advertising and shipping, developing products and working on the business, there is always something that needs attention. It has taught me to be realistic about my time and careful about where I put my energy.",
+        "If I could give one piece of advice to someone starting a business, it would be to know your numbers early. Understand what each product really costs you, particularly when it comes to shipping and selling. It is easy to focus on the price of making something, but the other costs can have a significant impact on whether the business works.",
+        "I would also say: talk to your customers. Listen to what they need, pay attention to what they ask for and let those conversations help guide what you make next. My own experience of starting with a cork mat and gradually adding blocks and massage balls is a good example of how a business can develop by paying attention to what people actually want.",
+        "ZenCork began with a personal frustration, but it has grown into something I care about building thoughtfully. I want to keep creating natural, long-lasting products, make responsible choices throughout the process and help people bring a little more comfort into their movement and recovery routines. For me, that is what building a business is about: starting with a simple idea, learning as you go and staying true to why you began."
+      ],
+      pullQuote: "Know your numbers early, especially what it really costs to ship and sell each product. And talk to your customers; they will tell you what to make next.",
+      pullAfter: 13
+    }
 ];
-

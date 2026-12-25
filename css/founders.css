@@ -33,3 +33,14 @@
   .fd-filter a { white-space: nowrap }
   .fd-intro-grid { grid-template-columns: 1fr; gap: .8rem }
 }
+
+/* Bottom of the home page: testimonials + categories run edge to edge, no side spacing */
+.fd-bleed { padding-inline: 0; border-top: 1px solid var(--line) }
+.fd-proof { padding-block: clamp(28px, 4vw, 48px) }
+.fd-proof .proof { padding: 0; border: 0 }
+.fd-proof .fv-label { padding-inline: var(--pad) }
+.fd-proof .fv-track, .fd-proof .fv-card { border-radius: 0; border-inline: 0 }
+.fd-bleed .sec-head { padding-inline: var(--pad) }
+.fd-bleed .wrap.fd-pad { max-width: none; padding-inline: 0 }
+.fd-bleed .cat-tiles { border-inline: 0; margin-top: clamp(18px, 3vw, 32px) }
+.fd-bleed .cat-tile { padding-inline: max(1.3rem, var(--pad)) }
