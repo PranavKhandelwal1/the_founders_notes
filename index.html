@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="/css/nav.css">
   <link rel="stylesheet" href="/css/sponsor.css">
   <link rel="stylesheet" href="/css/polish.css">
+  <link rel="stylesheet" href="/css/founders.css">
   <link rel="stylesheet" href="/css/christmas.css">
 </head>
 
@@ -57,7 +58,8 @@
       </a>
       <nav class="nav" aria-label="Primary">
         <div class="nav-links" id="navLinks">
-          <a class="mono" href="/stories/">Stories</a>
+          <a class="mono" href="/stories/">Wellness</a>
+          <a class="mono" href="/founders/">Founders</a>
           <a class="mono" href="/services/">Build With Us</a>
           <a class="mono" href="/advertise/">Advertise</a>
           <a class="mono" href="/contact/">Contact</a>
@@ -129,6 +131,10 @@
         </div>
         <div style="height:clamp(48px,8vw,96px)"></div>
       </section>
+
+      <section class="sec fd-home" id="foundersHome" aria-label="Founders" data-pages="home"></section>
+
+      <section class="fd-page" id="foundersPage" data-pages="founders"><div id="foundersBody"></div></section>
 
       <section class="sec" id="about" data-pages="about">
         <div class="wrap">
@@ -767,7 +773,7 @@
           </div>
         </div>
         <nav class="f-col" aria-label="Stories">
-          <h3>Stories</h3>
+          <h3>Wellness</h3>
           <ul id="footCats"></ul>
         </nav>
         <nav class="f-col" aria-label="For founders">
@@ -781,6 +787,7 @@
         <nav class="f-col" aria-label="Publication">
           <h3>Publication</h3>
           <ul>
+            <li><a href="/founders/">Founders</a></li>
             <li><a href="/editorial-policy/">Editorial policy</a></li>
             <li><a href="/contact/?type=Free%20website%20audit&amp;prefill=I%27d%20like%20a%20free%20website%20audit.%20My%20website%20or%20Instagram%20link%3A%20" data-type="Free website audit" data-prefill="I'd like a free website audit. My website or Instagram link: ">Free website audit</a></li>
             <li><a href="/advertise/">Advertise</a></li>
@@ -820,6 +827,8 @@
   <script src="/js/theme-reveal.js"></script>
   <script src="/js/consent.js" defer></script>
   <script src="/js/features.js"></script>
+  <script src="/data/founders-stories.js"></script>
+  <script src="/js/founders.js"></script>
   <script src="/js/app.js"></script>
   <script src="/js/motion.js" defer></script>
 </body>

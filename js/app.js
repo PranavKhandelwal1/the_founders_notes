@@ -16,9 +16,9 @@ const N = () => document.createElement('div');   // a throw-away element, so cod
 /* ---------- Addresses: every page has its own real URL ---------- */
 const slugify = t => String(t).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const storySlug = s => (s.slug && slugify(s.slug)) || slugify(s.owner) || ('story-' + s.id);
-const storyPath = s => '/stories/' + storySlug(s) + '/';
+const storyPath = s => (s.section === 'founders' ? '/founders/' : '/stories/') + storySlug(s) + '/';   // Founders stories have their own address space
 const asset = p => /^(https?:|\/|data:)/.test(p) ? p : '/' + String(p).replace(/^\.\//, '');
-const PAGES = { home: '/', stories: '/stories/', about: '/about/', 'get-featured': '/get-featured/', 'submit-story': '/submit-story/', services: '/services/', contact: '/contact/', 'editorial-policy': '/editorial-policy/', 'submission-guidelines': '/submission-guidelines/', terms: '/terms/', 'sponsored-content': '/sponsored-content/', 'website-terms': '/website-terms/', 'refund-policy': '/refund-policy/' };
+const PAGES = { home: '/', stories: '/stories/', founders: '/founders/', about: '/about/', 'get-featured': '/get-featured/', 'submit-story': '/submit-story/', services: '/services/', contact: '/contact/', 'editorial-policy': '/editorial-policy/', 'submission-guidelines': '/submission-guidelines/', terms: '/terms/', 'sponsored-content': '/sponsored-content/', 'website-terms': '/website-terms/', 'refund-policy': '/refund-policy/' };
 const tally = pick => { const m = new Map(); STORIES.forEach(s => [].concat(pick(s)).filter(Boolean).forEach(k => m.set(k, (m.get(k) || 0) + 1))); return m; };
 /* A topic or country gets its own page once at least two stories share it */
 const topicNames = () => [...tally(s => Array.isArray(s.tags) ? s.tags : [])].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([k]) => k);
@@ -38,6 +38,7 @@ function parseRoute(path) {
   if (!p.endsWith('/')) p += '/';
   for (const [page, url] of Object.entries(PAGES)) if (url === p) return { page, path: p };
   let m;
+  const fr = typeof parseFounders === 'function' && parseFounders(p); if (fr) return fr;   // /founders/<slug>/ and /founders/category/<slug>/
   if ((m = p.match(/^\/stories\/([^/]+)\/$/))) { const s = STORIES.find(x => storySlug(x) === decodeURIComponent(m[1])); if (s) return { page: 'story', story: s, path: p }; }
   if ((m = p.match(/^\/category\/([^/]+)\/$/))) { const c = CATS.find(x => x.slug === m[1]); if (c) return { page: 'stories', category: c, path: p }; }
   if ((m = p.match(/^\/tag\/([^/]+)\/$/))) { const t = topicNames().find(x => slugify(x) === m[1]); if (t) return { page: 'stories', tag: t, path: p }; }
@@ -45,7 +46,7 @@ function parseRoute(path) {
   return { page: 'home', path: '/', unknown: true };
 }
 /* Every address the build has to create a page for */
-function allRoutes() { return [...Object.values(PAGES), ...CATS.map(categoryPath), ...STORIES.map(storyPath), ...topicNames().map(tagPath), ...placeNames().map(countryPath)]; }
+function allRoutes() { return [...Object.values(PAGES), ...CATS.map(categoryPath), ...STORIES.map(storyPath), ...(typeof foundersRoutes === 'function' ? foundersRoutes() : []), ...topicNames().map(tagPath), ...placeNames().map(countryPath)]; }
 /* Old links such as /#story-2 or /#about still work: they are sent to the new address */
 function legacyRedirect() {
   if (!/^\/(index\.html)?$/.test(location.pathname)) return;
@@ -143,8 +144,8 @@ const tagsOf = s => Array.isArray(s.tags) ? s.tags : [];
 const isLatest = s => (s._orig || s) === STORIES[0];   // STORIES is sorted newest first
 const latestHtml = s => isLatest(s) ? '<span class="latest">Latest</span>' : '';
 /* Each story keeps its number for good: it is the id in data/stories.js. */
-const storyNo = s => 'Story ' + (s._orig || s).id;
-const labelHtml = s => `<p class="label">${latestHtml(s)}<span class="story-no">${storyNo(s)}</span>${catOf(s) ? `<span class="cat-name">${esc(catOf(s).name)}</span>` : tagsOf(s).length ? `<span class="cat-name">${esc(tagsOf(s).slice(0, 2).join(' \u00b7 '))}</span>` : ''}${s.sample ? '<span class="sample">Sample</span>' : ''}</p>`;
+const storyNo = s => s.section === 'founders' ? 'Founders' : 'Story ' + (s._orig || s).id;
+const labelHtml = s => `<p class="label">${latestHtml(s)}<span class="story-no">${storyNo(s)}</span>${s.section === 'founders' && fCatOf(s) ? `<span class="cat-name">${esc(fCatOf(s).name)}</span>` : catOf(s) ? `<span class="cat-name">${esc(catOf(s).name)}</span>` : tagsOf(s).length ? `<span class="cat-name">${esc(tagsOf(s).slice(0, 2).join(' \u00b7 '))}</span>` : ''}${s.sample ? '<span class="sample">Sample</span>' : ''}</p>`;
 const tagsHtml = s => tagsOf(s).length ? `<ul class="tags" aria-label="Tags">${tagsOf(s).map(t => topicLinked().includes(t) ? `<li><a href="${tagPath(t)}">${esc(t)}</a></li>` : `<li>${esc(t)}</li>`).join('')}</ul>` : '';
 
 function cardHtml(s) {
@@ -204,7 +205,7 @@ function renderStories(announce) {
 /* ---------- Story page ---------- */
 function showStory(s, opts = {}) {
   const orig = s._orig || s;
-  const others = STORIES.filter(x => x !== orig);
+  const others = (orig.section === 'founders' ? FLIST : STORIES).filter(x => x !== orig);   // related stories come from the same section
   const shared = x => (x.category && x.category === orig.category ? 3 : 0) + tagsOf(x).filter(t => tagsOf(orig).includes(t)).length * 2 + (countryOf(x) && countryOf(x) === countryOf(orig) ? 1 : 0);
   const more = others.map(x => [x, shared(x)]).sort((a, b) => b[1] - a[1]).map(p => p[0]).slice(0, 3);
   const paras = s.body.map(p => typeof p === 'string' ? `<p>${esc(p)}</p>`
@@ -217,9 +218,9 @@ function showStory(s, opts = {}) {
   const fact = (k, v) => (v == null || NA_VALUE.test(String(v))) ? '' : `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
   ($('#storyView') || N()).innerHTML = `
   <div class="wrap story" style="${catVars(s)}">
-<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/stories/">Stories</a><span aria-hidden="true">/</span>${catOf(s) ? `<a href="${categoryPath(catOf(s))}">${esc(catOf(s).name)}</a><span aria-hidden="true">/</span>` : ''}<span aria-current="page">${esc(s.owner)}</span></nav>
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>${s.section === 'founders' ? `<a href="/founders/">Founders</a><span aria-hidden="true">/</span>${fCatOf(s) ? `<a href="${fCatPath(fCatOf(s))}">${esc(fCatOf(s).name)}</a><span aria-hidden="true">/</span>` : ''}` : `<a href="/stories/">Stories</a><span aria-hidden="true">/</span>`}${s.section !== 'founders' && catOf(s) ? `<a href="${categoryPath(catOf(s))}">${esc(catOf(s).name)}</a><span aria-hidden="true">/</span>` : ''}<span aria-current="page">${esc(s.owner)}</span></nav>
 <header class="story-head">
-  <p class="label">${latestHtml(s)}<span class="story-no">${storyNo(s)}</span>${catOf(s) ? `<a class="cat-name" href="${categoryPath(catOf(s))}">${esc(catOf(s).name)}</a>` : ''}${s.series ? `<span class="cat-name">${esc(s.series)}</span>` : ''}${s.sample ? '<span class="sample">Sample</span>' : ''}</p>
+  <p class="label">${latestHtml(s)}<span class="story-no">${storyNo(s)}</span>${s.section === 'founders' ? (fCatOf(s) ? `<a class="cat-name" href="${fCatPath(fCatOf(s))}">${esc(fCatOf(s).name)}</a>` : '') : catOf(s) ? `<a class="cat-name" href="${categoryPath(catOf(s))}">${esc(catOf(s).name)}</a>` : ''}${s.series ? `<span class="cat-name">${esc(s.series)}</span>` : ''}${s.sample ? '<span class="sample">Sample</span>' : ''}</p>
   <h1 tabindex="-1" id="storyTitle">${esc(s.headline)}</h1>
   <p class="dek">${esc(s.summary)}</p>
   <p class="story-meta"><span>By ${(s.author || CONFIG.owner) === CONFIG.owner ? `<a href="/about/" rel="author">${esc(CONFIG.owner)}</a>` : esc(s.author)}</span>${s.readTime ? `<span>${esc(s.readTime)}</span>` : ''}${s.published ? `<time datetime="${esc(s.published)}">${esc(new Date(s.published + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}</time>` : ''}</p>
@@ -570,7 +571,7 @@ document.addEventListener('click', e => {
 
 /* ---------- Pages: every page is a real address (/about/, /stories/name/ ...) ---------- */
 let curPage = 'home';
-const PAGE_H1 = { stories: 'All founder stories', about: 'About The Founders Notes', 'get-featured': 'Get featured on The Founders Notes', 'submit-story': 'Apply to be featured on The Founders Notes', services: 'Website design and booking systems for independent businesses', contact: 'Contact The Founders Notes', 'editorial-policy': 'Editorial policy', 'submission-guidelines': 'Submission guidelines', terms: 'Terms and conditions', 'sponsored-content': 'Sponsored content and commercial relationships', 'website-terms': 'Website Design & Development Terms', 'refund-policy': 'Refund & Cancellation Policy' };
+const PAGE_H1 = { stories: 'Wellness stories', about: 'About The Founders Notes', 'get-featured': 'Get featured on The Founders Notes', 'submit-story': 'Apply to be featured on The Founders Notes', services: 'Website design and booking systems for independent businesses', contact: 'Contact The Founders Notes', 'editorial-policy': 'Editorial policy', 'submission-guidelines': 'Submission guidelines', terms: 'Terms and conditions', 'sponsored-content': 'Sponsored content and commercial relationships', 'website-terms': 'Website Design & Development Terms', 'refund-policy': 'Refund & Cancellation Policy' };
 const POLICY_PAGES = ['editorial-policy', 'submission-guidelines', 'terms', 'sponsored-content', 'website-terms', 'refund-policy'];
 function showPage(r) {
   const p = r.page; curPage = p; document.body.dataset.page = p;
@@ -583,12 +584,12 @@ function showPage(r) {
     try { on = p !== 'home' && new URL(l.getAttribute('href'), location.href).pathname === PAGES[p]; } catch (_) { }
     if (on) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current');
   });
-  const title = r.category ? r.category.name : r.tag ? r.tag + ' founders' : r.country ? 'Founders in ' + r.country : p === 'stories' ? 'All stories' : 'Latest stories';
+  const title = r.category ? r.category.name : r.tag ? r.tag + ' founders' : r.country ? 'Founders in ' + r.country : p === 'stories' ? 'Wellness stories' : 'Latest stories';
   ($('#storiesTitle') || N()).textContent = title;
   const n = STORIES.filter(s => (!r.tag || tagsOf(s).includes(r.tag)) && (!r.country || countryOf(s) === r.country) && (!r.category || s.category === r.category.name)).length;
   ($('#storiesIntro') || N()).textContent = r.category ? r.category.intro : r.tag ? `${n} ${n === 1 ? 'story' : 'stories'} about ${r.tag.toLowerCase()} founders and teachers.` : r.country ? `${n} ${n === 1 ? 'story' : 'stories'} from independent founders in ${r.country}.` : '';
   let h1 = $('#pageH1');
-  if (p === 'home' || POLICY_PAGES.includes(p)) { if (h1) h1.remove(); }   // home and policy pages show their own visible h1
+  if (p === 'home' || POLICY_PAGES.includes(p) || p === 'founders') { if (h1) h1.remove(); }   // home and policy pages show their own visible h1
   else {
     if (!h1) { h1 = document.createElement('h1'); h1.id = 'pageH1'; h1.className = 'sr-only'; const hv = $('#homeView'); hv.insertBefore(h1, hv.firstChild); }
     h1.textContent = r.category ? r.category.title : r.tag ? r.tag + ' founders: stories and journeys' : r.country ? 'Independent founders in ' + r.country : PAGE_H1[p];
@@ -610,6 +611,7 @@ function route() {
   pageNo = parseInt(new URLSearchParams(location.search).get('page'), 10) || 1;
   renderFilters(); renderStories();
   setPageMeta(r);
+  if (typeof renderFounders === 'function') renderFounders(r);   // Founders page and the home block (js/founders.js)
   // the first pictures are what visitors see first: load them straight away, everything below waits until scrolled to
   $$('main img').filter(i => !i.closest('.pg-off')).slice(0, 3).forEach((i, n) => { i.setAttribute('loading', 'eager'); if (n === 0) i.setAttribute('fetchpriority', 'high'); });
   const pf = new URLSearchParams(location.search).get('prefill'), m = $('#mMsg');

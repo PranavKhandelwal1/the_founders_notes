@@ -28,13 +28,22 @@ const fail = msg => problems.push(msg);
 
 /* ---------- 1. Read the data files ---------- */
 const ctx = vm.createContext({});
-for (const f of ['data/config.js', 'data/content.js', 'data/categories.js', 'data/policies.js', 'data/stories.js']) {
+for (const f of ['data/config.js', 'data/content.js', 'data/categories.js', 'data/policies.js', 'data/stories.js', 'data/founders-stories.js']) {
   try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f }); }
   catch (e) { console.error(`\nCannot read ${f}: ${e.message}\nThis is usually a missing comma, quote or bracket near the place named above.`); process.exit(1); }
 }
 const CONFIG = vm.runInContext('CONFIG', ctx);
 const STORIES = vm.runInContext('STORIES', ctx);
+const FOUNDERS = vm.runInContext('FOUNDERS', ctx), FOUNDERS_STORIES = vm.runInContext('FOUNDERS_STORIES', ctx);
 const CATEGORIES = vm.runInContext('CATEGORIES', ctx);
+/* Founders stories (data/founders-stories.js) need a date, a unique id and one of the Founders categories. */
+for (const s of FOUNDERS_STORIES) {
+  if (!s.published) problems.push(`Founders story "${s.owner}" needs a "published" date.`);
+  if (STORIES.some(x => String(x.id) === String(s.id))) problems.push(`Founders story "${s.owner}" has id "${s.id}", which Stories already uses. Use "f1", "f2"...`);
+  if (!s.subcategory) warnings.push(`Founders story "${s.owner}" has no subcategory, so it is missing from the category pages.`);
+  else if (!FOUNDERS.categories.some(c => c.name === s.subcategory)) problems.push(`Founders story "${s.owner}" has subcategory "${s.subcategory}", which is not one of the names in data/founders-stories.js.`);
+  if (s.category && !CATEGORIES.some(c => c.name === s.category)) problems.push(`Founders story "${s.owner}" has category "${s.category}", which is not one of the names in data/categories.js.`);
+}
 /* Every story needs one of the category names in data/categories.js. A typo here would silently drop the story from its category page. */
 for (const s of STORIES) {
   if (!s.category) warnings.push(`Story "${s.owner}" has no category in data/stories.js, so it will not appear on any category page.`);
@@ -95,7 +104,7 @@ async function render(routePath) {
 
 function finish(dom, routePath) {
   const doc = dom.window.document;
-  const isStory = routePath.startsWith('/stories/') && routePath !== '/stories/';
+  const isStory = (routePath.startsWith('/stories/') && routePath !== '/stories/') || (/^\/founders\/[^/]+\/$/.test(routePath) && !routePath.startsWith('/founders/category/'));
   doc.querySelectorAll('.pg-off, section[hidden], .toast').forEach(e => e.remove());   // other pages' sections are not part of this page
   if (isStory) doc.getElementById('homeView').innerHTML = '';
   return dom.serialize();
@@ -179,7 +188,9 @@ const outFile = routePath => path.join(OUT, routePath === '/' ? 'index.html' : r
   for (const [r, html] of Object.entries(pages)) {
     const m = html.match(/"datePublished":\s*"(\d{4}-\d{2}-\d{2})/);
     if (m && /^\/stories\/.+/.test(r)) { lastmod[r] = m[1]; if (m[1] > newest) newest = m[1]; }
+    if (m && /^\/founders\/.+/.test(r)) lastmod[r] = m[1];
   }
+  const fd = FOUNDERS_STORIES.map(s => s.published).filter(Boolean).sort().pop(); if (fd) lastmod['/founders/'] = fd;   // the Founders page changes when its newest story is published
   if (newest) { lastmod['/'] = newest; lastmod['/stories/'] = newest; }
   for (const c of CATEGORIES) {   // a category page was last changed when its newest story was published
     const d = STORIES.filter(s => s.category === c.name && s.published).map(s => s.published).sort().pop();

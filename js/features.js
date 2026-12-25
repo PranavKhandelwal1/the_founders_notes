@@ -131,7 +131,7 @@ function setStoryMeta(sh) {
   const options = [overlap ? `${s.business}: founder story` : `${s.owner}, founder of ${s.business}`, `${s.owner}: founder story`].map(t => `${t} | ${CONFIG.brand}`);
   const title = options.find(t => t.length <= 62) || options[options.length - 1];
   const description = clip(sh.summary, 160), path = storyPath(s), img = s.image ? absUrl(asset(s.image)) : '';
-  applyMeta({ title, description, path, type: 'article', image: s.image ? asset(s.image) : '', imageAlt: s.imageAlt || '', published: s.published || '', section: s.category || '' });
+  applyMeta({ title, description, path, type: 'article', image: s.image ? asset(s.image) : '', imageAlt: s.imageAlt || '', published: s.published || '', section: (s.section === 'founders' ? 'Founders' : s.category) || '' });
   const words = s.body.reduce((n, p) => n + String(typeof p === 'string' ? p : (p && (p.a || p.caption)) || '').split(/\s+/).filter(Boolean).length, 0);
   const article = {
     '@type': 'Article', headline: clip(sh.headline, 110), description: sh.summary, url: siteBase() + path,
@@ -143,7 +143,7 @@ function setStoryMeta(sh) {
   };
   if (img) article.image = img;
   if (s.published) { article.datePublished = s.published; article.dateModified = s.published; }
-  ldSet('ld-page', { '@context': 'https://schema.org', '@graph': [orgLd(), article, crumbLd([['Home', '/'], ['Stories', '/stories/'], ...(catOf(s) ? [[catOf(s).name, categoryPath(catOf(s))]] : []), [s.owner, path]])] });
+  ldSet('ld-page', { '@context': 'https://schema.org', '@graph': [orgLd(), article, crumbLd(s.section === 'founders' ? [['Home', '/'], ['Founders', '/founders/'], ...(fCatOf(s) ? [[fCatOf(s).name, fCatPath(fCatOf(s))]] : []), [s.owner, path]] : [['Home', '/'], ['Stories', '/stories/'], ...(catOf(s) ? [[catOf(s).name, categoryPath(catOf(s))]] : []), [s.owner, path]])] });
 }
 
 /* ---------- Listen to a story (the browser's own text-to-speech) ---------- */

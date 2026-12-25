@@ -1,0 +1,35 @@
+/* Founders section: its page, and the block on the home page. Flat, thin rules, the site's own tokens. */
+.fd-home { border-top: 1px solid var(--line) }
+.fd-home-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px }
+.fd-home-head h2 { font-family: var(--f-head); font-weight: 500; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.1; color: var(--head); margin: .4rem 0 .7rem; max-width: 22ch }
+.fd-home-text { margin: 0; color: var(--muted); max-width: 52ch; line-height: 1.6 }
+.fd-home-empty { margin-top: clamp(20px, 3vw, 32px); padding: clamp(24px, 4vw, 44px); border: 1px solid var(--line); background: var(--alt) }
+.fd-empty-text { font-family: var(--f-head); font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.35; color: var(--head); max-width: 36ch; margin: 0 }
+.fd-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin: 1.4rem 0 0 }
+
+/* Founders page: reuses the home page's masthead, hero visual, section heads, cards and closing band */
+.fd-mast { padding-bottom: clamp(20px, 3vw, 36px) }
+.fd-mast .crumbs { margin-bottom: clamp(12px, 2vw, 24px) }
+.fd-mast .hero-grid.fd-solo { grid-template-columns: minmax(0, 1fr) }
+.fd-mast .kicker { margin: 0 }
+.fd-visual.fd-n1 { grid-template-columns: 1fr; grid-template-rows: 1fr }
+.fd-visual.fd-n2 { grid-template-rows: 1fr }
+.fd-visual.fd-n2 .hv:first-child { grid-row: auto }
+.fd-filterwrap { padding-bottom: clamp(8px, 2vw, 20px) }
+.fd-filter { display: flex; flex-wrap: wrap; gap: .5rem; border-top: 1px solid var(--line); padding-top: 1rem }
+.fd-filter a { padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 999px; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-decoration: none; background: transparent }
+.fd-filter a small { opacity: .7; margin-left: .3rem }
+.fd-filter a:hover { color: var(--head); border-color: var(--head) }
+.fd-filter a[aria-current="page"] { color: #fff; background: var(--head); border-color: var(--head) }
+#fdStories .lead { margin-bottom: clamp(20px, 3vw, 32px) }
+.fd-empty { padding: clamp(40px, 6vw, 80px) 0; border-bottom: 1px solid var(--line) }
+.fd-about { background: var(--alt); border-top: 1px solid var(--line) }
+.fd-intro-grid { display: grid; grid-template-columns: minmax(150px, 1fr) 3fr; gap: clamp(20px, 4vw, 56px); align-items: start }
+.fd-eyebrow { margin: 0; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .1em; font-size: .78rem }
+.fd-prose p { margin: 0 0 1rem; max-width: 62ch; line-height: 1.7 }
+.fd-prose p:last-child { margin: 0 }
+@media (max-width: 860px) {
+  .fd-filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none }
+  .fd-filter a { white-space: nowrap }
+  .fd-intro-grid { grid-template-columns: 1fr; gap: .8rem }
+}
