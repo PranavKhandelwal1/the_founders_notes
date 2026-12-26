@@ -102,3 +102,23 @@ html { scroll-padding-top: 96px }
   .mobile-menu .m-cta { margin-top: .6rem }
 }
 @media (max-width: 860px) { .mobile-menu li, .mobile-menu .mobile-link { border: 0 !important; box-shadow: none !important } }
+
+/* More glass: clearer see-through, stronger blur, light edge */
+.site-header .bar, .site-header > .nav {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 58%, transparent), color-mix(in srgb, var(--bg) 40%, transparent));
+  -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(1.04); backdrop-filter: blur(26px) saturate(190%) brightness(1.04);
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  box-shadow: 0 1px 0 rgba(255,255,255,.65) inset, 0 -1px 0 rgba(255,255,255,.12) inset, 0 8px 30px -12px rgba(15,20,30,.18)
+}
+:root[data-theme="dark"] .site-header .bar, :root[data-theme="dark"] .site-header > .nav {
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+  border: 1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter: blur(26px) saturate(170%); backdrop-filter: blur(26px) saturate(170%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 8px 30px -12px rgba(0,0,0,.5)
+}
+@media (max-width: 860px) {
+  .site-header.open .nav-links, .mobile-menu {
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%)
+  }
+}

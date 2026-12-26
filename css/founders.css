@@ -20,7 +20,7 @@
 .fd-filter a { padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 999px; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-decoration: none; background: transparent }
 .fd-filter a small { opacity: .7; margin-left: .3rem }
 .fd-filter a:hover { color: var(--head); border-color: var(--head) }
-.fd-filter a[aria-current="page"] { color: #fff; background: var(--head); border-color: var(--head) }
+.fd-filter a[aria-current="page"] { color: var(--bg); background: var(--head); border-color: var(--head) }
 #fdStories .lead { margin-bottom: clamp(20px, 3vw, 32px) }
 .fd-empty { padding: clamp(40px, 6vw, 80px) 0; border-bottom: 1px solid var(--line) }
 .fd-about { background: var(--alt); border-top: 1px solid var(--line) }
