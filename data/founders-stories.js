@@ -395,5 +395,41 @@ const FOUNDERS_STORIES = [
         url: "https://ajbsystems.xyz/"
       }
     ]
-  }
+  },
+{
+  id: "f7",
+  published: "2026-12-29",
+  headline: "Seif Eddine Haddad: Building NotDollar, One Faceless Video at a Time",
+  summary: "How Seif Eddine Haddad turned a personal limitation into NotDollar, a creator platform built around daily faceless videos, multilingual education and free tools.",
+  owner: "Seif Eddine Haddad",
+  business: "NotDollar",
+  location: "Annaba, Algeria",
+  image: "images/founders/sam-pattisapu.jpg",
+  imageAlt: "Seif Eddine Haddad, founder of NotDollar",
+  website: "https://notdollar.cv",
+  social: {
+    tiktok: "https://www.tiktok.com/@notdollar"
+  },
+  email: "seifeddine.coq@gmail.com",
+  tags: ["NotDollar", "Seif Eddine Haddad", "Faceless Video Creation", "Content Creation", "TikTok", "Creator Tools", "Online Education", "Algerian Entrepreneurs"],
+  category: "Small Businesses",
+  subcategory: "Entrepreneurship",
+  readTime: "4 min read",
+  pullQuote: "Start with a format you can repeat every day, even when you are busy. Keep each video short and focused on one clear idea. Do not wait to appear on camera — a faceless format can work if the content is useful and consistent.",
+  pullAfter: 4,
+  body: [
+    "I founded NotDollar in 2025 in Annaba, Algeria, to help creators make faceless videos. I work as a civil servant, and my job does not allow staff to use social media. I wanted to find a way to create content while respecting that restriction, so I developed a faceless format. Eventually, I realised it could become a practical system that other creators could use too.",
+    "In my first year, I published one 42-second faceless video every day on TikTok. That daily practice became the foundation of NotDollar. The account grew to 19,300 followers, and I published more than 800 videos.",
+    "Alongside the daily videos, I created a course available in six languages. It includes eight lessons and five videos, with the first lesson available for free. I also built two free tools for creators: Script Timer and Scene Prompt Builder.",
+    "My audience is mainly made up of people who want to create faceless videos but are unsure where to begin. They return for the daily videos, the course and the free tools. People often tell me that the format feels clear and achievable, and that the daily content helps them stay consistent.",
+    "What makes NotDollar different is that I teach from daily practice rather than theory. I follow the same approach I share with others: one 42-second video a day, designed for people who do not want or cannot appear on camera. The multilingual course and two free tools also help creators plan and structure their videos more efficiently.",
+    "Reaching 19,300 TikTok followers and publishing more than 800 videos was a proud moment for me. It showed me that a faceless format, shared consistently every day, could build a real audience. It also demonstrated that the system I was teaching had worked for me first.",
+    "The biggest challenge is maintaining a daily publishing schedule alongside my full-time civil service job. I have to keep the content faceless and make sure it complies with my workplace's social media rules. Time is limited, so planning each video efficiently is important.",
+    "My advice to anyone starting out is to choose a format that you can repeat consistently, even on busy days. Keep videos short and focused on one clear idea. You do not have to wait until you are comfortable appearing on camera. A faceless format can work when the content is useful and you keep showing up."
+  ],
+  featuredLinks: [
+    { label: "NotDollar", url: "https://notdollar.cv" },
+    { label: "NotDollar on TikTok", url: "https://www.tiktok.com/@notdollar" }
+  ]
+}
 ];
