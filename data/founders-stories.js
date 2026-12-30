@@ -405,7 +405,7 @@ const FOUNDERS_STORIES = [
   owner: "Seif Eddine Haddad",
   business: "NotDollar",
   location: "Annaba, Algeria",
-  image: "images/founders/sam-pattisapu.jpg",
+  image: "images/founders/seif-eddine-haddad.jpg",
   imageAlt: "Seif Eddine Haddad, founder of NotDollar",
   website: "https://notdollar.cv",
   social: {
