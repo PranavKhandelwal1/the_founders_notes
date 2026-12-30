@@ -45,7 +45,8 @@ const FOUNDERS = {
     { slug: "small-businesses", name: "Small Businesses", blurb: "Local businesses and the people who keep them going." },
     { slug: "entrepreneurship", name: "Entrepreneurship", blurb: "Journeys into starting and running something of your own." },
     { slug: "technology-and-web-development", name: "Technology & Web Development", blurb: "Web designers, developers and digital agencies." },
-    { slug: "marketing-and-advertising", name: "Marketing & Advertising", blurb: "Agencies, consultants and independent marketing businesses." }
+    { slug: "marketing-and-advertising", name: "Marketing & Advertising", blurb: "Agencies, consultants and independent marketing businesses." },
+    { slug: "biotechnology-and-healthcare", name: "Biotechnology & Healthcare", blurb: "Biotechnology companies, healthcare innovators and independent businesses improving health and medical science."}
   ]
 };
 
@@ -430,6 +431,59 @@ const FOUNDERS_STORIES = [
   featuredLinks: [
     { label: "NotDollar", url: "https://notdollar.cv" },
     { label: "NotDollar on TikTok", url: "https://www.tiktok.com/@notdollar" }
+  ]
+},
+{
+  id: "f6",
+  slug: "alireza-daneshvar-pioneera-biosciences",
+  headline: "Dr. Alireza Daneshvar: Making Advanced Cell and Gene Therapies More Accessible",
+  summary: "Dr. Alireza Daneshvar is the Founder and CEO of Pioneera Biosciences, a preclinical biotechnology company established in 2024. Based in Vilnius, Lithuania, the company is working to address challenges in cell and gene therapies by designing treatments with the potential to overcome disease resistance. Drawing on his background in pharmacy, public health and research, Daneshvar is focused on bringing scientific progress closer to the patients who need it.",
+  owner: "Dr. Alireza Daneshvar",
+  business: "Pioneera Biosciences",
+  location: "Vilnius, Lithuania",
+  image: "images/founders/alireza-daneshvar.jpg",
+  imageAlt: "Dr. Alireza Daneshvar, Founder and CEO of Pioneera Biosciences",
+  website: "https://www.pioneerabio.com",
+  social: {
+    linkedin: "",
+    instagram: "https://www.instagram.com/pioneerabio/"
+  },
+  email: "hello@pioneerabio.com",
+  tags: [
+    "Entrepreneurship",
+    "Biotechnology",
+    "Healthcare Innovation",
+    "Cell Therapy",
+    "Gene Therapy",
+    "Life Sciences",
+    "Medical Research",
+    "Vilnius Lithuania"
+  ],
+  category: "Entrepreneurship",
+  subcategory: "Biotechnology & Healthcare",
+  readTime: "5 min read",
+  pullQuote: "Start from a problem that bothers you enough that you will still care about it in five years.",
+  pullAfter: 2,
+  body: [
+    "I trained as a pharmacist and went on into public health and research. The longer I stayed in it, the clearer one thing became: the most advanced treatments being developed, cell and gene therapies, were reaching very few people. The science was moving faster than the systems around it. I wanted to build something that closed that distance instead of writing another paper about it, so in 2024 I started Pioneera Biosciences with two co-founders.",
+    "The first year was mostly about building: the science, a very small team, and the relationships that let a young company be taken seriously. We went through accelerator programmes in Europe and the Gulf, which gave us structure and early feedback.",
+    "What surprised me was how much of a deep-science company is trust and paperwork: grants, contracts and partner calls. What worked was keeping the question narrow.",
+    "We are a preclinical biotech company, so we do not have customers in the usual sense. Our work is aimed at the hospitals and research partners who would run the studies, and in the end at patients.",
+    "Cell therapies can work for a while and then stop, because the disease finds a way around them. We try to design for that from the start, instead of fixing it after it happens.",
+    "One moment I am particularly proud of is having our work accepted for posters at the EHA-EBMT CAR T-cell Meeting and EHA ReCon, and being named to Forbes Middle East's 30 Under 30. For a young company, having peers take the science seriously meant a lot, and the Forbes recognition meant the work was seen outside our own field.",
+    "Running a deep-science company comes with challenges. Everything takes longer than it should, and funding is a constant consideration. The hardest part is holding a long view while the day fills with short tasks. In a small ecosystem, you are also often the first person explaining what you are building.",
+    "My advice to someone starting out is to begin with a problem that bothers you enough that you will still care about it in five years. Then find people better than you at the things you are weakest at, and be honest with them early. Talk to the people who will use what you build before you build it, not after.",
+    "At Pioneera Biosciences, that thinking continues to guide our work: addressing challenges in advanced therapies and trying to bring the possibilities of scientific progress closer to the people who may one day benefit from them."
+  ],
+  featuredLinks: [
+    {
+      label: "Pioneera Biosciences",
+      url: "https://www.pioneerabio.com"
+    },
+    {
+      label: "Pioneera Biosciences Instagram",
+      url: "https://www.instagram.com/pioneerabio/"
+    }
   ]
 }
 ];
