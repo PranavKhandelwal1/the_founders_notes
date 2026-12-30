@@ -1064,6 +1064,63 @@ const STORIES = [
   ],
   pullQuote: "Know your numbers early, especially what it really costs to ship and sell each product. And talk to your customers; they will tell you what to make next.",
   pullAfter: 13
+},
+
+{
+  id: "25",
+  published: "2026-12-30",
+  image: "images/denise-livengood-under-the-sun-yoga.jpeg",
+  imageAlt: "Denise Livengood, founder of Under The Sun Yoga",
+  tags: ["Yoga", "Metal Yoga", "Online Yoga", "Fitness", "Entrepreneurship", "Independent Founder"],
+  category: "Instructors",
+  sample: false,
+  headline: "Metal, Movement and Independence: My Journey Building Under The Sun Yoga",
+  summary: "Inspired by heavy metal music and a personal journey back to fitness, Denise Livengood founded Under The Sun Yoga in Mount Joy, Pennsylvania. She is building an online yoga business that challenges conventional ideas about what yoga should look and sound like.",
+  business: "Under The Sun Yoga",
+  owner: "Denise Livengood",
+  location: "Mount Joy, Pennsylvania, USA",
+  founded: "July 15, 2026",
+  offers: "Online yoga and fitness services, metal yoga classes, class packages and gift cards",
+  instagram: "@underthesunyogallc",
+  website: "https://app.arketa.co/underthesunyogallc",
+  email: "deniselivengood@underthesunyogallc.com",
+  readTime: "6 min read",
+  initials: "DL",
+  seo: {
+    title: "Denise Livengood: Building Under The Sun Yoga",
+    description: "Meet Denise Livengood, founder of Under The Sun Yoga in Mount Joy, USA. Discover how she combines metal music, yoga and online fitness to create her own path.",
+    slug: "denise-livengood-under-the-sun-yoga",
+    focusKeyword: "Under The Sun Yoga",
+    secondaryKeywords: [
+      "Denise Livengood",
+      "metal yoga",
+      "online yoga business",
+      "virtual yoga classes",
+      "independent yoga instructor",
+      "Mount Joy yoga"
+    ]
+  },
+  body: [
+    "My journey into fitness started long before Under The Sun Yoga existed. When I was cyber-schooled from 10th through 12th grade, I began taking fitness classes at a local community centre to earn my gym credits. I didn't expect it to become something that would stay with me for years, but I developed a real passion for fitness. The idea of becoming a fitness instructor kept coming back to me.",
+    "After high school, though, life took a different direction. I became a veterinary technician and spent the next few years working in that industry. Between the pandemic, trade school and working full time, fitness gradually slipped out of my routine. I also began experiencing significant health issues, which eventually led to a diagnosis of POTS.",
+    "After four years in the veterinary industry, I started questioning whether that career was where I wanted to stay. I felt like I was becoming just another number in a corporate system. I wanted something different: work that reflected my values, gave me independence and allowed me to help people in a more personal way.",
+    "Eventually, I found my way back to fitness. That return became the beginning of a new journey into entrepreneurship. On July 15, 2026, I officially formed Under The Sun Yoga. It was one of the greatest days of my life. What had once been an idea I carried around since high school had finally become something real.",
+    "I wanted to build something that challenged the usual image of yoga. I have always been heavily inspired by Black Sabbath and other metal bands, and that influence became part of the identity of my business. Metal and yoga might seem like opposites to some people, but I don't believe there is one correct way to approach movement or fitness.",
+    "That's why I specialise in what I call metal yoga. I want people to understand that yoga and fitness can be whatever they make of them. You don't have to fit a particular personality, appearance or lifestyle to belong in a practice. For me, it's about creating an environment where people can work on themselves without feeling they need to become someone else first.",
+    "Under The Sun Yoga is an online business, which gives me the opportunity to offer virtual services beyond my immediate area. I also try to keep my services fairly affordable, with class packages and gift cards available. Even though I don't operate from a physical studio, I work hard to make the experience just as valuable as what someone might find in a traditional space.",
+    "The beginning wasn't easy. Before formally establishing Under The Sun Yoga, I worked as an independent contractor. I had clients here and there, but there wasn't much stability. I had to take on two part-time jobs and additional gig work to keep things going.",
+    "Being online has its advantages, but it also comes with challenges. I live in a smaller town with a predominantly older population, so reaching the right audience for an online yoga business can be difficult. I was also surprised by how some of the people closest to me responded. At times, it felt as though they treated what I was building as if it didn't exist.",
+    "I'm still growing my regular clientele. Many people I speak with find the combination of metal and zen interesting, and that tells me there is room for something different. I'm not the stereotypical yoga teacher, and I don't try to be. I aim to be kind and understanding in my practice, but I also have a no-nonsense attitude when it comes to business.",
+    "I believe in being genuine, standing by my integrity and holding myself accountable. I expect the same commitment from my clients. My goal is to help people work through their obstacles and become the version of themselves they have always wanted to be. I understand that process because I've had to work through challenges in my own life too.",
+    "One of the moments I'm most proud of is simply taking the leap. Forming Under The Sun Yoga made the idea of running my own business real. I'm also proud of the first client who booked with me after I moved to a different software platform. It might sound like a small milestone, but when you're building something independently, every step forward matters.",
+    "Running a business alone can be mentally and financially demanding. Self-doubt comes up, especially when you're the person responsible for every part of the operation. Sometimes the challenge is time; other times it's money. Just when one problem feels manageable, another seems to take its place.",
+    "Marketing and social media bring their own frustrations. Algorithms change, fake profiles appear and genuine interest doesn't always turn into action. It can be difficult when people don't understand that a traditional nine-to-five career isn't the right path for everyone. Choosing to build something independently doesn't make someone a rebel or an outsider. It simply means they're trying to create a life that works for them.",
+    "I've also had to learn not to take other people's reactions too personally. Not everyone will understand your ambitions, and not everyone will support the choices you make. That can be hard, particularly when you wish the people closest to you could see what you're working towards.",
+    "My advice to anyone thinking about starting a business is to save as much money as possible before taking the leap. We start businesses because we want to make money, but we also need money to run them. Having some financial breathing room can make a real difference when you're still building your client base and finding your footing.",
+    "I'd also say don't let other people's opinions take over your mind. Keep your focus on the life you're trying to build. Under The Sun Yoga is my way of bringing together my passion for fitness, my love of metal music and my belief that people deserve the freedom to define their own journey. I'm still building, still learning and still finding my place, but I took the leap — and that is something I'll always be proud of."
+  ],
+  pullQuote: "I don't believe there is one correct way to approach movement or fitness. You don't have to fit a particular personality, appearance or lifestyle to belong in a practice.",
+  pullAfter: 6
 }
 ];
 
