@@ -434,7 +434,8 @@ const FOUNDERS_STORIES = [
   ]
 },
 {
-  id: "f6",
+  id: "f8",
+  published: "2026-12-30",
   slug: "alireza-daneshvar-pioneera-biosciences",
   headline: "Dr. Alireza Daneshvar: Making Advanced Cell and Gene Therapies More Accessible",
   summary: "Dr. Alireza Daneshvar is the Founder and CEO of Pioneera Biosciences, a preclinical biotechnology company established in 2024. Based in Vilnius, Lithuania, the company is working to address challenges in cell and gene therapies by designing treatments with the potential to overcome disease resistance. Drawing on his background in pharmacy, public health and research, Daneshvar is focused on bringing scientific progress closer to the patients who need it.",
@@ -459,7 +460,7 @@ const FOUNDERS_STORIES = [
     "Medical Research",
     "Vilnius Lithuania"
   ],
-  category: "Entrepreneurship",
+  category: "Small Businesses",
   subcategory: "Biotechnology & Healthcare",
   readTime: "5 min read",
   pullQuote: "Start from a problem that bothers you enough that you will still care about it in five years.",
