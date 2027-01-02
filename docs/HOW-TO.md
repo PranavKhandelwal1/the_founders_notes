@@ -26,7 +26,7 @@ const CONFIG = {
   brand: "The Founders Notes",
   owner: "Pranav Khandelwal",             // shown in "By ..." on every story and in the footer
   email: "foundersnotes09@gmail.com",
-  instagram: "@the.founders_notes",       // your handle, with the @
+  instagram: "@the.foundersnotes",       // your handle, with the @
   whatsapp: "+919928490213",              // with country code
   calendly: "[CALENDLY LINK]",            // e.g. "https://calendly.com/yourname/20min"
   formEndpoint: "",                       // optional: your own form service URL (leave empty to use FormSubmit)
